@@ -1,0 +1,107 @@
+{
+  "received_at": "2026-02-14T11:32:38.500675Z",
+  "data": {
+    "id": "dbe4841d-0dd8-41a7-8625-45690d89a547",
+    "createdAt": 1771068759479,
+    "visitDate": "25/05/2025",
+    "fullName": "CHAOUCH Rachid",
+    "phone": "0616696805",
+    "address": "57 rue de la corne de fer, 77000 Vaux-le-Pénil",
+    "email": "r.chaouch@free.fr",
+    "householdFiscalResources": "53000",
+    "householdPeopleCount": "5",
+    "constructionYear": "1975",
+    "propertyStatus": "occupant",
+    "heatedSurface": 141.87,
+    "levelsCount": 2.0,
+    "buildingComponents": {
+      "mur": {
+        "surface": 50.0,
+        "donneSur": "un local chauffé",
+        "sext": 58.0,
+        "sextIsolee": true,
+        "sch": 23.0,
+        "schIsolee": true,
+        "orientationPrincipale": {
+          "sud": true
+        },
+        "typeMur": "Mur bois (rondin)",
+        "epaisseur": "65 cm",
+        "doublageActive": true,
+        "doublageType": "15mm ou matériau inconnu",
+        "isolationAjoutee": {
+          "status": "renseignée",
+          "exterieur": true,
+          "anneeIsolation": "1989-2000"
+        }
+      },
+      "murs": [
+        {
+          "surface": 50.0,
+          "donneSur": "un local chauffé",
+          "sext": 58.0,
+          "sextIsolee": true,
+          "sch": 23.0,
+          "schIsolee": true,
+          "orientationPrincipale": {
+            "sud": true
+          },
+          "typeMur": "Mur bois (rondin)",
+          "epaisseur": "65 cm",
+          "doublageActive": true,
+          "doublageType": "15mm ou matériau inconnu",
+          "isolationAjoutee": {
+            "status": "renseignée",
+            "exterieur": true,
+            "anneeIsolation": "1989-2000"
+          }
+        },
+        {
+          "surface": 60.0,
+          "donneSur": "Un garage privé locatif",
+          "sext": 56.0,
+          "sch": 21.0,
+          "schIsolee": true,
+          "orientationPrincipale": {
+            "ouest": true
+          },
+          "typeMur": "Mur en briques creuses",
+          "epaisseur": "70 cm"
+        }
+      ],
+      "plafond": {
+        "donneSur": "un local chauffé",
+        "typePlafond": "Plafond sous solives bois",
+        "isolationAjoutee": {
+          "status": "renseignée",
+          "interieur": true,
+          "anneeIsolation": "1989-2000"
+        }
+      },
+      "plancher": {
+        "donneSur": "un sous-sol non chauffé",
+        "typePlancher": "Plancher bois sur solives bois"
+      },
+      "porte": {
+        "implantation": "au nu intérieur",
+        "nature": "Bois - Porte avec 30-60% de vitrage simple",
+        "paroiSelectionnee": "Mur 1 (Sud): Mur bois (rondin) donnant sur un local chauffé",
+        "pasEnContactParoiOpaque": true
+      },
+      "fenetres": {
+        "typeMenuiserie": "Fenêtres fixes",
+        "typePose": "au nu intérieur",
+        "materiau": "PVC",
+        "fermetures": "Persienne coulissante PVC (tablier > 22mm)",
+        "paroiSelectionnee": "Mur 1 (Sud): Mur bois (rondin) donnant sur un local chauffé",
+        "inclinaison": "< 75°",
+        "orientation": "Nord"
+      },
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage PAC avec relève par chaudière",
+        "filtreGenerateur": "Electricité",
+        "generateur": "Electrique - PAC air/air sans réseau de distribution installée entre 2008 et 2014"
+      }
+    }
+  }
+}
