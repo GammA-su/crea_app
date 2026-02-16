@@ -16,6 +16,7 @@ data class AuditEntry(
     val householdPeopleCount: String = "",
     val constructionYear: String = "",
     val propertyStatus: String = "",
+    val habitableSurface: Float? = null,
     val heatedSurface: Float? = null,
     val levelsCount: Float? = null,
     val imageUris: List<String> = emptyList(),

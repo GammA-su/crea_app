@@ -1,0 +1,39 @@
+{
+  "received_at": "2026-02-15T15:13:28.200051Z",
+  "data": {
+    "id": "b7c91d7c-920f-4123-b5a0-691beb772b6a",
+    "createdAt": 1771168372266,
+    "visitDate": "bbtt",
+    "fullName": "v",
+    "phone": "6",
+    "address": "12 rue",
+    "email": "deltareally@gmail.com",
+    "householdFiscalResources": "56900",
+    "householdPeopleCount": "5",
+    "constructionYear": "2003",
+    "propertyStatus": "occupant",
+    "habitableSurface": 500.0,
+    "heatedSurface": 250.0,
+    "levelsCount": 5.0,
+    "buildingComponents": {
+      "mur": {
+        "surface": 52.0,
+        "donneSur": "Un comble fortement ventilé",
+        "sext": 58.0,
+        "orientationPrincipale": {
+          "ouest": true
+        }
+      },
+      "murs": [
+        {
+          "surface": 52.0,
+          "donneSur": "Un comble fortement ventilé",
+          "sext": 58.0,
+          "orientationPrincipale": {
+            "ouest": true
+          }
+        }
+      ]
+    }
+  }
+}

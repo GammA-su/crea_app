@@ -51,7 +51,7 @@ class AuditRepository(context: Context) {
         }
     }
 
-    suspend fun insertEntry(entry: AuditEntry): List<AuditEntry> = withContext(Dispatchers.IO) {
+    suspend fun upsertEntry(entry: AuditEntry): List<AuditEntry> = withContext(Dispatchers.IO) {
         val currentEntries = if (entriesFile.exists()) {
             runCatching {
                 json.decodeFromString<List<AuditEntry>>(entriesFile.readText())
@@ -62,7 +62,7 @@ class AuditRepository(context: Context) {
             emptyList()
         }
 
-        val updatedEntries = listOf(entry) + currentEntries
+        val updatedEntries = listOf(entry) + currentEntries.filterNot { it.id == entry.id }
         entriesFile.writeText(json.encodeToString(updatedEntries))
         updatedEntries
     }

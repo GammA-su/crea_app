@@ -44,7 +44,7 @@ class AuditViewModel(application: Application) : AndroidViewModel(application) {
         uiState = uiState.copy(message = null)
     }
 
-    fun saveEntry(entry: AuditEntry) {
+    fun saveEntry(entry: AuditEntry, isEdit: Boolean = false) {
         if (uiState.isSaving) return
 
         viewModelScope.launch {
@@ -56,14 +56,22 @@ class AuditViewModel(application: Application) : AndroidViewModel(application) {
             )
             repository.saveServerConfig(config)
 
-            val updatedEntries = repository.insertEntry(entry)
+            val updatedEntries = repository.upsertEntry(entry)
             val uploadResult = repository.uploadEntry(entry, config)
 
             val message = if (uploadResult.isSuccess) {
-                "Entrée sauvegardée et envoyée au serveur."
+                if (isEdit) {
+                    "Entrée mise à jour et envoyée au serveur."
+                } else {
+                    "Entrée sauvegardée et envoyée au serveur."
+                }
             } else {
                 val err = uploadResult.exceptionOrNull()?.message ?: "Erreur inconnue"
-                "Entrée sauvegardée localement. Envoi échoué: $err"
+                if (isEdit) {
+                    "Entrée mise à jour localement. Envoi échoué: $err"
+                } else {
+                    "Entrée sauvegardée localement. Envoi échoué: $err"
+                }
             }
 
             uiState = uiState.copy(

@@ -4,12 +4,14 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -267,7 +269,7 @@ private val fenetreTypeMenuiserieOptions = listOf(
     "Paroi en polycarbonate"
 )
 
-private val fenetreTypePoseOptions = listOf("au nu intérieur")
+private val fenetreTypePoseOptions = listOf("au nu intérieur", "au nu extérieur")
 
 private val fenetreMateriauxOptions = listOf(
     "Métal avec rupteur de ponts thermiques",
@@ -385,6 +387,8 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
 
     var currentScreenName by rememberSaveable { mutableStateOf(HomeScreen.MENU.name) }
     var selectedEntryId by rememberSaveable { mutableStateOf<String?>(null) }
+    var editingEntryId by rememberSaveable { mutableStateOf<String?>(null) }
+    var editingEntryCreatedAt by rememberSaveable { mutableStateOf<Long?>(null) }
 
     var visitDate by rememberSaveable { mutableStateOf("") }
     var fullName by rememberSaveable { mutableStateOf("") }
@@ -395,6 +399,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     var householdPeopleCount by rememberSaveable { mutableStateOf("") }
     var constructionYear by rememberSaveable { mutableStateOf("") }
     var propertyStatus by rememberSaveable { mutableStateOf("occupant") }
+    var habitableSurface by rememberSaveable { mutableStateOf("") }
     var heatedSurface by rememberSaveable { mutableStateOf("") }
     var levelsCount by rememberSaveable { mutableStateOf("") }
     var selectedImageUris by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
@@ -506,6 +511,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     var chauffageRecommandations by rememberSaveable { mutableStateOf("") }
     var chauffageJustificatifs by rememberSaveable { mutableStateOf("") }
 
+    val isEditing = editingEntryId != null
     val canSave = fullName.isNotBlank() && address.isNotBlank() && phone.isNotBlank()
     val murDraft = MurComponent(
         surface = parseNumber(murSurface),
@@ -655,6 +661,8 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     }
 
     val resetForm: () -> Unit = {
+        editingEntryId = null
+        editingEntryCreatedAt = null
         visitDate = ""
         fullName = ""
         phone = ""
@@ -664,6 +672,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         householdPeopleCount = ""
         constructionYear = ""
         propertyStatus = "occupant"
+        habitableSurface = ""
         heatedSurface = ""
         levelsCount = ""
         selectedImageUris = emptyList()
@@ -766,7 +775,163 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         chauffageJustificatifs = ""
     }
 
+    val loadEntryIntoForm: (AuditEntry) -> Unit = { entry ->
+        resetForm()
+        editingEntryId = entry.id
+        editingEntryCreatedAt = entry.createdAt
+        selectedEntryId = entry.id
+
+        visitDate = entry.visitDate
+        fullName = entry.fullName
+        phone = entry.phone
+        address = entry.address
+        email = entry.email
+        householdFiscalResources = entry.householdFiscalResources
+        householdPeopleCount = entry.householdPeopleCount
+        constructionYear = entry.constructionYear
+        propertyStatus = entry.propertyStatus.ifBlank { "occupant" }
+        habitableSurface = formatInputNumber(entry.habitableSurface)
+        heatedSurface = formatInputNumber(entry.heatedSurface)
+        levelsCount = formatInputNumber(entry.levelsCount)
+        selectedImageUris = entry.imageUris
+
+        val loadedWalls = when {
+            entry.buildingComponents.murs.isNotEmpty() -> entry.buildingComponents.murs
+            entry.buildingComponents.mur != MurComponent() -> listOf(entry.buildingComponents.mur)
+            else -> emptyList()
+        }
+        if (loadedWalls.size == 1) {
+            val wall = loadedWalls.first()
+            murSurface = formatInputNumber(wall.surface)
+            murDonneSur = wall.donneSur
+            murSext = formatInputNumber(wall.sext)
+            murSextIsolee = wall.sextIsolee
+            murSch = formatInputNumber(wall.sch)
+            murSchIsolee = wall.schIsolee
+            murIsoParoiDefautInconnu = wall.isolationParoiDefautInconnu
+            murNord = wall.orientationPrincipale.nord
+            murSud = wall.orientationPrincipale.sud
+            murOuest = wall.orientationPrincipale.ouest
+            murEst = wall.orientationPrincipale.est
+            murType = wall.typeMur
+            murEpaisseur = wall.epaisseur
+            murAncienEnduitIsolant = wall.ancienAvecEnduitIsolant
+            murDoublageActive = wall.doublageActive
+            murDoublageType = wall.doublageType
+            murIsolationStatus = wall.isolationAjoutee.status
+            murIsoInterieur = wall.isolationAjoutee.interieur
+            murIsoExterieur = wall.isolationAjoutee.exterieur
+            murIsoRepartie = wall.isolationAjoutee.repartie
+            murIsoRupture = wall.isolationAjoutee.rupturePontsThermiques
+            murRIsolant = formatInputNumber(wall.isolationAjoutee.rIsolantValue)
+            murEpaisseurIsolant = formatInputNumber(wall.isolationAjoutee.epaisseurIsolantCm)
+            murAnneeIsolation = wall.isolationAjoutee.anneeIsolation
+            murInertie = wall.inertie
+            murUConnu = wall.uConnu
+            murUValue = formatInputNumber(wall.uValue)
+            murImageUris = wall.imageUris
+        } else {
+            murs.clear()
+            murs.addAll(loadedWalls)
+        }
+
+        val plafond = entry.buildingComponents.plafond
+        plafondDonneSur = plafond.donneSur
+        plafondType = plafond.typePlafond
+        plafondIsolationStatus = plafond.isolationAjoutee.status
+        plafondIsoInterieur = plafond.isolationAjoutee.interieur
+        plafondIsoExterieur = plafond.isolationAjoutee.exterieur
+        plafondIsoRepartie = plafond.isolationAjoutee.repartie
+        plafondIsoRupture = plafond.isolationAjoutee.rupturePontsThermiques
+        plafondRIsolant = formatInputNumber(plafond.isolationAjoutee.rIsolantValue)
+        plafondEpaisseurIsolant = formatInputNumber(plafond.isolationAjoutee.epaisseurIsolantCm)
+        plafondAnneeIsolation = plafond.isolationAjoutee.anneeIsolation
+        plafondInertie = plafond.inertie
+        plafondUConnu = plafond.uConnu
+        plafondUValue = formatInputNumber(plafond.uValue)
+        plafondImageUris = plafond.imageUris
+
+        val plancher = entry.buildingComponents.plancher
+        plancherDonneSur = plancher.donneSur
+        plancherType = plancher.typePlancher
+        plancherIsolationStatus = plancher.isolationAjoutee.status
+        plancherIsoInterieur = plancher.isolationAjoutee.interieur
+        plancherIsoExterieur = plancher.isolationAjoutee.exterieur
+        plancherIsoRepartie = plancher.isolationAjoutee.repartie
+        plancherIsoRupture = plancher.isolationAjoutee.rupturePontsThermiques
+        plancherRIsolant = formatInputNumber(plancher.isolationAjoutee.rIsolantValue)
+        plancherEpaisseurIsolant = formatInputNumber(plancher.isolationAjoutee.epaisseurIsolantCm)
+        plancherAnneeIsolation = plancher.isolationAjoutee.anneeIsolation
+        plancherInertie = plancher.inertie
+        plancherUConnu = plancher.uConnu
+        plancherUValue = formatInputNumber(plancher.uValue)
+        plancherImageUris = plancher.imageUris
+
+        val loadedDoors = when {
+            entry.buildingComponents.portes.isNotEmpty() -> entry.buildingComponents.portes
+            entry.buildingComponents.porte != PorteComponent() -> listOf(entry.buildingComponents.porte)
+            else -> emptyList()
+        }
+        if (loadedDoors.size == 1) {
+            val door = loadedDoors.first()
+            porteImplantation = door.implantation
+            porteRetourIsolant = door.retourIsolant
+            porteNature = door.nature
+            porteParoiSelectionnee = door.paroiSelectionnee
+            porteSoustraireSurface = door.soustraireSurfaceParoi
+            portePasContactParoiOpaque = door.pasEnContactParoiOpaque
+            porteImageUris = door.imageUris
+        } else {
+            portesList.clear()
+            portesList.addAll(loadedDoors)
+        }
+
+        val loadedWindows = when {
+            entry.buildingComponents.fenetresList.isNotEmpty() -> entry.buildingComponents.fenetresList
+            entry.buildingComponents.fenetres != FenetreComponent() -> listOf(entry.buildingComponents.fenetres)
+            else -> emptyList()
+        }
+        if (loadedWindows.size == 1) {
+            val window = loadedWindows.first()
+            fenetreTypeMenuiserie = window.typeMenuiserie
+            fenetreTypePose = window.typePose
+            fenetreMateriau = window.materiau
+            fenetreFermeture = window.fermetures
+            fenetreParoiSelectionnee = window.paroiSelectionnee
+            fenetreSoustraireSurface = window.soustraireSurfaceParoi
+            fenetreVerandaNoOpaque = window.verandaOuPasContactOpaque
+            fenetreInclinaison = window.inclinaison
+            fenetreOrientation = window.orientation
+            fenetreImageUris = window.imageUris
+        } else {
+            fenetresList.clear()
+            fenetresList.addAll(loadedWindows)
+        }
+
+        val chauffage = entry.buildingComponents.chauffage
+        chauffageNatureInstallation = chauffage.natureInstallation
+        chauffageFiltre = chauffage.filtreGenerateur
+        chauffageGenerateur = chauffage.generateur
+        chauffageAutreGenerateur = chauffage.autreGenerateur
+        chauffageAnneeInstallation = chauffage.anneeInstallation
+        chauffageAnneeEstimee = chauffage.anneeEstimee
+        chauffageEmetteurs = chauffage.emetteurs
+        chauffageRendements = chauffage.rendements
+        chauffageCommentaires = chauffage.commentaires
+        chauffageRecommandations = chauffage.recommandations
+        chauffageJustificatifs = chauffage.justificatifs
+        chauffageImageUris = chauffage.imageUris
+    }
+
     val currentScreen = runCatching { HomeScreen.valueOf(currentScreenName) }.getOrElse { HomeScreen.MENU }
+    BackHandler(enabled = currentScreen != HomeScreen.MENU) {
+        if (currentScreen == HomeScreen.FORM) {
+            resetForm()
+        } else {
+            selectedEntryId = null
+        }
+        currentScreenName = HomeScreen.MENU.name
+    }
     when (currentScreen) {
         HomeScreen.MENU -> {
             EntryMenuScreen(
@@ -779,6 +944,10 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                     selectedEntryId = entry.id
                     currentScreenName = HomeScreen.DETAIL.name
                 },
+                onEditEntry = { entry ->
+                    loadEntryIntoForm(entry)
+                    currentScreenName = HomeScreen.FORM.name
+                },
                 onDismissMessage = viewModel::dismissMessage
             )
             return
@@ -788,7 +957,11 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             if (selectedEntry != null) {
                 EntryDetailScreen(
                     entry = selectedEntry,
-                    onBack = { currentScreenName = HomeScreen.MENU.name }
+                    onBack = { currentScreenName = HomeScreen.MENU.name },
+                    onEdit = {
+                        loadEntryIntoForm(selectedEntry)
+                        currentScreenName = HomeScreen.FORM.name
+                    }
                 )
             } else {
                 EntryMenuScreen(
@@ -800,6 +973,10 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                     onOpenEntry = { entry ->
                         selectedEntryId = entry.id
                         currentScreenName = HomeScreen.DETAIL.name
+                    },
+                    onEditEntry = { entry ->
+                        loadEntryIntoForm(entry)
+                        currentScreenName = HomeScreen.FORM.name
                     },
                     onDismissMessage = viewModel::dismissMessage
                 )
@@ -827,9 +1004,12 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             item { HeaderCard() }
 
             item {
-                SectionCard("Nouveau logement") {
+                SectionCard(if (isEditing) "Modifier le logement" else "Nouveau logement") {
                     Button(
-                        onClick = { currentScreenName = HomeScreen.MENU.name },
+                        onClick = {
+                            resetForm()
+                            currentScreenName = HomeScreen.MENU.name
+                        },
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Text("Retour au menu")
@@ -873,6 +1053,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                         AuditTextField("Nombre de personne dans le foyer", householdPeopleCount, { householdPeopleCount = it }, KeyboardType.Number)
                         AuditTextField("Année de construction", constructionYear, { constructionYear = it }, KeyboardType.Number)
                         ChoiceChips("Propriété", listOf("occupant", "bailleur"), propertyStatus) { propertyStatus = it }
+                        AuditTextField("Surface habitable", habitableSurface, { habitableSurface = it }, KeyboardType.Number)
                         AuditTextField("Surface chauffée", heatedSurface, { heatedSurface = it }, KeyboardType.Number)
                         AuditTextField("Nombre des niveaux", levelsCount, { levelsCount = it }, KeyboardType.Number)
 
@@ -1308,7 +1489,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                             emptyList()
                         }
 
-                        val entry = AuditEntry(
+                        val draftEntry = AuditEntry(
                             visitDate = visitDate.trim(),
                             fullName = fullName.trim(),
                             phone = phone.trim(),
@@ -1318,6 +1499,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                             householdPeopleCount = householdPeopleCount.trim(),
                             constructionYear = constructionYear.trim(),
                             propertyStatus = propertyStatus,
+                            habitableSurface = parseNumber(habitableSurface),
                             heatedSurface = parseNumber(heatedSurface),
                             levelsCount = parseNumber(levelsCount),
                             imageUris = selectedImageUris,
@@ -1380,7 +1562,15 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                                 )
                             )
                         )
-                        viewModel.saveEntry(entry)
+                        val entry = if (editingEntryId != null) {
+                            draftEntry.copy(
+                                id = editingEntryId!!,
+                                createdAt = editingEntryCreatedAt ?: draftEntry.createdAt
+                            )
+                        } else {
+                            draftEntry
+                        }
+                        viewModel.saveEntry(entry, isEdit = isEditing)
                         currentScreenName = HomeScreen.MENU.name
                         resetForm()
                     },
@@ -1391,7 +1581,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                     if (uiState.isSaving) {
                         CircularProgressIndicator(color = MaterialTheme.colorScheme.onPrimary)
                     } else {
-                        Text("Sauvegarder")
+                        Text(if (isEditing) "Mettre à jour" else "Sauvegarder")
                     }
                 }
             }
@@ -1415,6 +1605,12 @@ private fun parseNumber(raw: String): Float? {
     val normalized = raw.trim().replace(',', '.')
     if (normalized.isEmpty()) return null
     return normalized.toFloatOrNull()
+}
+
+private fun formatInputNumber(value: Float?): String {
+    if (value == null) return ""
+    val intValue = value.toInt()
+    return if (value == intValue.toFloat()) intValue.toString() else value.toString()
 }
 
 private fun orientationLabel(nord: Boolean, sud: Boolean, est: Boolean, ouest: Boolean): String {
@@ -1608,6 +1804,7 @@ private fun EntryMenuScreen(
     uiState: AppUiState,
     onNewHouse: () -> Unit,
     onOpenEntry: (AuditEntry) -> Unit,
+    onEditEntry: (AuditEntry) -> Unit,
     onDismissMessage: () -> Unit
 ) {
     Box(
@@ -1663,6 +1860,11 @@ private fun EntryMenuScreen(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
+                Text(
+                    text = "Appui court: détails. Appui long: modifier.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFF4E6670)
+                )
             }
 
             if (uiState.entries.isEmpty()) {
@@ -1673,7 +1875,11 @@ private fun EntryMenuScreen(
                 }
             } else {
                 items(uiState.entries, key = { it.id }) { entry ->
-                    EntryCard(entry = entry, onClick = { onOpenEntry(entry) })
+                    EntryCard(
+                        entry = entry,
+                        onClick = { onOpenEntry(entry) },
+                        onLongClick = { onEditEntry(entry) }
+                    )
                 }
             }
         }
@@ -1681,7 +1887,7 @@ private fun EntryMenuScreen(
 }
 
 @Composable
-private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit) {
+private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () -> Unit) {
     val walls = remember(entry) {
         when {
             entry.buildingComponents.murs.isNotEmpty() -> entry.buildingComponents.murs
@@ -1743,8 +1949,13 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit) {
 
             item {
                 SectionCard("Entrée enregistrée") {
-                    Button(onClick = onBack, shape = RoundedCornerShape(12.dp)) {
-                        Text("Retour au menu")
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Button(onClick = onBack, shape = RoundedCornerShape(12.dp)) {
+                            Text("Retour au menu")
+                        }
+                        Button(onClick = onEdit, shape = RoundedCornerShape(12.dp)) {
+                            Text("Modifier cette entrée")
+                        }
                     }
                     DetailRows(
                         rows = listOf(
@@ -1772,6 +1983,7 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit) {
                             "Nombre de personnes du foyer" to detailText(entry.householdPeopleCount),
                             "Année de construction" to detailText(entry.constructionYear),
                             "Statut du bien" to detailPropertyStatus(entry.propertyStatus),
+                            "Surface habitable" to detailNumber(entry.habitableSurface, "m2"),
                             "Surface chauffée" to detailNumber(entry.heatedSurface, "m2"),
                             "Nombre de niveaux" to detailNumber(entry.levelsCount)
                         )
@@ -2063,8 +2275,13 @@ private fun detailIsolationStatus(value: String): String = when (value.trim().lo
     else -> detailText(value)
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun EntryCard(entry: AuditEntry, onClick: (() -> Unit)? = null) {
+private fun EntryCard(
+    entry: AuditEntry,
+    onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null
+) {
     val wallCount = if (entry.buildingComponents.murs.isNotEmpty()) {
         entry.buildingComponents.murs.size
     } else if (entry.buildingComponents.mur.typeMur.isNotBlank()) {
@@ -2077,7 +2294,16 @@ private fun EntryCard(entry: AuditEntry, onClick: (() -> Unit)? = null) {
     val cardModifier = Modifier
         .fillMaxWidth()
         .clip(RoundedCornerShape(16.dp))
-        .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+        .then(
+            if (onClick != null || onLongClick != null) {
+                Modifier.combinedClickable(
+                    onClick = { onClick?.invoke() },
+                    onLongClick = onLongClick
+                )
+            } else {
+                Modifier
+            }
+        )
 
     ElevatedCard(
         modifier = cardModifier,
