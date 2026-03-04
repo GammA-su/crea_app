@@ -1,0 +1,432 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-22T12:13:23.181119",
+  "building": {
+    "reference": "7514fea4-ff5f-4f5f-8a26-5a0c9d4f3e0c",
+    "adresse": "57 rue de la corne de fer",
+    "code_postal": "",
+    "commune": "",
+    "departement": "68",
+    "type_bien": "Maison individuelle",
+    "annee_construction": 1975,
+    "surface_habitable": 141.87,
+    "nombre_niveaux": 2,
+    "altitude": 200.0,
+    "zone_climatique": "H1b",
+    "classe_dpe_actuel": "B",
+    "classe_ges_actuel": "A",
+    "cep_m2_actuel": 84.20129031357177,
+    "ges_m2_actuel": 2.5832387094071536,
+    "cout_annuel_actuel": 579.2773691250301,
+    "description_murs": "brique (isole), brique (isole)",
+    "description_toiture": "Plafond sur local chauffe (isolee)",
+    "description_plancher": "sous_sol (non isole)",
+    "description_menuiseries": "double_vitrage / pvc",
+    "description_chauffage": "Chaudiere bois",
+    "description_ecs": "Chaudiere bois (buche) 200L",
+    "description_ventilation": "naturelle_fenetre",
+    "diagnostiqueur_nom": "",
+    "diagnostiqueur_prenom": "",
+    "date_visite": "2026-02-22",
+    "date_rapport": "2026-02-22",
+    "numero_dpe": "7514fea4-ff5f-4f5f-8a26-5a0c9d4f3e0c"
+  },
+  "deperditions": {
+    "dp_murs": 16.659574468085108,
+    "dp_toiture": 0.0,
+    "dp_plancher": 35.625,
+    "dp_vitrage": 14.742,
+    "dp_portes": 0.0,
+    "dp_ponts_thermiques": 3.351328723404256,
+    "dp_renouvellement_air": 89.23623000000002,
+    "dp_total": 159.61413319148937
+  },
+  "consommations_initiales": {
+    "ep_chauffage": 4526.8473490941215,
+    "ep_ecs": 6717.951907692308,
+    "ep_eclairage": 377.3742,
+    "ep_auxiliaires": 323.4636,
+    "ep_refroidissement": 0.0,
+    "ep_total": 11945.637056786429,
+    "ep_m2": 84.20129031357177,
+    "ef_chauffage": 4526.8473490941215,
+    "ef_ecs": 6717.951907692308,
+    "ef_eclairage": 198.618,
+    "ef_auxiliaires": 170.244,
+    "ef_total": 11613.66125678643,
+    "ef_m2": 81.86129031357179,
+    "ges_chauffage": 135.80542047282364,
+    "ges_ecs": 201.53855723076924,
+    "ges_eclairage": 15.690821999999999,
+    "ges_auxiliaires": 13.449276,
+    "ges_total": 366.4840757035929,
+    "ges_m2": 2.5832387094071536,
+    "cout_chauffage": 225.79444714572855,
+    "cout_ecs": 335.0844682784638,
+    "cout_eclairage": 9.906859685066413,
+    "cout_auxiliaires": 8.491594015771211,
+    "cout_total": 579.2773691250301
+  },
+  "scenarios": [
+    {
+      "numero": 1,
+      "nom": "Scenario prioritaire",
+      "objectif": "Atteindre A (objectif demandé), avec un nombre d’étapes compatible avec la contrainte de gain d’une classe à chaque étape (donc une seule étape possible depuis B).",
+      "description": "",
+      "etapes": [
+        {
+          "ordre": 1,
+          "nom": "Etape 1: Ventilation",
+          "travaux": [
+            {
+              "lot": "Ventilation",
+              "lot_id": 5,
+              "description": "Installation VMC double flux",
+              "type_travaux": "ventilation_vmc_double_flux",
+              "type_travaux_id": 1,
+              "cout_ht": 6500.0,
+              "cout_ttc": 12000.0,
+              "aide_mpr": 1000.0,
+              "aide_cee": 500.0,
+              "aide_locale": 0.0,
+              "aide_totale": 13500.0,
+              "reste_a_charge": 0.0
+            }
+          ],
+          "cout_total_ttc": 12000.0,
+          "aide_totale": 13500.0,
+          "reste_a_charge": 0.0,
+          "classe_dpe": "A",
+          "classe_ges": "A",
+          "cep_m2": 57.16469816418456,
+          "ges_m2": 1.7831409449255369,
+          "ef_m2": 54.37469816418456,
+          "cout_annuel": 433.09425578922026,
+          "gain_ep_m2": 27.036592149387218,
+          "gain_ep_pct": 32.10947486517245,
+          "gain_ges_m2": 0.8000977644816167,
+          "gain_ges_pct": 30.97266085274934,
+          "gain_facture": 146.18311333580982,
+          "gain_cumul_ep_m2": 27.036592149387218,
+          "gain_cumul_ep_pct": 32.10947486517245,
+          "gain_cumul_ges_m2": 0.8000977644816167,
+          "gain_cumul_ges_pct": 30.97266085274934,
+          "gain_cumul_facture": 146.18311333580982,
+          "cout_cumul": 12000.0
+        }
+      ],
+      "classe_dpe_finale": "A",
+      "classe_ges_finale": "A",
+      "cep_m2_final": 57.16469816418456,
+      "ges_m2_final": 1.7831409449255369,
+      "ef_m2_final": 54.37469816418456,
+      "cout_annuel_final": 433.09425578922026,
+      "cout_total_ttc": 12000.0,
+      "aide_totale": 13500.0,
+      "reste_a_charge_total": 0.0,
+      "gain_facture_annuel": 146.18311333580982,
+      "temps_retour_brut": 82.08882494131703,
+      "temps_retour_aide": -10.261103117664629
+    },
+    {
+      "numero": 2,
+      "nom": "Scenario performant",
+      "objectif": "Atteindre A (objectif demandé). Parcours performant impossible à dérouler en plusieurs étapes conformes car une fois A atteint, toute étape additionnelle ne peut pas gagner une classe (A->A). On propose donc une étape unique à plus fort impact sur la classe.",
+      "description": "",
+      "etapes": [
+        {
+          "ordre": 1,
+          "nom": "Etape 1: Ventilation",
+          "travaux": [
+            {
+              "lot": "Ventilation",
+              "lot_id": 5,
+              "description": "Installation VMC simple flux hygro B",
+              "type_travaux": "ventilation_vmc_hygro_b",
+              "type_travaux_id": 1,
+              "cout_ht": 2500.0,
+              "cout_ttc": 4500.0,
+              "aide_mpr": 1000.0,
+              "aide_cee": 500.0,
+              "aide_locale": 0.0,
+              "aide_totale": 6000.0,
+              "reste_a_charge": 0.0
+            }
+          ],
+          "cout_total_ttc": 4500.0,
+          "aide_totale": 6000.0,
+          "reste_a_charge": 0.0,
+          "classe_dpe": "A",
+          "classe_ges": "A",
+          "cep_m2": 66.28700475797864,
+          "ges_m2": 2.0513101427393594,
+          "ef_m2": 63.72200475797864,
+          "cout_annuel": 479.99213329560604,
+          "gain_ep_m2": 17.91428555559314,
+          "gain_ep_pct": 21.2755475466932,
+          "gain_ges_m2": 0.5319285666677942,
+          "gain_ges_pct": 20.591537465380828,
+          "gain_facture": 99.28523582942404,
+          "gain_cumul_ep_m2": 17.91428555559314,
+          "gain_cumul_ep_pct": 21.2755475466932,
+          "gain_cumul_ges_m2": 0.5319285666677942,
+          "gain_cumul_ges_pct": 20.591537465380828,
+          "gain_cumul_facture": 99.28523582942404,
+          "cout_cumul": 4500.0
+        }
+      ],
+      "classe_dpe_finale": "A",
+      "classe_ges_finale": "A",
+      "cep_m2_final": 66.28700475797864,
+      "ges_m2_final": 2.0513101427393594,
+      "ef_m2_final": 63.72200475797864,
+      "cout_annuel_final": 479.99213329560604,
+      "cout_total_ttc": 4500.0,
+      "aide_totale": 6000.0,
+      "reste_a_charge_total": 0.0,
+      "gain_facture_annuel": 99.28523582942404,
+      "temps_retour_brut": 45.32395942263941,
+      "temps_retour_aide": -15.107986474213138
+    }
+  ],
+  "comparison": [
+    {
+      "scenario_numero": 1,
+      "scenario_nom": "Scenario prioritaire",
+      "nb_etapes": 1,
+      "classe_initiale": "B",
+      "classe_finale": "A",
+      "cep_m2_initial": 84.20129031357177,
+      "cep_m2_final": 57.16469816418456,
+      "gain_ep_pct": 32.10947486517245,
+      "ges_m2_initial": 2.5832387094071536,
+      "ges_m2_final": 1.7831409449255369,
+      "gain_ges_pct": 30.97266085274934,
+      "cout_total_ttc": 12000.0,
+      "aide_totale": 13500.0,
+      "reste_a_charge": 0.0,
+      "gain_facture_annuel": 146.18311333580982,
+      "temps_retour_aide": -10.261103117664629
+    },
+    {
+      "scenario_numero": 2,
+      "scenario_nom": "Scenario performant",
+      "nb_etapes": 1,
+      "classe_initiale": "B",
+      "classe_finale": "A",
+      "cep_m2_initial": 84.20129031357177,
+      "cep_m2_final": 66.28700475797864,
+      "gain_ep_pct": 21.2755475466932,
+      "ges_m2_initial": 2.5832387094071536,
+      "ges_m2_final": 2.0513101427393594,
+      "gain_ges_pct": 20.591537465380828,
+      "cout_total_ttc": 4500.0,
+      "aide_totale": 6000.0,
+      "reste_a_charge": 0.0,
+      "gain_facture_annuel": 99.28523582942404,
+      "temps_retour_aide": -15.107986474213138
+    }
+  ],
+  "recommandation_generale": "Logement déjà très performant (DPE initial B / climat A). Les déperditions sont dominées par la ventilation/infiltrations (55.9% du GV), puis plancher bas (22.3%), murs (10.4%) et vitrages (9.2%). L’isolant en toiture est indiqué à 4 cm mais la toiture ne pèse déjà plus dans les déperditions (0%), ce qui explique que l’isolation de toiture proposée n’améliore pas la classe. Le moteur de validation impose un gain d’au moins 1 classe à chaque étape : or, en partant de B, il n’existe qu’une seule amélioration possible (vers A). Après atteinte de A, toute étape supplémentaire devient mécaniquement non conforme (A->A). Par conséquent, un parcours multi-étapes conforme est impossible avec un DPE initial B, quelle que soit la combinaison de mesures du catalogue, car il n’y a pas assez de “classes” disponibles pour satisfaire la contrainte d’un saut de classe à chaque étape.",
+  "observations": "Score OPIQIBI: 18.04/20",
+  "opiqibi_score": 18.04,
+  "opiqibi_detail": {
+    "total": 18.04,
+    "passing": true,
+    "eliminatory_failures": [],
+    "section_scores": {
+      "structure": 13.0,
+      "preparation": 14.0,
+      "etat_initial": 13.0,
+      "descriptif": 20.0,
+      "scenarios": 16.0,
+      "pedagogie": 7.0
+    },
+    "details": [
+      {
+        "name": "numero_ademe",
+        "section": "structure",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "reference_dpe present"
+      },
+      {
+        "name": "sommaire",
+        "section": "structure",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "lexique",
+        "section": "structure",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "synthese",
+        "section": "structure",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "coordonnees_auditeur",
+        "section": "preparation",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "coordonnees_particulier",
+        "section": "preparation",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "date_visite",
+        "section": "preparation",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "date visite present"
+      },
+      {
+        "name": "date_restitution",
+        "section": "preparation",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "date audit present"
+      },
+      {
+        "name": "cep_cef_ges",
+        "section": "etat_initial",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "logiciel_3cl",
+        "section": "etat_initial",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "3CL-DPE 2021 (consolide oct. 2021 + mars 2024 + aout 2025)"
+      },
+      {
+        "name": "schema_deperditions",
+        "section": "etat_initial",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "confort_ete",
+        "section": "etat_initial",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "descriptif_enveloppe",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "murs described"
+      },
+      {
+        "name": "descriptif_menuiseries",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "vitrage=double_vitrage/pvc"
+      },
+      {
+        "name": "descriptif_ventilation",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "naturelle_fenetre"
+      },
+      {
+        "name": "descriptif_chauffage",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "chaudiere_bois"
+      },
+      {
+        "name": "descriptif_ecs",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "chaudiere"
+      },
+      {
+        "name": "scenario_1_target",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "final=A"
+      },
+      {
+        "name": "scenario_multi_target",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "final=A"
+      },
+      {
+        "name": "couts_et_aides",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "costs and aids populated"
+      },
+      {
+        "name": "pertinence_recommandations",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "positive_gains=2"
+      },
+      {
+        "name": "trame_mtect",
+        "section": "pedagogie",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "two parcours present"
+      },
+      {
+        "name": "recommandations_commentaires",
+        "section": "pedagogie",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      }
+    ]
+  }
+}

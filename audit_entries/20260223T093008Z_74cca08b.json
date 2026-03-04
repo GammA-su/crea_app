@@ -1,0 +1,88 @@
+{
+  "received_at": "2026-02-23T09:30:08.207938Z",
+  "data": {
+    "id": "06d655c4-ba07-4ad8-80f6-2d258a08a2e6",
+    "createdAt": 1771838481029,
+    "fullName": "test2",
+    "phone": "06",
+    "address": "test",
+    "email": "yets",
+    "ecsYear": "Inconnue",
+    "propertyStatus": "occupant",
+    "habitableSurface": 150.0,
+    "heatedSurface": 140.0,
+    "buildingComponents": {
+      "mur": {
+        "surface": 150.0,
+        "donneSur": "Une paroi enterrée",
+        "sext": 68.0,
+        "sch": 58.0,
+        "orientationPrincipale": {
+          "nord": true
+        },
+        "typeMur": "Murs en ossature bois avec isolant en remplissage à partir de 2006",
+        "epaisseur": "70 cm"
+      },
+      "murs": [
+        {
+          "surface": 150.0,
+          "donneSur": "Une paroi enterrée",
+          "sext": 68.0,
+          "sch": 58.0,
+          "orientationPrincipale": {
+            "nord": true
+          },
+          "typeMur": "Murs en ossature bois avec isolant en remplissage à partir de 2006",
+          "epaisseur": "70 cm"
+        }
+      ],
+      "plafond": {
+        "donneSur": "un bâtiment ou local à usage autre que d'habitation",
+        "typePlafond": "Toit de chaume",
+        "sext": 56.0
+      },
+      "plancher": {
+        "donneSur": "un sous-sol non chauffé",
+        "typePlancher": "Voutains sur solives métalliques"
+      },
+      "porte": {
+        "implantation": "en tunnel",
+        "nature": "Autres - Porte précédée d'un SAS",
+        "paroiSelectionnee": "Plafond: Toit de chaume donnant sur un bâtiment ou local à usage autre que d'habitation"
+      },
+      "portes": [
+        {
+          "implantation": "en tunnel",
+          "nature": "Autres - Porte précédée d'un SAS",
+          "paroiSelectionnee": "Plafond: Toit de chaume donnant sur un bâtiment ou local à usage autre que d'habitation"
+        }
+      ],
+      "fenetres": {
+        "typeMenuiserie": "Fenêtres battantes",
+        "typePose": "au nu intérieur",
+        "materiau": "Bois",
+        "fermetures": "Vénitiens extérieurs tout métal",
+        "paroiSelectionnee": "Mur 1 (Nord): Murs en ossature bois avec isolant en remplissage à partir de 2006 donnant sur Une paroi enterrée",
+        "orientation": "Est"
+      },
+      "fenetresList": [
+        {
+          "typeMenuiserie": "Fenêtres battantes",
+          "typePose": "au nu intérieur",
+          "materiau": "Bois",
+          "fermetures": "Vénitiens extérieurs tout métal",
+          "paroiSelectionnee": "Mur 1 (Nord): Murs en ossature bois avec isolant en remplissage à partir de 2006 donnant sur Une paroi enterrée",
+          "orientation": "Est"
+        }
+      ],
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage simple",
+        "generateur": "Gaz Naturel - Accumulateur gaz classique installé entre 1990 et 2000",
+        "emetteurs": "Gaz Naturel - Autre système à combustion gaz"
+      },
+      "ecs": {
+        "generateur": "Bois - Poêle à bois (bouilleur bûche) installé à partir de 2012"
+      }
+    }
+  }
+}

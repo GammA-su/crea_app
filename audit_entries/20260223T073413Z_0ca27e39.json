@@ -1,0 +1,94 @@
+{
+  "received_at": "2026-02-23T07:34:13.246114Z",
+  "data": {
+    "id": "326b5dfc-b36f-47b9-ae5f-a271c99a2c09",
+    "createdAt": 1771776696282,
+    "fullName": "test2",
+    "phone": "06",
+    "address": "yyy",
+    "email": "dds",
+    "ecsYear": "Inconnue",
+    "propertyStatus": "occupant",
+    "habitableSurface": 150.0,
+    "heatedSurface": 147.0,
+    "levelsCount": 2.0,
+    "buildingComponents": {
+      "mur": {
+        "surface": 50.0,
+        "donneSur": "Des circulations sans ouverture direct sur l'extérieur",
+        "sext": 50.0,
+        "sch": 69.0,
+        "schIsolee": true,
+        "typeMur": "Mur bois (rondin)",
+        "epaisseur": "60 cm",
+        "isolationAjoutee": {
+          "status": "inconnue",
+          "interieur": true
+        }
+      },
+      "murs": [
+        {
+          "surface": 50.0,
+          "donneSur": "Des circulations sans ouverture direct sur l'extérieur",
+          "sext": 50.0,
+          "sch": 69.0,
+          "schIsolee": true,
+          "typeMur": "Mur bois (rondin)",
+          "epaisseur": "60 cm",
+          "isolationAjoutee": {
+            "status": "inconnue",
+            "interieur": true
+          }
+        }
+      ],
+      "plafond": {
+        "donneSur": "un comble faiblement ventilé",
+        "typePlafond": "Toit de chaume",
+        "sext": 50.0
+      },
+      "plancher": {
+        "donneSur": "l'extérieur",
+        "typePlancher": "Plancher a entrevous isolant",
+        "spb": 25.0
+      },
+      "porte": {
+        "implantation": "au nu intérieur",
+        "nature": "Bois - Porte avec 30-60% de vitrage simple",
+        "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur bois (rondin) donnant sur Des circulations sans ouverture direct sur l'extérieur"
+      },
+      "portes": [
+        {
+          "implantation": "au nu intérieur",
+          "nature": "Bois - Porte avec 30-60% de vitrage simple",
+          "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur bois (rondin) donnant sur Des circulations sans ouverture direct sur l'extérieur"
+        }
+      ],
+      "fenetres": {
+        "typeMenuiserie": "Paroi en brique de verre creuse",
+        "typePose": "au nu intérieur",
+        "materiau": "Bois",
+        "fermetures": "Volets battants bois (tablier > 22mm)",
+        "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur bois (rondin) donnant sur Des circulations sans ouverture direct sur l'extérieur",
+        "orientation": "Nord"
+      },
+      "fenetresList": [
+        {
+          "typeMenuiserie": "Paroi en brique de verre creuse",
+          "typePose": "au nu intérieur",
+          "materiau": "Bois",
+          "fermetures": "Volets battants bois (tablier > 22mm)",
+          "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur bois (rondin) donnant sur Des circulations sans ouverture direct sur l'extérieur",
+          "orientation": "Nord"
+        }
+      ],
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage PAC avec relève par chaudière",
+        "generateur": "GPL - Chaudière GPL/propane/butane à condensation installée à partir de 2016",
+        "emetteurs": "Gaz Naturel - Chaudière gaz à condensation installée à partir de 2016"
+      },
+      "ecs": {
+        "generateur": "Bois - Chaudière bois (bûche) installée entre 1978 et 1994"
+      }
+    }
+  }
+}

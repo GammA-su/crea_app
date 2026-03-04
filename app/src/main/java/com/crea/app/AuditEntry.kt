@@ -8,10 +8,25 @@ data class AuditEntry(
     val id: String = UUID.randomUUID().toString(),
     val createdAt: Long = System.currentTimeMillis(),
     val visitDate: String = "",
+    val rendezVousDate: String = "",
+    val contractDate: String = "",
+    val contractFileName: String = "",
+    val contractFileUri: String = "",
+    val contractDataUrl: String = "",
+    val contractMimeType: String = "",
     val fullName: String = "",
     val phone: String = "",
     val address: String = "",
     val email: String = "",
+    val associatedClientName: String = "",
+    val invoiceAmount: Float? = null,
+    val invoiceFileName: String = "",
+    val invoiceFileUri: String = "",
+    val invoiceDataUrl: String = "",
+    val invoiceMimeType: String = "",
+    val ecsType: String = "",
+    val ecsYear: String = "",
+    val ecsVolume: String = "",
     val householdFiscalResources: String = "",
     val householdPeopleCount: String = "",
     val constructionYear: String = "",
@@ -28,12 +43,15 @@ data class BuildingComponents(
     val mur: MurComponent = MurComponent(),
     val murs: List<MurComponent> = emptyList(),
     val plafond: PlafondComponent = PlafondComponent(),
+    val plafonds: List<PlafondComponent> = emptyList(),
     val plancher: PlancherComponent = PlancherComponent(),
+    val planchers: List<PlancherComponent> = emptyList(),
     val porte: PorteComponent = PorteComponent(),
     val portes: List<PorteComponent> = emptyList(),
     val fenetres: FenetreComponent = FenetreComponent(),
     val fenetresList: List<FenetreComponent> = emptyList(),
-    val chauffage: ChauffageComponent = ChauffageComponent()
+    val chauffage: ChauffageComponent = ChauffageComponent(),
+    val ecs: EcsComponent = EcsComponent()
 )
 
 @Serializable
@@ -82,6 +100,7 @@ data class MurComponent(
 data class PlafondComponent(
     val donneSur: String = "",
     val typePlafond: String = "",
+    val sext: Float? = null,
     val isolationAjoutee: IsolationDetails = IsolationDetails(),
     val inertie: String = "",
     val uConnu: Boolean = false,
@@ -93,6 +112,9 @@ data class PlafondComponent(
 data class PlancherComponent(
     val donneSur: String = "",
     val typePlancher: String = "",
+    val spb: Float? = null,
+    val spbIsolee: Boolean = false,
+    val perimetrePlancherExt: Float? = null,
     val isolationAjoutee: IsolationDetails = IsolationDetails(),
     val inertie: String = "",
     val uConnu: Boolean = false,
@@ -138,5 +160,23 @@ data class ChauffageComponent(
     val commentaires: String = "",
     val recommandations: String = "",
     val justificatifs: String = "",
+    val imageUris: List<String> = emptyList()
+)
+
+@Serializable
+data class EcsComponent(
+    val description: String = "",
+    val systeme: String = "",
+    val type: String = "",
+    val filtreGenerateur: String = "Tous",
+    val generateur: String = "",
+    val autreGenerateur: String = "",
+    val energie: String = "",
+    val generateurPlaceHorsVolumeChauffe: Boolean = false,
+    val chaudiereMurale: Boolean = false,
+    val niveauxDesservis: Float? = null,
+    val coupleAvecSystemeSolaire: Boolean = false,
+    val anneeInstallation: String = "Inconnue",
+    val contenanceBallon: String = "",
     val imageUris: List<String> = emptyList()
 )

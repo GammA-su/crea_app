@@ -1,0 +1,1202 @@
+{
+  "generated_at": "2026-03-04T13:56:47.576302+00:00",
+  "scope": "administratif + dpe_input (audit/sortie excluded)",
+  "fields_total": 171,
+  "mapped_count": 73,
+  "not_mapped_count": 98,
+  "fields": [
+    {
+      "field": "id",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "createdAt",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#Donnee7",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_Donnee7"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "visitDate",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#rdv_date",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_rdv_date",
+        "Table_General_Bien.xml#LiColonne_Mission_Date_Visite"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "rendezVousDate",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#rdv_date",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_rdv_date"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "contractDate",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#Date_commande",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_Date_commande"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "contractFileName",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "contractFileUri",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "contractDataUrl",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "contractMimeType",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "fullName",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#proprietaire_nom",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_proprietaire_nom",
+        "Table_General_Bien.xml#LiColonne_Gen_Nom_operateur_UniquementNomFamille (reserved for future operator mapping)"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "phone",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#dordre_tel",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_dordre_tel"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "address",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#bien_adresse",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_bien_adresse"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "email",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#dordre_mail",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_dordre_mail"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "associatedClientName",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#dordre_nom",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_dordre_nom"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "invoiceAmount",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#facturation_restante",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_facturation_restante"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "invoiceFileName",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "invoiceFileUri",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "invoiceDataUrl",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "invoiceMimeType",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "ecsType",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_General.xml#LiColonne_Cmb_equipement_ecs",
+        "Table_Z_DPE_2020_Justificatifs.xml#Txt_Cmb_ECS_dpe_plus",
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "ecsYear",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/annee_installation"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "ecsVolume",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Cmb_Vs_Ballon"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "householdFiscalResources",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "not_present_in_admin_dpe_input_tables"
+    },
+    {
+      "field": "householdPeopleCount",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_General.xml#LiColonne_Cmb_Nb_occupant",
+        "Table_Z_DPE_2020_Justificatifs.xml#Txt_Cmb_Nb_occupant"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "constructionYear",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_General.xml#LiColonne_TXT_annee_construction",
+        "Table_Z_DPE_2020_Justificatifs.xml#Txt_Cmb_annee_construction_Texte"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "propertyStatus",
+      "status": "mapped",
+      "targets": [
+        "LICIEL_Dossiers.Donnees_Dossiers.xml#Donnee4",
+        "Table_Admin_Donnees_Dossiers.xml#LiColonne_Donnee4",
+        "Table_General_Bien.xml#LiColonne_Immeuble_Occupe_vide"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "habitableSurface",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_General.xml#LiColonne_TxtSurfaceHabitable",
+        "Table_Z_DPE_2020_Justificatifs.xml#Surface_habitable"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "heatedSurface",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_General.xml#LiColonne_Txt_surface_chauffee_logement",
+        "Table_Z_DPE_2020_Justificatifs.xml#Txt_surface_chauffee_logement"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "levelsCount",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_General.xml#LiColonne_Cmb_Nb_niveau",
+        "Table_Z_DPE_2020_Justificatifs.xml#Txt_Cmb_Nb_niveau"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "buildingComponents.mur.surface",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.donneSur",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.sext",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.sextIsolee",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.sch",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.schIsolee",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.isolationParoiDefautInconnu",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.orientationPrincipale.nord",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.orientationPrincipale.sud",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.orientationPrincipale.ouest",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.orientationPrincipale.est",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.typeMur",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.epaisseur",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.ancienAvecEnduitIsolant",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.doublageActive",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.doublageType",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.isolationAjoutee.status",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.isolationAjoutee.interieur",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.isolationAjoutee.exterieur",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.isolationAjoutee.repartie",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.isolationAjoutee.rupturePontsThermiques",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.isolationAjoutee.rIsolantValue",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.isolationAjoutee.epaisseurIsolantCm",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.isolationAjoutee.anneeIsolation",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.inertie",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.uConnu",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.uValue",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.mur.imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "buildingComponents.murs[].surface",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Surface_Actuel"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].donneSur",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].sext",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].sextIsolee",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].sch",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].schIsolee",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].isolationParoiDefautInconnu",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].orientationPrincipale.nord",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Orientation"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].orientationPrincipale.sud",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Orientation"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].orientationPrincipale.ouest",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Orientation"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].orientationPrincipale.est",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Orientation"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].typeMur",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].epaisseur",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].ancienAvecEnduitIsolant",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].doublageActive",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].doublageType",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].isolationAjoutee.status",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/type_isolation_justif"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].isolationAjoutee.interieur",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/type_isolation_justif"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].isolationAjoutee.exterieur",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/type_isolation_justif"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].isolationAjoutee.repartie",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/type_isolation_justif"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].isolationAjoutee.rupturePontsThermiques",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].isolationAjoutee.rIsolantValue",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].isolationAjoutee.epaisseurIsolantCm",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].isolationAjoutee.anneeIsolation",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.murs[].inertie",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Cmb_inertie_lourd"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].uConnu",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/U_calcule"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].uValue",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/U_calcule"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.murs[].imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "buildingComponents.plafond.donneSur",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plafond.typePlafond",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plafond.sext",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Surface_Actuel"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plafond.isolationAjoutee.status",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/type_isolation_justif"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plafond.isolationAjoutee.interieur",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plafond.isolationAjoutee.exterieur",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plafond.isolationAjoutee.repartie",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plafond.isolationAjoutee.rupturePontsThermiques",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plafond.isolationAjoutee.rIsolantValue",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plafond.isolationAjoutee.epaisseurIsolantCm",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plafond.isolationAjoutee.anneeIsolation",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plafond.inertie",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plafond.uConnu",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/U_calcule"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plafond.uValue",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/U_calcule"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plafond.imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "buildingComponents.plancher.donneSur",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plancher.typePlancher",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plancher.spb",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plancher.spbIsolee",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Check_donnant_sur_isole"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plancher.perimetrePlancherExt",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Text_perimetre_sur_Sext"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plancher.isolationAjoutee.status",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plancher.isolationAjoutee.interieur",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plancher.isolationAjoutee.exterieur",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plancher.isolationAjoutee.repartie",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plancher.isolationAjoutee.rupturePontsThermiques",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plancher.isolationAjoutee.rIsolantValue",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plancher.isolationAjoutee.epaisseurIsolantCm",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plancher.isolationAjoutee.anneeIsolation",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plancher.inertie",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.plancher.uConnu",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/U_calcule"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plancher.uValue",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/U_calcule"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.plancher.imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "buildingComponents.porte.implantation",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.porte.retourIsolant",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.porte.nature",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.porte.paroiSelectionnee",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.porte.soustraireSurfaceParoi",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.porte.pasEnContactParoiOpaque",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.porte.imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "buildingComponents.portes[].implantation",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.portes[].retourIsolant",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.portes[].nature",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.portes[].paroiSelectionnee",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.portes[].soustraireSurfaceParoi",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Chk_soustraire_surface"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.portes[].pasEnContactParoiOpaque",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.portes[].imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "buildingComponents.fenetres.typeMenuiserie",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetres.typePose",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetres.materiau",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetres.fermetures",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetres.paroiSelectionnee",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetres.soustraireSurfaceParoi",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetres.verandaOuPasContactOpaque",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetres.inclinaison",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetres.orientation",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetres.imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "buildingComponents.fenetresList[].typeMenuiserie",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.fenetresList[].typePose",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Cmb_Fenetre_Configuration"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.fenetresList[].materiau",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.fenetresList[].fermetures",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.fenetresList[].paroiSelectionnee",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/ComboBox_donnant_sur_nom_donnee"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.fenetresList[].soustraireSurfaceParoi",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetresList[].verandaOuPasContactOpaque",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.fenetresList[].inclinaison",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Option_inclinaison"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.fenetresList[].orientation",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.fenetresList[].imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "buildingComponents.chauffage.natureInstallation",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.chauffage.filtreGenerateur",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "mapping_pending"
+    },
+    {
+      "field": "buildingComponents.chauffage.generateur",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.chauffage.autreGenerateur",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/type_generateur_nom"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.chauffage.anneeInstallation",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/annee_installation"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.chauffage.anneeEstimee",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Annee_Installation_estimee"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.chauffage.emetteurs",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/data_fiche_technique"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.chauffage.rendements",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/data_fiche_technique"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.chauffage.commentaires",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/data_fiche_technique"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.chauffage.recommandations",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/data_fiche_technique"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.chauffage.justificatifs",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/data_fiche_technique"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.chauffage.imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    },
+    {
+      "field": "buildingComponents.ecs.description",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.ecs.type",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.ecs.generateur",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_Descriptions"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.ecs.energie",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/energie_nom"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.ecs.anneeInstallation",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/annee_installation"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.ecs.contenanceBallon",
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Cmb_Vs_Ballon"
+      ],
+      "reason": ""
+    },
+    {
+      "field": "buildingComponents.ecs.imageUris[]",
+      "status": "not_mapped_yet",
+      "targets": [],
+      "reason": "asset_or_attachment_not_mapped"
+    }
+  ]
+}

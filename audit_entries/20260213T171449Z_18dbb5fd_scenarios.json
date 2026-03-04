@@ -1,0 +1,512 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-20T15:25:27.644429",
+  "building": {
+    "reference": "6c7945b6-72be-4162-9efd-071d7c74069b",
+    "adresse": "57 rue de la corne de fer",
+    "code_postal": "",
+    "commune": "",
+    "departement": "68",
+    "type_bien": "Maison individuelle",
+    "annee_construction": 1975,
+    "surface_habitable": 141.87,
+    "nombre_niveaux": 2,
+    "altitude": 200.0,
+    "zone_climatique": "H1b",
+    "classe_dpe_actuel": "D",
+    "classe_ges_actuel": "B",
+    "cep_m2_actuel": 201.4679165005272,
+    "ges_m2_actuel": 8.37682389660087,
+    "cout_annuel_actuel": 2461.2718328232822,
+    "description_murs": "parpaing (isole)",
+    "description_toiture": "Rampants sous combles amenages (isolee)",
+    "description_plancher": "terre_plein (isole)",
+    "description_menuiseries": "double_vitrage / pvc",
+    "description_chauffage": "Radiateurs electriques",
+    "description_ecs": "Ballon electrique 200L",
+    "description_ventilation": "hygroreglable_b",
+    "diagnostiqueur_nom": "",
+    "diagnostiqueur_prenom": "",
+    "date_visite": "2025-05-25",
+    "date_rapport": "2026-02-20",
+    "numero_dpe": "6c7945b6-72be-4162-9efd-071d7c74069b"
+  },
+  "deperditions": {
+    "dp_murs": 96.72954545454544,
+    "dp_toiture": 64.35000000000001,
+    "dp_plancher": 24.190653846153847,
+    "dp_vitrage": 61.477000000000004,
+    "dp_portes": 0.0,
+    "dp_ponts_thermiques": 12.337359965034965,
+    "dp_renouvellement_air": 48.235800000000005,
+    "dp_total": 307.3203592657342
+  },
+  "consommations_initiales": {
+    "ep_chauffage": 19336.1897839298,
+    "ep_ecs": 8477.83748,
+    "ep_eclairage": 377.3742,
+    "ep_auxiliaires": 390.85184999999996,
+    "ep_refroidissement": 0.0,
+    "ep_total": 28582.253313929796,
+    "ep_m2": 201.4679165005272,
+    "ef_chauffage": 10176.941991542,
+    "ef_ecs": 4462.01972631579,
+    "ef_eclairage": 198.618,
+    "ef_auxiliaires": 205.7115,
+    "ef_total": 15043.29121785779,
+    "ef_m2": 106.03574552659329,
+    "ges_chauffage": 803.978417331818,
+    "ges_ecs": 352.49955837894737,
+    "ges_eclairage": 15.690821999999999,
+    "ges_auxiliaires": 16.2512085,
+    "ges_total": 1188.4200062107655,
+    "ges_m2": 8.37682389660087,
+    "cout_chauffage": 1665.075833825794,
+    "cout_ecs": 730.0426024356929,
+    "cout_eclairage": 32.49640532860128,
+    "cout_auxiliaires": 33.65699123319418,
+    "cout_total": 2461.2718328232822
+  },
+  "scenarios": [
+    {
+      "numero": 1,
+      "nom": "Scenario prioritaire",
+      "objectif": "Atteindre C",
+      "description": "",
+      "etapes": [
+        {
+          "ordre": 1,
+          "nom": "Etape 1: Chauffage",
+          "travaux": [
+            {
+              "lot": "Chauffage",
+              "lot_id": 6,
+              "description": "PAC geothermique",
+              "type_travaux": "chauffage_pac_geothermie",
+              "type_travaux_id": 1,
+              "cout_ht": 18000.0,
+              "cout_ttc": 32000.0,
+              "aide_mpr": 2000.0,
+              "aide_cee": 3750.0,
+              "aide_locale": 0.0,
+              "aide_totale": 20750.0,
+              "reste_a_charge": 11250.0
+            }
+          ],
+          "cout_total_ttc": 32000.0,
+          "aide_totale": 20750.0,
+          "reste_a_charge": 11250.0,
+          "classe_dpe": "B",
+          "classe_ges": "A",
+          "cep_m2": 101.15470242445524,
+          "ges_m2": 4.205906048174718,
+          "ef_m2": 53.239317065502775,
+          "cout_annuel": 1282.4742918662407,
+          "gain_ep_m2": 100.31321407607196,
+          "gain_ep_pct": 49.79116070613132,
+          "gain_ges_m2": 4.170917848426152,
+          "gain_ges_pct": 49.79116070613133,
+          "gain_facture": 1178.7975409570415,
+          "gain_cumul_ep_m2": 100.31321407607196,
+          "gain_cumul_ep_pct": 49.79116070613132,
+          "gain_cumul_ges_m2": 4.170917848426152,
+          "gain_cumul_ges_pct": 49.79116070613133,
+          "gain_cumul_facture": 1178.7975409570415,
+          "cout_cumul": 32000.0
+        },
+        {
+          "ordre": 2,
+          "nom": "Etape 2: Isolation murs",
+          "travaux": [
+            {
+              "lot": "Isolation murs",
+              "lot_id": 2,
+              "description": "Isolation des murs par l'exterieur (ITE)",
+              "type_travaux": "iso_murs_ite",
+              "type_travaux_id": 1,
+              "cout_ht": 20213.500439062995,
+              "cout_ttc": 30320.250658594494,
+              "aide_mpr": 6737.833479687665,
+              "aide_cee": 2526.6875548828743,
+              "aide_locale": 0.0,
+              "aide_totale": 24264.52103457054,
+              "reste_a_charge": 6055.729624023952
+            }
+          ],
+          "cout_total_ttc": 30320.250658594494,
+          "aide_totale": 24264.52103457054,
+          "reste_a_charge": 6055.729624023952,
+          "classe_dpe": "B",
+          "classe_ges": "A",
+          "cep_m2": 89.33184612095455,
+          "ges_m2": 3.7143241281870583,
+          "ef_m2": 47.01676111629188,
+          "cout_annuel": 1143.5666539970764,
+          "gain_ep_m2": 11.822856303500686,
+          "gain_ep_pct": 11.68789588633339,
+          "gain_ges_m2": 0.4915819199876599,
+          "gain_ges_pct": 11.687895886333385,
+          "gain_facture": 138.90763786916432,
+          "gain_cumul_ep_m2": 112.13607037957264,
+          "gain_cumul_ep_pct": 55.65951756853514,
+          "gain_cumul_ges_m2": 4.662499768413811,
+          "gain_cumul_ges_pct": 55.65951756853514,
+          "gain_cumul_facture": 1317.7051788262058,
+          "cout_cumul": 62320.250658594494
+        }
+      ],
+      "classe_dpe_finale": "B",
+      "classe_ges_finale": "A",
+      "cep_m2_final": 89.33184612095455,
+      "ges_m2_final": 3.7143241281870583,
+      "ef_m2_final": 47.01676111629188,
+      "cout_annuel_final": 1143.5666539970764,
+      "cout_total_ttc": 62320.250658594494,
+      "aide_totale": 45014.52103457054,
+      "reste_a_charge_total": 17305.729624023952,
+      "gain_facture_annuel": 1317.7051788262058,
+      "temps_retour_brut": 47.2945326921372,
+      "temps_retour_aide": 13.13323336821038
+    },
+    {
+      "numero": 2,
+      "nom": "Scenario performant",
+      "objectif": "Atteindre B",
+      "description": "",
+      "etapes": [
+        {
+          "ordre": 1,
+          "nom": "Etape 1: Chauffage",
+          "travaux": [
+            {
+              "lot": "Chauffage",
+              "lot_id": 6,
+              "description": "PAC air/air",
+              "type_travaux": "chauffage_pac_air_air",
+              "type_travaux_id": 1,
+              "cout_ht": 7000.0,
+              "cout_ttc": 14000.0,
+              "aide_mpr": 2000.0,
+              "aide_cee": 3750.0,
+              "aide_locale": 0.0,
+              "aide_totale": 19750.0,
+              "reste_a_charge": 0.0
+            }
+          ],
+          "cout_total_ttc": 14000.0,
+          "aide_totale": 19750.0,
+          "reste_a_charge": 0.0,
+          "classe_dpe": "B",
+          "classe_ges": "A",
+          "cep_m2": 104.67823689940332,
+          "ges_m2": 4.352410902659401,
+          "ef_m2": 55.0938088944228,
+          "cout_annuel": 1323.8725663864748,
+          "gain_ep_m2": 96.78967960112388,
+          "gain_ep_pct": 48.04222989066877,
+          "gain_ges_m2": 4.024412993941469,
+          "gain_ges_pct": 48.04222989066878,
+          "gain_facture": 1137.3992664368075,
+          "gain_cumul_ep_m2": 96.78967960112388,
+          "gain_cumul_ep_pct": 48.04222989066877,
+          "gain_cumul_ges_m2": 4.024412993941469,
+          "gain_cumul_ges_pct": 48.04222989066878,
+          "gain_cumul_facture": 1137.3992664368075,
+          "cout_cumul": 14000.0
+        },
+        {
+          "ordre": 2,
+          "nom": "Etape 2: Isolation murs",
+          "travaux": [
+            {
+              "lot": "Isolation murs",
+              "lot_id": 2,
+              "description": "Isolation des murs par l'interieur (ITI)",
+              "type_travaux": "iso_murs_iti",
+              "type_travaux_id": 1,
+              "cout_ht": 11791.208589453414,
+              "cout_ttc": 20213.500439062995,
+              "aide_mpr": 2526.6875548828743,
+              "aide_cee": 2021.3500439062996,
+              "aide_locale": 0.0,
+              "aide_totale": 19548.037598789175,
+              "reste_a_charge": 665.4628402738199
+            }
+          ],
+          "cout_total_ttc": 20213.500439062995,
+          "aide_totale": 19548.037598789175,
+          "reste_a_charge": 665.4628402738199,
+          "classe_dpe": "B",
+          "classe_ges": "A",
+          "cep_m2": 91.80785165535826,
+          "ges_m2": 3.8172738319859496,
+          "ef_m2": 48.319921923872776,
+          "cout_annuel": 1172.6574313275223,
+          "gain_ep_m2": 12.870385244045053,
+          "gain_ep_pct": 12.295187256940144,
+          "gain_ges_m2": 0.5351370706734517,
+          "gain_ges_pct": 12.295187256940133,
+          "gain_facture": 151.21513505895246,
+          "gain_cumul_ep_m2": 109.66006484516893,
+          "gain_cumul_ep_pct": 54.43053502014153,
+          "gain_cumul_ges_m2": 4.55955006461492,
+          "gain_cumul_ges_pct": 54.43053502014153,
+          "gain_cumul_facture": 1288.61440149576,
+          "cout_cumul": 34213.50043906299
+        }
+      ],
+      "classe_dpe_finale": "B",
+      "classe_ges_finale": "A",
+      "cep_m2_final": 91.80785165535826,
+      "ges_m2_final": 3.8172738319859496,
+      "ef_m2_final": 48.319921923872776,
+      "cout_annuel_final": 1172.6574313275223,
+      "cout_total_ttc": 34213.50043906299,
+      "aide_totale": 39298.037598789175,
+      "reste_a_charge_total": 0.0,
+      "gain_facture_annuel": 1288.61440149576,
+      "temps_retour_brut": 26.55061157111829,
+      "temps_retour_aide": -3.945739822420349
+    }
+  ],
+  "comparison": [
+    {
+      "scenario_numero": 1,
+      "scenario_nom": "Scenario prioritaire",
+      "nb_etapes": 2,
+      "classe_initiale": "D",
+      "classe_finale": "B",
+      "cep_m2_initial": 201.4679165005272,
+      "cep_m2_final": 89.33184612095455,
+      "gain_ep_pct": 55.65951756853514,
+      "ges_m2_initial": 8.37682389660087,
+      "ges_m2_final": 3.7143241281870583,
+      "gain_ges_pct": 55.65951756853514,
+      "cout_total_ttc": 62320.250658594494,
+      "aide_totale": 45014.52103457054,
+      "reste_a_charge": 17305.729624023952,
+      "gain_facture_annuel": 1317.7051788262058,
+      "temps_retour_aide": 13.13323336821038
+    },
+    {
+      "scenario_numero": 2,
+      "scenario_nom": "Scenario performant",
+      "nb_etapes": 2,
+      "classe_initiale": "D",
+      "classe_finale": "B",
+      "cep_m2_initial": 201.4679165005272,
+      "cep_m2_final": 91.80785165535826,
+      "gain_ep_pct": 54.43053502014153,
+      "ges_m2_initial": 8.37682389660087,
+      "ges_m2_final": 3.8172738319859496,
+      "gain_ges_pct": 54.43053502014153,
+      "cout_total_ttc": 34213.50043906299,
+      "aide_totale": 39298.037598789175,
+      "reste_a_charge": 0.0,
+      "gain_facture_annuel": 1288.61440149576,
+      "temps_retour_aide": -3.945739822420349
+    }
+  ],
+  "recommandation_generale": "Generation automatique sans LLM (fallback).",
+  "observations": "Score OPIQIBI: 18.04/20",
+  "opiqibi_score": 18.04,
+  "opiqibi_detail": {
+    "total": 18.04,
+    "passing": true,
+    "eliminatory_failures": [],
+    "section_scores": {
+      "structure": 13.0,
+      "preparation": 14.0,
+      "etat_initial": 13.0,
+      "descriptif": 20.0,
+      "scenarios": 16.0,
+      "pedagogie": 7.0
+    },
+    "details": [
+      {
+        "name": "numero_ademe",
+        "section": "structure",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "reference_dpe present"
+      },
+      {
+        "name": "sommaire",
+        "section": "structure",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "lexique",
+        "section": "structure",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "synthese",
+        "section": "structure",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "coordonnees_auditeur",
+        "section": "preparation",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "coordonnees_particulier",
+        "section": "preparation",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "date_visite",
+        "section": "preparation",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "date visite present"
+      },
+      {
+        "name": "date_restitution",
+        "section": "preparation",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "date audit present"
+      },
+      {
+        "name": "cep_cef_ges",
+        "section": "etat_initial",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "logiciel_3cl",
+        "section": "etat_initial",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "3CL-DPE 2021 (consolide oct. 2021 + mars 2024 + aout 2025)"
+      },
+      {
+        "name": "schema_deperditions",
+        "section": "etat_initial",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "confort_ete",
+        "section": "etat_initial",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "descriptif_enveloppe",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "murs described"
+      },
+      {
+        "name": "descriptif_menuiseries",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "vitrage=double_vitrage/pvc"
+      },
+      {
+        "name": "descriptif_ventilation",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "hygroreglable_b"
+      },
+      {
+        "name": "descriptif_chauffage",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "radiateur_electrique"
+      },
+      {
+        "name": "descriptif_ecs",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "ballon_electrique"
+      },
+      {
+        "name": "scenario_1_target",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "final=B"
+      },
+      {
+        "name": "scenario_multi_target",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "final=B"
+      },
+      {
+        "name": "couts_et_aides",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "costs and aids populated"
+      },
+      {
+        "name": "pertinence_recommandations",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "positive_gains=4"
+      },
+      {
+        "name": "trame_mtect",
+        "section": "pedagogie",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "two parcours present"
+      },
+      {
+        "name": "recommandations_commentaires",
+        "section": "pedagogie",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      }
+    ]
+  }
+}

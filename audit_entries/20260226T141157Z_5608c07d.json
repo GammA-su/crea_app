@@ -1,0 +1,179 @@
+{
+  "received_at": "2026-02-26T14:11:57.422959Z",
+  "data": {
+    "id": "b13718fe-b2af-4387-92a3-f0413d18d14e",
+    "createdAt": 1772109526246,
+    "fullName": "test",
+    "phone": "0651595034",
+    "address": "test",
+    "email": "test@test.fr",
+    "invoiceAmount": 800.0,
+    "ecsYear": "Inconnue",
+    "householdFiscalResources": "53000",
+    "householdPeopleCount": "5",
+    "constructionYear": "1990",
+    "propertyStatus": "occupant",
+    "habitableSurface": 150.0,
+    "heatedSurface": 140.0,
+    "levelsCount": 5.0,
+    "imageUris": [
+      "content://com.android.providers.media.documents/document/image%3A1000006835"
+    ],
+    "buildingComponents": {
+      "mur": {
+        "surface": 50.0,
+        "donneSur": "Un local non chauffé non accessible",
+        "orientationPrincipale": {
+          "nord": true
+        },
+        "typeMur": "Mur en pierre de taille et moellons avec remplissage tout venant",
+        "epaisseur": "70 cm"
+      },
+      "murs": [
+        {
+          "surface": 50.0,
+          "donneSur": "Un local non chauffé non accessible",
+          "orientationPrincipale": {
+            "nord": true
+          },
+          "typeMur": "Mur en pierre de taille et moellons avec remplissage tout venant",
+          "epaisseur": "70 cm"
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "Un espace tampon scolarisé (veranda, loggia fermée)",
+          "orientationPrincipale": {
+            "sud": true
+          },
+          "typeMur": "Mur en briques pleines doubles avec lame d'air",
+          "epaisseur": "75 cm"
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "Un comble fortement ventilé",
+          "orientationPrincipale": {
+            "ouest": true
+          },
+          "typeMur": "Mur en briques anciennes pleines doubles avec lame d'air",
+          "isolationAjoutee": {
+            "status": "renseignée",
+            "interieur": true
+          }
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "Un comble faiblement ventilé",
+          "orientationPrincipale": {
+            "est": true
+          },
+          "typeMur": "Mur en pan de bois avec remplissage tout venant",
+          "epaisseur": "≤ 40 cm",
+          "isolationAjoutee": {
+            "status": "renseignée",
+            "exterieur": true
+          }
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "Un comble très faiblement ventilé",
+          "orientationPrincipale": {
+            "nord": true
+          },
+          "typeMur": "Mur en briques pleines simples",
+          "epaisseur": "45 cm"
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "Un bâtiment ou un local à usage autre que d'habitation",
+          "typeMur": "Mur en briques anciennes pleines simples",
+          "epaisseur": "60 cm"
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "Des circulations sans ouverture direct sur l'extérieur",
+          "orientationPrincipale": {
+            "est": true
+          },
+          "typeMur": "Brique terre cuite alvéolaire",
+          "epaisseur": "60 cm"
+        }
+      ],
+      "plafond": {
+        "donneSur": "un local chauffé",
+        "typePlafond": "Dalle béton"
+      },
+      "plafonds": [
+        {
+          "donneSur": "un local chauffé",
+          "typePlafond": "Dalle béton"
+        },
+        {
+          "donneSur": "un cellier",
+          "typePlafond": "Plafond sous solives bois"
+        }
+      ],
+      "plancher": {
+        "donneSur": "l'extérieur",
+        "typePlancher": "Voutains sur solives métalliques"
+      },
+      "planchers": [
+        {
+          "donneSur": "l'extérieur",
+          "typePlancher": "Voutains sur solives métalliques"
+        },
+        {
+          "donneSur": "un garage privé collectif",
+          "typePlancher": "Plancher a entrevous isolant",
+          "isolationAjoutee": {
+            "status": "renseignée",
+            "interieur": true
+          }
+        }
+      ],
+      "porte": {
+        "implantation": "au nu intérieur",
+        "nature": "Métal - Porte opaque pleine",
+        "paroiSelectionnee": "Mur 1 (Nord): Mur en pierre de taille et moellons avec remplissage tout venant donnant sur Un local non chauffé non accessible"
+      },
+      "portes": [
+        {
+          "implantation": "au nu intérieur",
+          "nature": "Métal - Porte opaque pleine",
+          "paroiSelectionnee": "Mur 1 (Nord): Mur en pierre de taille et moellons avec remplissage tout venant donnant sur Un local non chauffé non accessible"
+        },
+        {
+          "implantation": "en tunnel",
+          "nature": "Autres - Porte précédée d'un SAS",
+          "paroiSelectionnee": "Mur 3 (Ouest): Mur en briques anciennes pleines doubles avec lame d'air donnant sur Un comble fortement ventilé"
+        }
+      ],
+      "fenetres": {
+        "typeMenuiserie": "Paroi en brique de verre pleine",
+        "typePose": "au nu intérieur",
+        "materiau": "Bois",
+        "fermetures": "Volets battants PVC (tablier < 22mm)",
+        "paroiSelectionnee": "Mur 3 (Ouest): Mur en briques anciennes pleines doubles avec lame d'air donnant sur Un comble fortement ventilé",
+        "inclinaison": "< 75°",
+        "orientation": "Nord"
+      },
+      "fenetresList": [
+        {
+          "typeMenuiserie": "Paroi en brique de verre pleine",
+          "typePose": "au nu intérieur",
+          "materiau": "Bois",
+          "fermetures": "Volets battants PVC (tablier < 22mm)",
+          "paroiSelectionnee": "Mur 3 (Ouest): Mur en briques anciennes pleines doubles avec lame d'air donnant sur Un comble fortement ventilé",
+          "inclinaison": "< 75°",
+          "orientation": "Nord"
+        }
+      ],
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage simple",
+        "generateur": "GPL - Chaudière GPL/propane/butane classique installée avant 1981"
+      },
+      "ecs": {
+        "generateur": "Electrique - Chauffe eau électrique instantané"
+      }
+    }
+  }
+}

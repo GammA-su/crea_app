@@ -1,8 +1,14 @@
 package com.crea.app
 
 import android.content.Intent
+import android.content.Context
+import android.app.DatePickerDialog
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
+import android.widget.Toast
+import android.app.DownloadManager
+import android.provider.OpenableColumns
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -10,14 +16,18 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -26,6 +36,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
@@ -44,6 +55,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -59,21 +71,30 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.doubleOrNull
 
 private val CreaColorScheme = lightColorScheme(
-    primary = Color(0xFF146B7A),
+    primary = Color(0xFF0F4D7D),
     onPrimary = Color.White,
-    secondary = Color(0xFFB46A2A),
-    background = Color(0xFFF8F6F1),
+    secondary = Color(0xFFD27D2C),
+    background = Color(0xFFEFF4FF),
     surface = Color.White,
-    onSurface = Color(0xFF1B1B1B)
+    onSurface = Color(0xFF132436)
 )
 
 private val wallFacingOptions = listOf(
@@ -164,6 +185,7 @@ private val inertiaOptions = listOf(
 
 private val plafondDonneSurOptions = listOf(
     "un local chauffé",
+    "un cellier",
     "l'extérieur (combles aménagés)",
     "l'extérieur (terrasse)",
     "d'autres dépendances",
@@ -307,40 +329,440 @@ private val orientationSimpleOptions = listOf("Nord", "Sud", "Est", "Ouest")
 private val chauffageNatureInstallationOptions = listOf(
     "Installation de chauffage simple",
     "Installation de chauffage avec chauffage solaire",
-    "Installation de chauffage avec appoint (insert, poêle bois, biomasse)",
-    "Installation de chauffage avec appoint (insert, poêle bois, biomasse) et chauffage électrique dans la salle de bain",
+    "Installation de chauffage avec appoint (insert/poêle bois/biomasse)",
+    "Installation de chauffage avec appoint (insert/poêle bois/biomasse) et chauffage électrique dans la salle de bain",
+    "Installation de chauffage avec chauffage solaire avec appoint (insert, poêle bois, biomasse)",
     "Installation de chauffage par (insert/poêle bois/biomasse) avec un chauffage électrique dans la salle de bain",
     "Installation de chauffage chaudière bois avec relève par chaudière ou une PAC",
     "Installation de chauffage PAC avec relève par chaudière",
     "Installation de chauffage PAC avec relève par chaudière condensation (Hybride)",
-    "Installation de chauffage PAC avec relève par chaudière avec appoint (insert/poêle bois/biomasse)",
-    "Installation de chauffage collectif avec base et appoint",
-    "Convecteurs bi-jonction"
+    "Installation de chauffage PAC avec relève par chaudière avec appoint (insert/poêle bois/biomasse)"
 )
 
 private val chauffageFilters = listOf("Tous", "Electricité", "Gaz", "GPL", "Fioul", "Bois", "Autres")
 
-private val generateurElectriciteOptions = listOf(
-    "Electrique - Chaudière électrique",
-    "Electrique - Convecteur électrique NFC, NF** et NF***",
-    "Electrique - Radiateur électrique à accumulation",
-    "Electrique - Radiateur électrique à inertie (modélisé comme un radiateur à accumulation)",
-    "Electrique - Radiateur électrique à inertie (modélisé comme un radiateur NFC, NF** et NF***)",
-    "Electrique - Radiateur électrique à fluide caloporteur (modélisé comme un radiateur à accumulation)",
-    "Electrique - Radiateur électrique à fluide caloporteur (modélisé comme un radiateur NFC, NF** et NF***)",
-    "Electrique - PAC air/air sans réseau de distribution installée avant 2008",
-    "Electrique - PAC air/air sans réseau de distribution installée entre 2008 et 2014",
-    "Electrique - PAC air/air sans réseau de distribution installée à partir de 2015",
-    "Electrique - PAC air/air installée avant 2008",
-    "Electrique - PAC air/air installée entre 2008 et 2014",
-    "Electrique - PAC air/air installée à partir de 2015",
-    "Electrique - Plancher rayonnant électrique avec régulation terminale",
-    "Electrique - Plancher rayonnant électrique sans régulation terminale",
-    "Electrique - Plafond rayonnant électrique avec régulation terminale",
-    "Electrique - Plafond rayonnant électrique sans régulation terminale",
-    "Electrique - Autres émetteurs à effet joule",
-    "Autre (saisie manuelle)"
-)
+private val generateurOptions = """
+Electrique - Chaudière électrique
+Electrique - Convecteur électrique NFC, NF** et NF***
+Electrique - Radiateur électrique à accumulation
+Electrique - Radiateur électrique à inertie (modélisé comme un radiateur à accumulation)
+Electrique - Radiateur électrique à inertie (modélisé comme un radiateur NFC, NF** et NF***)
+Electrique - Radiateur électrique à fluide caloporteur (modélisé comme un radiateur à accumulation)
+Electrique - Radiateur électrique à fluide caloporteur (modélisé comme un radiateur NFC, NF** et NF***)
+Electrique - Radiateur électrique NFC, NF** et NF***
+Electrique - PAC air/air installée avant 2008
+Electrique - PAC air/air installée entre 2008 et 2014
+Electrique - PAC air/air installée à partir de 2015
+Electrique - PAC air/air sans réseau de distribution installée avant 2008
+Electrique - PAC air/air sans réseau de distribution installée entre 2008 et 2014
+Electrique - PAC air/air sans réseau de distribution installée à partir de 2015
+Electrique - PAC air/eau installée avant 2008
+Electrique - PAC air/eau installée entre 2008 et 2014
+Electrique - PAC air/eau installée entre 2015 et 2016
+Electrique - PAC air/eau installée à partir de 2017
+Electrique - PAC eau/eau installée avant 2008
+Electrique - PAC eau/eau installée entre 2008 et 2014
+Electrique - PAC eau/eau installée entre 2015 et 2016
+Electrique - PAC eau/eau installée à partir de 2017
+Electrique - PAC géothermique installée avant 2008
+Electrique - PAC géothermique installée entre 2008 et 2014
+Electrique - PAC géothermique installée entre 2015 et 2016
+Electrique - PAC géothermique installée à partir de 2017
+Electrique - PAC eau glycolée/eau installée avant 2008
+Electrique - PAC eau glycolée/eau installée entre 2008 et 2014
+Electrique - PAC eau glycolée/eau installée entre 2015 et 2016
+Electrique - PAC eau glycolée/eau installée à partir de 2017
+Electrique - Panneau rayonnant électrique NFC, NF** et NF***
+Electrique - Plancher rayonnant électrique avec régulation terminale
+Electrique - Plancher rayonnant électrique sans régulation terminale
+Electrique - Plafond rayonnant électrique avec régulation terminale
+Electrique - Plafond rayonnant électrique sans régulation terminale
+Electrique - Autres émetteurs à effet joule
+Gaz Naturel - Chaudière gaz classique installée avant 1981
+Gaz Naturel - Chaudière gaz classique installée entre 1981 et 1985
+Gaz Naturel - Chaudière gaz classique installée entre 1986 et 1990
+Gaz Naturel - Chaudière gaz standard installée entre 1991 et 2000
+Gaz Naturel - Chaudière gaz standard installée entre 2001 et 2015
+Gaz Naturel - Chaudière gaz standard installée à partir de 2016
+Gaz Naturel - Chaudière gaz basse température installée entre 1991 et 2000
+Gaz Naturel - Chaudière gaz basse température installée entre 2001 et 2015
+Gaz Naturel - Chaudière gaz basse température installée à partir de 2016
+Gaz Naturel - Chaudière gaz à condensation installée entre 1981 et 1985
+Gaz Naturel - Chaudière gaz à condensation installée entre 1986 et 2000
+Gaz Naturel - Chaudière gaz à condensation installée entre 2001 et 2015
+Gaz Naturel - Chaudière gaz à condensation installée à partir de 2016
+Gaz Naturel - Générateur à air chaud à combustion installé avant 2006
+Gaz Naturel - Générateur à air chaud à combustion standard installé à partir de 2006
+Gaz Naturel - Générateur à air chaud à combustion à condensation installé à partir de 2006
+Gaz Naturel - Radiateur à gaz indépendant ou autonome installé avant 2006
+Gaz Naturel - Radiateur à gaz indépendant ou autonome installé à partir de 2006
+Gaz Naturel - Autre système à combustion gaz
+GPL - Chaudière GPL/propane/butane classique installée avant 1981
+GPL - Chaudière GPL/propane/butane classique installée entre 1981 et 1985
+GPL - Chaudière GPL/propane/butane classique installée entre 1986 et 1990
+GPL - Chaudière GPL/propane/butane standard installée entre 1991 et 2000
+GPL - Chaudière GPL/propane/butane standard installée entre 2001 et 2015
+GPL - Chaudière GPL/propane/butane standard installée à partir de 2016
+GPL - Chaudière GPL/propane/butane basse température installée entre 1991 et 2000
+GPL - Chaudière GPL/propane/butane basse température installée entre 2001 et 2015
+GPL - Chaudière GPL/propane/butane basse température installée à partir de 2016
+GPL - Chaudière GPL/propane/butane à condensation installée entre 1981 et 1985
+GPL - Chaudière GPL/propane/butane à condensation installée entre 1986 et 2000
+GPL - Chaudière GPL/propane/butane à condensation installée entre 2001 et 2015
+GPL - Chaudière GPL/propane/butane à condensation installée à partir de 2016
+GPL - Poêle GPL
+GPL - Radiateur à gaz indépendant ou autonome installé avant 2006
+GPL - Radiateur à gaz indépendant ou autonome installé à partir de 2006
+Charbon - Chaudière charbon installée avant 1978
+Charbon - Chaudière charbon installée entre 1978 et 1994
+Charbon - Chaudière charbon installée entre 1995 et 2003
+Charbon - Chaudière charbon installée entre 2004 et 2012
+Charbon - Chaudière charbon installée entre 2013 et 2017
+Charbon - Chaudière charbon installée entre 2018 et 2019
+Charbon - Chaudière charbon installée à partir de 2020
+Charbon - Poêle charbon
+Charbon - Autre système à combustion autres énergies fossiles (charbon, pétrole etc.)
+Fioul - Chaudière fioul basse température installée après 2015
+Fioul - Chaudière fioul à condensation installée entre 1996 et 2015
+Fioul - Chaudière fioul à condensation installée à partir de 2016
+Fioul - Poêle fioul
+Fioul - Système collectif par défaut en absence d'information : chaudière fioul pénalisante
+Fioul - Autre système à combustion fioul
+Fioul - Chaudière fioul classique installée avant 1970
+Fioul - Chaudière fioul classique installée entre 1970 et 1975
+Fioul - Chaudière fioul classique installée entre 1976 et 1980
+Fioul - Chaudière fioul classique installée entre 1981 et 1990
+Fioul - Chaudière fioul standard installée entre 1991 et 2015
+Fioul - Chaudière fioul standard installée à partir de 2016
+Bois - Chaudière bois (bûche) installée avant 1978
+Bois - Chaudière bois (bûche) installée entre 1978 et 1994
+Bois - Chaudière bois (bûche) installée entre 1995 et 2003
+Bois - Chaudière bois (bûche) installée entre 2004 et 2012
+Bois - Chaudière bois (bûche) installée entre 2013 et 2017
+Bois - Chaudière bois (bûche) installée entre 2018 et 2019
+Bois - Chaudière bois (bûche) installée à partir de 2020
+Bois - Chaudière bois (granulés) installée avant 1978
+Bois - Chaudière bois (granulés) installée entre 1978 et 1994
+Bois - Chaudière bois (granulés) installée entre 1995 et 2003
+Bois - Chaudière bois (granulés) installée entre 2004 et 2012
+Bois - Chaudière bois (granulés) installée entre 2013 et 2019
+Bois - Chaudière bois (granulés) installée à partir de 2020
+Bois - Chaudière bois (plaquette) installée avant 1978
+Bois - Chaudière bois (plaquette) installée entre 1978 et 1994
+Bois - Chaudière bois (plaquette) installée entre 1995 et 2003
+Bois - Chaudière bois (plaquette) installée entre 2004 et 2012
+Bois - Chaudière bois (plaquette) installée entre 2013 et 2017
+Bois - Chaudière bois (plaquette) installée entre 2018 et 2019
+Bois - Chaudière bois (plaquette) installée à partir de 2020
+Bois - Cuisinière installée avant 1990
+Bois - Cuisinière installée entre 1990 et 2004
+Bois - Cuisinière installée à partir de 2005 sans label flamme verte
+Bois - Cuisinière installée de 2005 à 2006 avec label flamme verte
+Bois - Cuisinière installée de 2007 à 2017 avec label flamme verte
+Bois - Cuisinière installée à partir de 2018 avec label flamme verte
+Bois - Foyer fermé installé avant 1990
+Bois - Foyer fermé installé entre 1990 et 2004
+Bois - Foyer fermé installé à partir de 2005 sans label flamme verte
+Bois - Foyer fermé installé de 2005 à 2006 avec label flamme verte
+Bois - Foyer fermé installé de 2007 à 2017 avec label flamme verte
+Bois - Foyer fermé installé à partir de 2018 avec label flamme verte
+Bois - Insert installé avant 1990
+Bois - Insert installé entre 1990 et 2004
+Bois - Insert installé à partir de 2005 sans label flamme verte
+Bois - Insert installé de 2005 à 2006 avec label flamme verte
+Bois - Insert installé de 2007 à 2017 avec label flamme verte
+Bois - Insert installé à partir de 2018 avec label flamme verte
+Bois - Poêle à bois (bouilleur bûche) installé avant 2012
+Bois - Poêle à bois (bouilleur bûche) installé à partir de 2012
+Bois - Poêle à bois (bouilleur granulés) installé avant 2012
+Bois - Poêle à bois (bouilleur granulés) installé à partir de 2012
+Bois - Poêle à granulés installée avant 2012 ou sans label flamme verte
+Bois - Poêle à granulés flamme verte installé entre 2012 et 2019
+Bois - Poêle à granulés flamme verte installé à partir de 2020
+Bois - Poêle à bois (bûche) installé avant 1990
+Bois - Poêle à bois (bûche) installé entre 1990 et 2004
+Bois - Poêle à bois (bûche) installé à partir de 2005 sans label flamme verte
+Bois - Poêle à bois (bûche) installé de 2005 à 2006 avec label flamme verte
+Bois - Poêle à bois (bûche) installé de 2007 à 2017 avec label flamme verte
+Bois - Poêle à bois (bûche) installé à partir de 2018 avec label flamme verte
+Bois - Autre système à combustion bois
+Réseau de chaleur non isolé
+Réseau de chaleur isolé
+Réseau de chaleur non répertorié ou inconnu
+Réseau de chaleur - Chaudière(s) charbon multi bâtiment modélisée comme un réseau de chaleur
+Réseau de chaleur - Chaudière(s) bois multi bâtiment modélisée comme un réseau de chaleur
+Réseau de chaleur - Pompe(s) à chaleur multi bâtiment modélisée comme un réseau de chaleur
+Réseau de chaleur - Chaudière(s) gaz multi bâtiment modélisée comme un réseau de chaleur
+Réseau de chaleur - Chaudière(s) GPL multi bâtiment modélisée comme un réseau de chaleur
+Réseau de chaleur - Chaudière(s) fioul multi bâtiment modélisée comme un réseau de chaleur
+""".trimIndent().lines().map { it.trim() }.filter { it.isNotBlank() }
+
+private fun generateurOptionsForFilter(filter: String): List<String> {
+    val filtered = when (filter) {
+        "Tous" -> generateurOptions
+        "Electricité" -> generateurOptions.filter { it.startsWith("Electrique -") }
+        "Gaz" -> generateurOptions.filter { it.startsWith("Gaz Naturel -") }
+        "GPL" -> generateurOptions.filter { it.startsWith("GPL -") }
+        "Fioul" -> generateurOptions.filter { it.startsWith("Fioul -") }
+        "Bois" -> generateurOptions.filter { it.startsWith("Bois -") }
+        "Autres" -> generateurOptions.filter {
+            it.startsWith("Charbon -") || it.startsWith("Réseau de chaleur")
+        }
+        else -> emptyList()
+    }
+    return filtered
+}
+
+private val chauffageEmetteurOptions = """
+Gaz Naturel - Chaudière gaz classique installée avant 1981
+Gaz Naturel - Chaudière gaz classique installée entre 1981 et 1985
+Gaz Naturel - Chaudière gaz classique installée entre 1986 et 1990
+Gaz Naturel - Chaudière gaz standard installée entre 1991 et 2000
+Gaz Naturel - Chaudière gaz standard installée entre 2001 et 2015
+Gaz Naturel - Chaudière gaz standard installée à partir de 2016
+Gaz Naturel - Chaudière gaz basse température installée entre 1991 et 2000
+Gaz Naturel - Chaudière gaz basse température installée entre 2001 et 2015
+Gaz Naturel - Chaudière gaz basse température installée à partir de 2016
+Gaz Naturel - Chaudière gaz à condensation installée entre 1981 et 1985
+Gaz Naturel - Chaudière gaz à condensation installée entre 1986 et 2000
+Gaz Naturel - Chaudière gaz à condensation installée entre 2001 et 2015
+Gaz Naturel - Chaudière gaz à condensation installée à partir de 2016
+Gaz Naturel - Autre système à combustion gaz
+GPL - Chaudière GPL/propane/butane classique installée avant 1981
+GPL - Chaudière GPL/propane/butane classique installée entre 1981 et 1985
+GPL - Chaudière GPL/propane/butane classique installée entre 1986 et 1990
+GPL - Chaudière GPL/propane/butane standard installée entre 1991 et 2000
+GPL - Chaudière GPL/propane/butane standard installée entre 2001 et 2015
+GPL - Chaudière GPL/propane/butane standard installée à partir de 2016
+GPL - Chaudière GPL/propane/butane basse température installée entre 1991 et 2000
+GPL - Chaudière GPL/propane/butane basse température installée entre 2001 et 2015
+GPL - Chaudière GPL/propane/butane basse température installée à partir de 2016
+GPL - Chaudière GPL/propane/butane à condensation installée entre 1981 et 1985
+GPL - Chaudière GPL/propane/butane à condensation installée entre 1986 et 2000
+GPL - Chaudière GPL/propane/butane à condensation installée entre 2001 et 2015
+GPL - Chaudière GPL/propane/butane à condensation installée à partir de 2016
+Fioul - Chaudière fioul classique installée avant 1970
+Fioul - Chaudière fioul classique installée entre 1970 et 1975
+Fioul - Chaudière fioul classique installée entre 1976 et 1980
+Fioul - Chaudière fioul classique installée entre 1981 et 1990
+Fioul - Chaudière fioul standard installée entre 1991 et 2015
+Fioul - Chaudière fioul standard installée à partir de 2016
+Fioul - Chaudière fioul basse température installée entre 1991 et 2015
+Fioul - Chaudière fioul basse température installée après 2015
+Fioul - Chaudière fioul à condensation installée entre 1996 et 2015
+Fioul - Chaudière fioul à condensation installée à partir de 2016
+Fioul - Système collectif par défaut en absence d'information : chaudière fioul pénalisante
+Fioul - Autre système à combustion fioul
+Charbon - Chaudière charbon installée avant 1978
+Charbon - Chaudière charbon installée entre 1978 et 1994
+Charbon - Chaudière charbon installée entre 1995 et 2003
+Charbon - Chaudière charbon installée entre 2004 et 2012
+Charbon - Chaudière charbon installée entre 2013 et 2017
+Charbon - Chaudière charbon installée entre 2018 et 2019
+Charbon - Chaudière charbon installée à partir de 2020
+Charbon - Autre système à combustion autres energies fossiles (charbon, pétrole etc...)
+Bois - Chaudière bois (bûche) installée avant 1978
+Bois - Chaudière bois (bûche) installée entre 1978 et 1994
+Bois - Chaudière bois (bûche) installée entre 1995 et 2003
+Bois - Chaudière bois (bûche) installée entre 2004 et 2012
+Bois - Chaudière bois (bûche) installée entre 2013 et 2017
+Bois - Chaudière bois (bûche) installée entre 2018 et 2019
+Bois - Chaudière bois (bûche) installée à partir de 2020
+Bois - Chaudière bois (granulés) installée avant 1978
+Bois - Chaudière bois (granulés) installée entre 1978 et 1994
+Bois - Chaudière bois (granulés) installée entre 1995 et 2003
+Bois - Chaudière bois (granulés) installée entre 2004 et 2012
+Bois - Chaudière bois (granulés) installée entre 2013 et 2019
+Bois - Chaudière bois (granulés) installée à partir de 2020
+Bois - Chaudière bois (plaquette) installée avant 1978
+Bois - Chaudière bois (plaquette) installée entre 1978 et 1994
+Bois - Chaudière bois (plaquette) installée entre 1995 et 2003
+Bois - Chaudière bois (plaquette) installée entre 2004 et 2012
+Bois - Chaudière bois (plaquette) installée entre 2013 et 2017
+Bois - Chaudière bois (plaquette) installée entre 2018 et 2019
+Bois - Chaudière bois (plaquette) installée à partir de 2020
+Bois - Poêle à bois (bouilleur bûche) installé avant 2012
+Bois - Poêle à bois (bouilleur bûche) installé à partir de 2012
+Bois - Poêle à bois (bouilleur granulés) installé avant 2012
+Bois - Poêle à bois (bouilleur granulés) installé à partir de 2012
+Bois - Autre système à combustion bois
+""".trimIndent().lines().map { it.trim() }.filter { it.isNotBlank() }.distinct()
+
+private val ecsGenerateurOptions = """
+- Electrique - Chauffe eau électrique instantané
+- Electrique - Ballon électrique à accumulation vertical (**autres catégorie ou inconnue**) *(wording slightly blurry in screenshot; may be “autre catégorie…”)*
+- Electrique - Ballon électrique à accumulation vertical (catégorie B ou 2 étoiles)
+- Electrique - Ballon électrique à accumulation vertical (catégorie C ou 3 étoiles)
+- Electrique - Ballon électrique à accumulation horizontal
+- Electrique - Chauffe-eau thermodynamique sur air ambiant (sur local non chauffé) installé avant 2010
+- Electrique - Chauffe-eau thermodynamique sur air ambiant (sur local non chauffé) installé entre 2010 et 2014
+- Electrique - Chauffe-eau thermodynamique sur air ambiant (sur local non chauffé) installé à partir de 2015
+- Electrique - Chauffe-eau thermodynamique sur air extérieur installé avant 2010
+- Electrique - Chauffe-eau thermodynamique sur air extérieur installé entre 2010 et 2014
+- Electrique - Chauffe-eau thermodynamique sur air extérieur installé à partir de 2015
+- Electrique - Chauffe-eau thermodynamique sur air extrait installé avant 2010
+- Electrique - Chauffe-eau thermodynamique sur air extrait installé entre 2010 et 2014
+- Electrique - Chauffe-eau thermodynamique sur air extrait installé à partir de 2015
+- Electrique - Chaudière électrique
+- Electrique - PAC air/eau installée avant 2008
+- Electrique - PAC air/eau installée entre 2008 et 2014
+- Electrique - PAC air/eau installée entre 2015 et 2016
+- Electrique - PAC air/eau installée à partir de 2017
+- Electrique - PAC eau glycolée/eau installée avant 2008
+- Electrique - PAC eau glycolée/eau installée entre 2008 et 2014
+- Electrique - PAC eau glycolée/eau installée entre 2015 et 2016
+- Electrique - PAC eau glycolée/eau installée à partir de 2017
+- Electrique - PAC eau/eau installée avant 2008
+- Electrique - PAC eau/eau installée entre 2008 et 2014
+- Electrique - PAC eau/eau installée entre 2015 et 2016
+- Electrique - PAC eau/eau installée à partir de 2017
+- Electrique - PAC géothermique installée avant 2008
+- Electrique - PAC géothermique installée entre 2008 et 2014
+- Electrique - PAC géothermique installée entre 2015 et 2016
+- Electrique - PAC géothermique installée à partir de 2017
+- Gaz Naturel - Accumulateur gaz classique installé avant 1990
+- Gaz Naturel - Accumulateur gaz classique installé entre 1990 et 2000
+- Gaz Naturel - Accumulateur gaz classique installé à partir de 2001
+- Gaz Naturel - Accumulateur gaz à condensation installé entre 1996 et 2000
+- Gaz Naturel - Accumulateur gaz à condensation installé à partir de 2001
+- Gaz Naturel - Chauffe-eau gaz à production instantanée installé avant 1980
+- Gaz Naturel - Chauffe-eau gaz à production instantanée installé entre 1981 et 1989
+- Gaz Naturel - Chauffe-eau gaz à production instantanée installé entre 1990 et 2000
+- Gaz Naturel - Chauffe-eau gaz à production instantanée installé entre 2001 et 2015
+- Gaz Naturel - Chauffe-eau gaz à production instantanée installé à partir de 2016
+- Gaz Naturel - Chaudière gaz classique installée avant 1981
+- Gaz Naturel - Chaudière gaz classique installée entre 1981 et 1985
+- Gaz Naturel - Chaudière gaz classique installée entre 1986 et 1990
+- Gaz Naturel - Chaudière gaz standard installée entre 1991 et 2000
+- Gaz Naturel - Chaudière gaz standard installée entre 2001 et 2015
+- Gaz Naturel - Chaudière gaz standard installée à partir de 2016
+- Gaz Naturel - Chaudière gaz basse température installée entre 1991 et 2000
+- Gaz Naturel - Chaudière gaz basse température installée entre 2001 et 2015
+- Gaz Naturel - Chaudière gaz basse température installée à partir de 2016
+- Gaz Naturel - Chaudière gaz à condensation installée entre 1981 et 1985
+- Gaz Naturel - Chaudière gaz à condensation installée entre 1986 et 2000
+- Gaz Naturel - Chaudière gaz à condensation installée entre 2001 et 2015
+- Gaz Naturel - Chaudière gaz à condensation installée à partir de 2016
+- Gaz Naturel - Autre système à combustion gaz
+- GPL - Accumulateur GPL/propane/butane classique installé avant 1990
+- GPL - Accumulateur GPL/propane/butane classique installé entre 1990 et 2000
+- GPL - Accumulateur GPL/propane/butane classique installé à partir de 2001
+- GPL - Accumulateur GPL/propane/butane à condensation installé entre 1996 et 2000
+- GPL - Accumulateur GPL/propane/butane à condensation installé à partir de 2001
+- GPL - Chauffe-eau GPL/propane/butane à production instantanée installé avant 1981
+- GPL - Chauffe-eau GPL/propane/butane à production instantanée installé entre 1981 et 1989
+- GPL - Chauffe-eau GPL/propane/butane à production instantanée installé entre 1990 et 2000
+- GPL - Chauffe-eau GPL/propane/butane à production instantanée installé entre 2001 et 2015
+- GPL - Chauffe-eau GPL/propane/butane à production instantanée installé à partir de 2016
+- GPL - Chaudière GPL/propane/butane classique installée avant 1981
+- GPL - Chaudière GPL/propane/butane classique installée entre 1981 et 1985
+- GPL - Chaudière GPL/propane/butane classique installée entre 1986 et 1990
+- GPL - Chaudière GPL/propane/butane standard installée entre 1991 et 2000
+- GPL - Chaudière GPL/propane/butane standard installée entre 2001 et 2015
+- GPL - Chaudière GPL/propane/butane standard installée à partir de 2016
+- GPL - Chaudière GPL/propane/butane basse température installée entre 1991 et 2000
+- GPL - Chaudière GPL/propane/butane basse température installée entre 2001 et 2015
+- GPL - Chaudière GPL/propane/butane basse température installée à partir de 2016
+- GPL - Chaudière GPL/propane/butane à condensation installée entre 1981 et 1985
+- GPL - Chaudière GPL/propane/butane à condensation installée entre 1986 et 2000
+- GPL - Chaudière GPL/propane/butane à condensation installée entre 2001 et 2015
+- GPL - Chaudière GPL/propane/butane à condensation installée à partir de 2016
+- Réseau de chaleur isolé
+- Réseau de chaleur non isolé
+- Réseau de chaleur - Chaudière(s) bois multi bâtiment modélisée comme un réseau de chaleur
+- Réseau de chaleur - Pompe(s) à chaleur multi bâtiment modélisée comme un réseau de chaleur
+- Réseau de chaleur - Chaudière(s) gaz multi bâtiment modélisée comme un réseau de chaleur
+- Réseau de chaleur - Chaudière(s) GPL multi bâtiment modélisée comme un réseau de chaleur
+- Réseau de chaleur - Chaudière(s) fioul multi bâtiment modélisée comme un réseau de chaleur
+- Réseau de chaleur - Chaudière(s) charbon multi bâtiment modélisée comme un réseau de chaleur
+- Réseau de chaleur non répertorié ou inconnu
+- Fioul - Chaudière fioul classique installée avant 1970
+- Fioul - Chaudière fioul classique installée entre 1970 et 1975
+- Fioul - Chaudière fioul classique installée entre 1976 et 1980
+- Fioul - Chaudière fioul classique installée entre 1981 et 1990
+- Fioul - Chaudière fioul standard installée entre 1991 et 2015
+- Fioul - Chaudière fioul standard installée à partir de 2016
+- Fioul - Chaudière fioul basse température installée entre 1991 et 2015
+- Fioul - Chaudière fioul basse température installée après 2015
+- Fioul - Chaudière fioul à condensation installée entre 1996 et 2015
+- Fioul - Chaudière fioul à condensation installée à partir de 2016
+- Fioul - Système collectif par défaut en absence d'information : chaudière fioul pénalisante
+- Fioul - Autre système à combustion fioul
+- Charbon - Chaudière charbon installée avant 1978
+- Charbon - Chaudière charbon installée entre 1978 et 1994
+- Charbon - Chaudière charbon installée entre 1995 et 2003
+- Charbon - Chaudière charbon installée entre 2004 et 2012
+- Charbon - Chaudière charbon installée entre 2013 et 2017
+- Charbon - Chaudière charbon installée entre 2018 et 2019
+- Charbon - Chaudière charbon installée à partir de 2020
+- Charbon - Autre système à combustion autres énergies fossiles (charbon, pétrole, etc.) *(wording/punctuation slightly blurry)*
+- Bois - Chaudière bois (bûche) installée avant 1978
+- Bois - Chaudière bois (bûche) installée entre 1978 et 1994
+- Bois - Chaudière bois (bûche) installée entre 1995 et 2003
+- Bois - Chaudière bois (bûche) installée entre 2004 et 2012
+- Bois - Chaudière bois (bûche) installée entre 2013 et 2017
+- Bois - Chaudière bois (bûche) installée entre 2018 et 2019
+- Bois - Chaudière bois (bûche) installée à partir de 2020
+- Bois - Chaudière bois (granulés) installée avant 1978
+- Bois - Chaudière bois (granulés) installée entre 1978 et 1994
+- Bois - Chaudière bois (granulés) installée entre 1995 et 2003
+- Bois - Chaudière bois (granulés) installée entre 2004 et 2012
+- Bois - Chaudière bois (granulés) installée entre 2013 et 2019
+- Bois - Chaudière bois (granulés) installée à partir de 2020
+- Bois - Chaudière bois (plaquette) installée avant 1978
+- Bois - Chaudière bois (plaquette) installée entre 1978 et 1994
+- Bois - Chaudière bois (plaquette) installée entre 1995 et 2003
+- Bois - Chaudière bois (plaquette) installée entre 2004 et 2012
+- Bois - Chaudière bois (plaquette) installée entre 2013 et 2017
+- Bois - Chaudière bois (plaquette) installée entre 2018 et 2019
+- Bois - Chaudière bois (plaquette) installée à partir de 2020
+- Bois - Poêle à bois (bouilleur bûche) installé avant 2012
+- Bois - Poêle à bois (bouilleur bûche) installé à partir de 2012
+- Bois - Poêle à bois (bouilleur granulés) installé avant 2012
+- Bois - Poêle à bois (bouilleur granulés) installé à partir de 2012
+- Bois - Autre système à combustion bois
+- Electrique - PAC Hybride air/eau installée à partir de 2017
+- Electrique - PAC Hybride eau/eau installée entre 2008 et 2014
+- Electrique - PAC Hybride eau/eau installée entre 2015 et 2016
+- Electrique - PAC Hybride eau/eau installée à partir de 2017
+- Electrique - PAC Hybride eau glycolée/eau installée entre 2008 et 2014
+- Electrique - PAC Hybride eau glycolée/eau installée entre 2015 et 2016
+- Electrique - PAC Hybride eau glycolée/eau installée à partir de 2017
+- Electrique - PAC Hybride géothermique installée entre 2008 et 2014
+- Electrique - PAC Hybride géothermique installée entre 2015 et 2016
+- Electrique - PAC Hybride géothermique installée à partir de 2017
+- Gaz Naturel - Chaudière gaz à condensation 2001-2015
+- Gaz Naturel - Chaudière gaz à condensation à partir de 2016
+- Fioul - Chaudière fioul à condensation 1996-2015
+- Bois - Chaudière bois granulés 2013-2019
+- Bois - Chaudière bois granulés à partir de 2020
+- Bois - Chaudière bois bûche 2013-2017
+- Bois - Chaudière bois bûche 2018-2019
+- Bois - Chaudière bois bûche à partir de 2020
+- Bois - Chaudière bois plaquette 2013-2017
+- Bois - Chaudière bois plaquette 2018-2019
+""".trimIndent().lines().map { line ->
+    line
+        .trim()
+        .removePrefix("- ")
+        .replace("**", "")
+        .replace(Regex("""\s*\*\(.*\)\*\s*$"""), "")
+        .trim()
+}.filter { it.isNotBlank() }
+
+private fun ecsGenerateurOptionsForFilter(filter: String): List<String> {
+    val filtered = when (filter) {
+        "Tous" -> ecsGenerateurOptions
+        "Electricité" -> ecsGenerateurOptions.filter { it.startsWith("Electrique -") }
+        "Gaz" -> ecsGenerateurOptions.filter { it.startsWith("Gaz Naturel -") }
+        "GPL" -> ecsGenerateurOptions.filter { it.startsWith("GPL -") }
+        "Fioul" -> ecsGenerateurOptions.filter { it.startsWith("Fioul -") }
+        "Bois" -> ecsGenerateurOptions.filter { it.startsWith("Bois -") }
+        "Autres" -> ecsGenerateurOptions.filter { it.startsWith("Charbon -") }
+        else -> emptyList()
+    }
+    return filtered
+}
 
 private val anneeInstallationOptions = listOf(
     "Inconnue",
@@ -355,6 +777,9 @@ private val anneeInstallationOptions = listOf(
     "2013-2021",
     "après 2021"
 )
+
+private const val BILLING_URL =
+    "mailto:contact@phi-app.fr?subject=Activation%20abonnement%20Phi&body=Bonjour%2C%20je%20souhaite%20passer%20a%20une%20offre%20payante%20Phi."
 
 private enum class HomeScreen {
     MENU,
@@ -384,6 +809,46 @@ private fun CreaAppTheme(content: @Composable () -> Unit) {
 @Composable
 private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     val uiState = viewModel.uiState
+    val billingContext = LocalContext.current
+
+    if (uiState.isAuthBusy) {
+        AuthLoadingScreen()
+        return
+    }
+
+    if (!uiState.isAuthenticated) {
+        AuthScreen(
+            mode = uiState.authMode,
+            name = uiState.authName,
+            email = uiState.authEmail,
+            password = uiState.authPassword,
+            message = uiState.authMessage,
+            onModeChange = viewModel::updateAuthMode,
+            onNameChange = viewModel::updateAuthName,
+            onEmailChange = viewModel::updateAuthEmail,
+            onPasswordChange = viewModel::updateAuthPassword,
+            onSubmit = viewModel::submitAuth,
+            onDismissMessage = viewModel::dismissAuthMessage
+        )
+        return
+    }
+
+    if (uiState.isTrialExpired) {
+        TrialExpiredScreen(
+            userName = uiState.currentUserName,
+            trial = uiState.trial,
+            onOpenBilling = {
+                runCatching {
+                    billingContext.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(BILLING_URL)))
+                }.onFailure {
+                    Toast.makeText(billingContext, "Impossible d'ouvrir la page de paiement.", Toast.LENGTH_SHORT).show()
+                }
+            },
+            onCheckAccess = viewModel::refreshSessionStatus,
+            onLogout = viewModel::logout
+        )
+        return
+    }
 
     var currentScreenName by rememberSaveable { mutableStateOf(HomeScreen.MENU.name) }
     var selectedEntryId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -391,10 +856,22 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     var editingEntryCreatedAt by rememberSaveable { mutableStateOf<Long?>(null) }
 
     var visitDate by rememberSaveable { mutableStateOf("") }
+    var rendezVousDate by rememberSaveable { mutableStateOf("") }
+    var contractDate by rememberSaveable { mutableStateOf("") }
+    var contractFileName by rememberSaveable { mutableStateOf("") }
+    var contractFileUri by rememberSaveable { mutableStateOf("") }
+    var contractDataUrl by rememberSaveable { mutableStateOf("") }
+    var contractMimeType by rememberSaveable { mutableStateOf("") }
     var fullName by rememberSaveable { mutableStateOf("") }
     var phone by rememberSaveable { mutableStateOf("") }
     var address by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
+    var associatedClientName by rememberSaveable { mutableStateOf("") }
+    var invoiceAmount by rememberSaveable { mutableStateOf("") }
+    var invoiceFileName by rememberSaveable { mutableStateOf("") }
+    var invoiceFileUri by rememberSaveable { mutableStateOf("") }
+    var invoiceDataUrl by rememberSaveable { mutableStateOf("") }
+    var invoiceMimeType by rememberSaveable { mutableStateOf("") }
     var householdFiscalResources by rememberSaveable { mutableStateOf("") }
     var householdPeopleCount by rememberSaveable { mutableStateOf("") }
     var constructionYear by rememberSaveable { mutableStateOf("") }
@@ -409,9 +886,10 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     var porteImageUris by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var fenetreImageUris by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var chauffageImageUris by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var ecsImageUris by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
 
     var tabIndex by rememberSaveable { mutableIntStateOf(0) }
-    val tabs = listOf("Bâtiment", "Mur", "Plafond", "Plancher", "Porte", "Fenêtres", "Chauffage")
+    val tabs = listOf("Bâtiment", "Mur", "Plafond", "Plancher", "Porte", "Fenêtres", "Chauffage", "ECS")
 
     var murSurface by rememberSaveable { mutableStateOf("") }
     var murDonneSur by rememberSaveable { mutableStateOf("") }
@@ -444,6 +922,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
 
     var plafondDonneSur by rememberSaveable { mutableStateOf("") }
     var plafondType by rememberSaveable { mutableStateOf("") }
+    var plafondSext by rememberSaveable { mutableStateOf("") }
     var plafondIsolationStatus by rememberSaveable { mutableStateOf("aucune") }
     var plafondIsoInterieur by rememberSaveable { mutableStateOf(false) }
     var plafondIsoExterieur by rememberSaveable { mutableStateOf(false) }
@@ -455,9 +934,11 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     var plafondInertie by rememberSaveable { mutableStateOf("") }
     var plafondUConnu by rememberSaveable { mutableStateOf(false) }
     var plafondUValue by rememberSaveable { mutableStateOf("") }
+    val plafonds = remember { mutableStateListOf<PlafondComponent>() }
 
     var plancherDonneSur by rememberSaveable { mutableStateOf("") }
     var plancherType by rememberSaveable { mutableStateOf("") }
+    var plancherPerimetreExt by rememberSaveable { mutableStateOf("") }
     var plancherIsolationStatus by rememberSaveable { mutableStateOf("aucune") }
     var plancherIsoInterieur by rememberSaveable { mutableStateOf(false) }
     var plancherIsoExterieur by rememberSaveable { mutableStateOf(false) }
@@ -469,6 +950,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     var plancherInertie by rememberSaveable { mutableStateOf("") }
     var plancherUConnu by rememberSaveable { mutableStateOf(false) }
     var plancherUValue by rememberSaveable { mutableStateOf("") }
+    val planchers = remember { mutableStateListOf<PlancherComponent>() }
 
     var porteImplantation by rememberSaveable { mutableStateOf("") }
     var porteRetourIsolant by rememberSaveable { mutableStateOf(false) }
@@ -493,7 +975,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     val chauffageTabs = listOf(
         "Installation",
         "Générateur",
-        "Emetteurs",
+        "Generateur 2",
         "Rendements",
         "Commentaires",
         "Recommandations",
@@ -510,6 +992,18 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     var chauffageCommentaires by rememberSaveable { mutableStateOf("") }
     var chauffageRecommandations by rememberSaveable { mutableStateOf("") }
     var chauffageJustificatifs by rememberSaveable { mutableStateOf("") }
+
+    var ecsDescription by rememberSaveable { mutableStateOf("") }
+    var ecsSysteme by rememberSaveable { mutableStateOf("") }
+    var ecsFiltre by rememberSaveable { mutableStateOf("Tous") }
+    var ecsGenerateur by rememberSaveable { mutableStateOf("") }
+    var ecsAutreGenerateur by rememberSaveable { mutableStateOf("") }
+    var ecsGenerateurPlaceHorsVolumeChauffe by rememberSaveable { mutableStateOf(false) }
+    var ecsChaudiereMurale by rememberSaveable { mutableStateOf(false) }
+    var ecsNiveauxDesservis by rememberSaveable { mutableStateOf("") }
+    var ecsCoupleAvecSystemeSolaire by rememberSaveable { mutableStateOf(false) }
+    var ecsAnneeInstallation by rememberSaveable { mutableStateOf("Inconnue") }
+    var ecsContenanceBallon by rememberSaveable { mutableStateOf("") }
 
     val isEditing = editingEntryId != null
     val canSave = fullName.isNotBlank() && address.isNotBlank() && phone.isNotBlank()
@@ -552,6 +1046,52 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         murSurface.isNotBlank() ||
         murEpaisseur.isNotBlank() ||
         murImageUris.isNotEmpty()
+    val plafondDraft = PlafondComponent(
+        donneSur = plafondDonneSur,
+        typePlafond = plafondType,
+        sext = parseNumber(plafondSext),
+        isolationAjoutee = IsolationDetails(
+            status = plafondIsolationStatus,
+            interieur = plafondIsoInterieur,
+            exterieur = plafondIsoExterieur,
+            repartie = plafondIsoRepartie,
+            rupturePontsThermiques = plafondIsoRupture,
+            rIsolantValue = parseNumber(plafondRIsolant),
+            epaisseurIsolantCm = parseNumber(plafondEpaisseurIsolant),
+            anneeIsolation = plafondAnneeIsolation
+        ),
+        inertie = plafondInertie,
+        uConnu = plafondUConnu,
+        uValue = parseNumber(plafondUValue),
+        imageUris = plafondImageUris
+    )
+    val plafondDraftHasValues = plafondType.isNotBlank() ||
+        plafondDonneSur.isNotBlank() ||
+        plafondSext.isNotBlank() ||
+        plafondImageUris.isNotEmpty()
+    val plancherDraft = PlancherComponent(
+        donneSur = plancherDonneSur,
+        typePlancher = plancherType,
+        perimetrePlancherExt = parseNumber(plancherPerimetreExt),
+        isolationAjoutee = IsolationDetails(
+            status = plancherIsolationStatus,
+            interieur = plancherIsoInterieur,
+            exterieur = plancherIsoExterieur,
+            repartie = plancherIsoRepartie,
+            rupturePontsThermiques = plancherIsoRupture,
+            rIsolantValue = parseNumber(plancherRIsolant),
+            epaisseurIsolantCm = parseNumber(plancherEpaisseurIsolant),
+            anneeIsolation = plancherAnneeIsolation
+        ),
+        inertie = plancherInertie,
+        uConnu = plancherUConnu,
+        uValue = parseNumber(plancherUValue),
+        imageUris = plancherImageUris
+    )
+    val plancherDraftHasValues = plancherType.isNotBlank() ||
+        plancherDonneSur.isNotBlank() ||
+        plancherPerimetreExt.isNotBlank() ||
+        plancherImageUris.isNotEmpty()
     val porteDraft = PorteComponent(
         implantation = porteImplantation,
         retourIsolant = porteRetourIsolant,
@@ -597,18 +1137,29 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         if (murs.isEmpty() && murDraftHasValues) {
             add("Mur en cours: ${murType.ifBlank { "(inconnu)" }} donnant sur ${murDonneSur.ifBlank { "(inconnu)" }}")
         }
-        if (plafondType.isNotBlank()) {
+        if (plafonds.isNotEmpty()) {
+            plafonds.forEachIndexed { index, plafond ->
+                add("Plafond ${index + 1}: ${plafond.typePlafond.ifBlank { "(inconnu)" }} donnant sur ${plafond.donneSur.ifBlank { "(inconnu)" }}")
+            }
+        } else if (plafondDraftHasValues) {
             add("Plafond: $plafondType donnant sur ${plafondDonneSur.ifBlank { "(inconnu)" }}")
         }
-        if (plancherType.isNotBlank()) {
+        if (planchers.isNotEmpty()) {
+            planchers.forEachIndexed { index, plancher ->
+                add("Plancher ${index + 1}: ${plancher.typePlancher.ifBlank { "(inconnu)" }} donnant sur ${plancher.donneSur.ifBlank { "(inconnu)" }}")
+            }
+        } else if (plancherDraftHasValues) {
             add("Plancher: $plancherType donnant sur ${plancherDonneSur.ifBlank { "(inconnu)" }}")
         }
     }
 
-    val generateurOptions = when (chauffageFiltre) {
-        "Electricité", "Tous" -> generateurElectriciteOptions
-        else -> listOf("Autre (saisie manuelle)")
+    val generateurOptions = generateurOptionsForFilter(chauffageFiltre)
+    val chauffageEmetteurSelectOptions = if (chauffageEmetteurs.isNotBlank() && chauffageEmetteurs !in chauffageEmetteurOptions) {
+        chauffageEmetteurOptions + chauffageEmetteurs
+    } else {
+        chauffageEmetteurOptions
     }
+    val ecsGenerateurFilteredOptions = ecsGenerateurOptionsForFilter(ecsFiltre)
 
     val context = LocalContext.current
     val updateUris: (List<String>, List<Uri>) -> List<String> = { current, uris ->
@@ -619,6 +1170,20 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             }
         }
         (current + uris.map { it.toString() }).distinct()
+    }
+    val resolveDisplayName: (Uri) -> String = { uri ->
+        val resolver = context.contentResolver
+        val fallback = uri.lastPathSegment?.substringAfterLast('/') ?: "document"
+        runCatching {
+            resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+                val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                if (idx >= 0 && cursor.moveToFirst()) {
+                    cursor.getString(idx).orEmpty().ifBlank { fallback }
+                } else {
+                    fallback
+                }
+            } ?: fallback
+        }.getOrDefault(fallback)
     }
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenMultipleDocuments()
@@ -655,6 +1220,37 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     ) { uris: List<Uri> ->
         chauffageImageUris = updateUris(chauffageImageUris, uris)
     }
+    val ecsImagePickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris: List<Uri> ->
+        ecsImageUris = updateUris(ecsImageUris, uris)
+    }
+    val invoicePickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            invoiceFileUri = uri.toString()
+            invoiceFileName = resolveDisplayName(uri)
+            invoiceMimeType = context.contentResolver.getType(uri).orEmpty()
+            invoiceDataUrl = ""
+        }
+    }
+    val contractPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            contractFileUri = uri.toString()
+            contractFileName = resolveDisplayName(uri)
+            contractMimeType = context.contentResolver.getType(uri).orEmpty()
+            contractDataUrl = ""
+        }
+    }
 
     val selectedEntry = selectedEntryId?.let { id ->
         uiState.entries.firstOrNull { it.id == id }
@@ -664,10 +1260,22 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         editingEntryId = null
         editingEntryCreatedAt = null
         visitDate = ""
+        rendezVousDate = ""
+        contractDate = ""
+        contractFileName = ""
+        contractFileUri = ""
+        contractDataUrl = ""
+        contractMimeType = ""
         fullName = ""
         phone = ""
         address = ""
         email = ""
+        associatedClientName = ""
+        invoiceAmount = ""
+        invoiceFileName = ""
+        invoiceFileUri = ""
+        invoiceDataUrl = ""
+        invoiceMimeType = ""
         householdFiscalResources = ""
         householdPeopleCount = ""
         constructionYear = ""
@@ -682,6 +1290,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         porteImageUris = emptyList()
         fenetreImageUris = emptyList()
         chauffageImageUris = emptyList()
+        ecsImageUris = emptyList()
 
         tabIndex = 0
 
@@ -716,6 +1325,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
 
         plafondDonneSur = ""
         plafondType = ""
+        plafondSext = ""
         plafondIsolationStatus = "aucune"
         plafondIsoInterieur = false
         plafondIsoExterieur = false
@@ -727,9 +1337,11 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         plafondInertie = ""
         plafondUConnu = false
         plafondUValue = ""
+        plafonds.clear()
 
         plancherDonneSur = ""
         plancherType = ""
+        plancherPerimetreExt = ""
         plancherIsolationStatus = "aucune"
         plancherIsoInterieur = false
         plancherIsoExterieur = false
@@ -741,6 +1353,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         plancherInertie = ""
         plancherUConnu = false
         plancherUValue = ""
+        planchers.clear()
 
         porteImplantation = ""
         porteRetourIsolant = false
@@ -773,6 +1386,18 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         chauffageCommentaires = ""
         chauffageRecommandations = ""
         chauffageJustificatifs = ""
+
+        ecsDescription = ""
+        ecsSysteme = ""
+        ecsFiltre = "Tous"
+        ecsGenerateur = ""
+        ecsAutreGenerateur = ""
+        ecsGenerateurPlaceHorsVolumeChauffe = false
+        ecsChaudiereMurale = false
+        ecsNiveauxDesservis = ""
+        ecsCoupleAvecSystemeSolaire = false
+        ecsAnneeInstallation = "Inconnue"
+        ecsContenanceBallon = ""
     }
 
     val loadEntryIntoForm: (AuditEntry) -> Unit = { entry ->
@@ -782,10 +1407,22 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         selectedEntryId = entry.id
 
         visitDate = entry.visitDate
+        rendezVousDate = entry.rendezVousDate
+        contractDate = entry.contractDate
+        contractFileName = entry.contractFileName
+        contractFileUri = entry.contractFileUri
+        contractDataUrl = entry.contractDataUrl
+        contractMimeType = entry.contractMimeType
         fullName = entry.fullName
         phone = entry.phone
         address = entry.address
         email = entry.email
+        associatedClientName = entry.associatedClientName
+        invoiceAmount = formatInputNumber(entry.invoiceAmount)
+        invoiceFileName = entry.invoiceFileName
+        invoiceFileUri = entry.invoiceFileUri
+        invoiceDataUrl = entry.invoiceDataUrl
+        invoiceMimeType = entry.invoiceMimeType
         householdFiscalResources = entry.householdFiscalResources
         householdPeopleCount = entry.householdPeopleCount
         constructionYear = entry.constructionYear
@@ -835,37 +1472,59 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             murs.addAll(loadedWalls)
         }
 
-        val plafond = entry.buildingComponents.plafond
-        plafondDonneSur = plafond.donneSur
-        plafondType = plafond.typePlafond
-        plafondIsolationStatus = plafond.isolationAjoutee.status
-        plafondIsoInterieur = plafond.isolationAjoutee.interieur
-        plafondIsoExterieur = plafond.isolationAjoutee.exterieur
-        plafondIsoRepartie = plafond.isolationAjoutee.repartie
-        plafondIsoRupture = plafond.isolationAjoutee.rupturePontsThermiques
-        plafondRIsolant = formatInputNumber(plafond.isolationAjoutee.rIsolantValue)
-        plafondEpaisseurIsolant = formatInputNumber(plafond.isolationAjoutee.epaisseurIsolantCm)
-        plafondAnneeIsolation = plafond.isolationAjoutee.anneeIsolation
-        plafondInertie = plafond.inertie
-        plafondUConnu = plafond.uConnu
-        plafondUValue = formatInputNumber(plafond.uValue)
-        plafondImageUris = plafond.imageUris
+        val loadedPlafonds = when {
+            entry.buildingComponents.plafonds.isNotEmpty() -> entry.buildingComponents.plafonds
+            entry.buildingComponents.plafond != PlafondComponent() -> listOf(entry.buildingComponents.plafond)
+            else -> emptyList()
+        }
+        if (loadedPlafonds.size == 1) {
+            val plafond = loadedPlafonds.first()
+            plafondDonneSur = plafond.donneSur
+            plafondType = plafond.typePlafond
+            plafondSext = formatInputNumber(plafond.sext)
+            plafondIsolationStatus = plafond.isolationAjoutee.status
+            plafondIsoInterieur = plafond.isolationAjoutee.interieur
+            plafondIsoExterieur = plafond.isolationAjoutee.exterieur
+            plafondIsoRepartie = plafond.isolationAjoutee.repartie
+            plafondIsoRupture = plafond.isolationAjoutee.rupturePontsThermiques
+            plafondRIsolant = formatInputNumber(plafond.isolationAjoutee.rIsolantValue)
+            plafondEpaisseurIsolant = formatInputNumber(plafond.isolationAjoutee.epaisseurIsolantCm)
+            plafondAnneeIsolation = plafond.isolationAjoutee.anneeIsolation
+            plafondInertie = plafond.inertie
+            plafondUConnu = plafond.uConnu
+            plafondUValue = formatInputNumber(plafond.uValue)
+            plafondImageUris = plafond.imageUris
+        } else {
+            plafonds.clear()
+            plafonds.addAll(loadedPlafonds)
+        }
 
-        val plancher = entry.buildingComponents.plancher
-        plancherDonneSur = plancher.donneSur
-        plancherType = plancher.typePlancher
-        plancherIsolationStatus = plancher.isolationAjoutee.status
-        plancherIsoInterieur = plancher.isolationAjoutee.interieur
-        plancherIsoExterieur = plancher.isolationAjoutee.exterieur
-        plancherIsoRepartie = plancher.isolationAjoutee.repartie
-        plancherIsoRupture = plancher.isolationAjoutee.rupturePontsThermiques
-        plancherRIsolant = formatInputNumber(plancher.isolationAjoutee.rIsolantValue)
-        plancherEpaisseurIsolant = formatInputNumber(plancher.isolationAjoutee.epaisseurIsolantCm)
-        plancherAnneeIsolation = plancher.isolationAjoutee.anneeIsolation
-        plancherInertie = plancher.inertie
-        plancherUConnu = plancher.uConnu
-        plancherUValue = formatInputNumber(plancher.uValue)
-        plancherImageUris = plancher.imageUris
+        val loadedPlanchers = when {
+            entry.buildingComponents.planchers.isNotEmpty() -> entry.buildingComponents.planchers
+            entry.buildingComponents.plancher != PlancherComponent() -> listOf(entry.buildingComponents.plancher)
+            else -> emptyList()
+        }
+        if (loadedPlanchers.size == 1) {
+            val plancher = loadedPlanchers.first()
+            plancherDonneSur = plancher.donneSur
+            plancherType = plancher.typePlancher
+            plancherPerimetreExt = formatInputNumber(plancher.perimetrePlancherExt)
+            plancherIsolationStatus = plancher.isolationAjoutee.status
+            plancherIsoInterieur = plancher.isolationAjoutee.interieur
+            plancherIsoExterieur = plancher.isolationAjoutee.exterieur
+            plancherIsoRepartie = plancher.isolationAjoutee.repartie
+            plancherIsoRupture = plancher.isolationAjoutee.rupturePontsThermiques
+            plancherRIsolant = formatInputNumber(plancher.isolationAjoutee.rIsolantValue)
+            plancherEpaisseurIsolant = formatInputNumber(plancher.isolationAjoutee.epaisseurIsolantCm)
+            plancherAnneeIsolation = plancher.isolationAjoutee.anneeIsolation
+            plancherInertie = plancher.inertie
+            plancherUConnu = plancher.uConnu
+            plancherUValue = formatInputNumber(plancher.uValue)
+            plancherImageUris = plancher.imageUris
+        } else {
+            planchers.clear()
+            planchers.addAll(loadedPlanchers)
+        }
 
         val loadedDoors = when {
             entry.buildingComponents.portes.isNotEmpty() -> entry.buildingComponents.portes
@@ -921,6 +1580,54 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         chauffageRecommandations = chauffage.recommandations
         chauffageJustificatifs = chauffage.justificatifs
         chauffageImageUris = chauffage.imageUris
+
+        val ecs = entry.buildingComponents.ecs
+        val ecsSystemeLoaded = ecs.systeme.ifBlank { ecs.type.ifBlank { entry.ecsType } }
+        val hasEcsComponentValues = ecs.description.isNotBlank() ||
+            ecsSystemeLoaded.isNotBlank() ||
+            ecs.filtreGenerateur.isNotBlank() ||
+            ecs.generateur.isNotBlank() ||
+            ecs.autreGenerateur.isNotBlank() ||
+            ecs.generateurPlaceHorsVolumeChauffe ||
+            ecs.chaudiereMurale ||
+            ecs.niveauxDesservis != null ||
+            ecs.coupleAvecSystemeSolaire ||
+            ecs.anneeInstallation.isNotBlank() && ecs.anneeInstallation != "Inconnue" ||
+            ecs.contenanceBallon.isNotBlank() ||
+            ecs.imageUris.isNotEmpty()
+        if (hasEcsComponentValues) {
+            ecsDescription = ecs.description
+            ecsSysteme = ecsSystemeLoaded
+            ecsFiltre = ecs.filtreGenerateur.ifBlank { "Tous" }
+            val ecsFilterOptions = ecsGenerateurOptionsForFilter(ecsFiltre)
+            if (ecs.generateur.isNotBlank() && ecs.generateur !in ecsFilterOptions) {
+                ecsGenerateur = "Autre (saisie manuelle)"
+                ecsAutreGenerateur = ecs.autreGenerateur.ifBlank { ecs.generateur }
+            } else {
+                ecsGenerateur = ecs.generateur
+                ecsAutreGenerateur = ecs.autreGenerateur
+            }
+            ecsGenerateurPlaceHorsVolumeChauffe = ecs.generateurPlaceHorsVolumeChauffe
+            ecsChaudiereMurale = ecs.chaudiereMurale
+            ecsNiveauxDesservis = formatInputNumber(ecs.niveauxDesservis)
+            ecsCoupleAvecSystemeSolaire = ecs.coupleAvecSystemeSolaire
+            ecsAnneeInstallation = ecs.anneeInstallation.ifBlank { "Inconnue" }
+            ecsContenanceBallon = ecs.contenanceBallon
+            ecsImageUris = ecs.imageUris
+        } else {
+            ecsDescription = ""
+            ecsSysteme = entry.ecsType
+            ecsFiltre = "Tous"
+            ecsGenerateur = ""
+            ecsAutreGenerateur = ""
+            ecsGenerateurPlaceHorsVolumeChauffe = false
+            ecsChaudiereMurale = false
+            ecsNiveauxDesservis = ""
+            ecsCoupleAvecSystemeSolaire = false
+            ecsAnneeInstallation = entry.ecsYear.ifBlank { "Inconnue" }
+            ecsContenanceBallon = entry.ecsVolume
+            ecsImageUris = emptyList()
+        }
     }
 
     val currentScreen = runCatching { HomeScreen.valueOf(currentScreenName) }.getOrElse { HomeScreen.MENU }
@@ -948,7 +1655,15 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                     loadEntryIntoForm(entry)
                     currentScreenName = HomeScreen.FORM.name
                 },
-                onDismissMessage = viewModel::dismissMessage
+                onDismissMessage = viewModel::dismissMessage,
+                currentUserName = uiState.currentUserName,
+                currentUserEmail = uiState.currentUserEmail,
+                onLogout = {
+                    resetForm()
+                    selectedEntryId = null
+                    currentScreenName = HomeScreen.MENU.name
+                    viewModel.logout()
+                }
             )
             return
         }
@@ -957,6 +1672,10 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             if (selectedEntry != null) {
                 EntryDetailScreen(
                     entry = selectedEntry,
+                    auditState = uiState.auditByEntryId[selectedEntry.id],
+                    onRefreshAudit = { forceRefresh ->
+                        viewModel.loadAuditReport(selectedEntry.id, forceRefresh = forceRefresh)
+                    },
                     onBack = { currentScreenName = HomeScreen.MENU.name },
                     onEdit = {
                         loadEntryIntoForm(selectedEntry)
@@ -978,7 +1697,15 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                         loadEntryIntoForm(entry)
                         currentScreenName = HomeScreen.FORM.name
                     },
-                    onDismissMessage = viewModel::dismissMessage
+                    onDismissMessage = viewModel::dismissMessage,
+                    currentUserName = uiState.currentUserName,
+                    currentUserEmail = uiState.currentUserEmail,
+                    onLogout = {
+                        resetForm()
+                        selectedEntryId = null
+                        currentScreenName = HomeScreen.MENU.name
+                        viewModel.logout()
+                    }
                 )
             }
             return
@@ -992,7 +1719,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             .fillMaxSize()
             .background(
                 brush = Brush.verticalGradient(
-                    colors = listOf(Color(0xFFE7F6F7), Color(0xFFFDF8EF), Color(0xFFF9FBFC))
+                    colors = listOf(Color(0xFFEEF4FF), Color(0xFFF5FBF8), Color(0xFFFFF8F0))
                 )
             )
     ) {
@@ -1001,18 +1728,168 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 36.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            item { HeaderCard() }
+            item {
+                HeaderCard(
+                    eyebrow = "Sous-menu saisie",
+                    title = if (isEditing) "Edition du logement" else "Nouveau logement",
+                    subtitle = "Parcours guidé des sections bâtiment pour produire un dossier complet.",
+                    stats = listOf(
+                        "Mode" to if (isEditing) "Edition" else "Nouveau",
+                        "Section active" to tabs[tabIndex],
+                        "Prêt à sauver" to if (canSave) "Oui" else "Non"
+                    )
+                )
+            }
 
             item {
-                SectionCard(if (isEditing) "Modifier le logement" else "Nouveau logement") {
-                    Button(
-                        onClick = {
-                            resetForm()
-                            currentScreenName = HomeScreen.MENU.name
-                        },
-                        shape = RoundedCornerShape(12.dp)
+                SectionCard("Actions rapides") {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text("Retour au menu")
+                        MenuTileButton(
+                            title = "Retour au menu",
+                            subtitle = "Fermer la saisie et revenir au tableau de bord.",
+                            kicker = "Navigation",
+                            onClick = {
+                                resetForm()
+                                currentScreenName = HomeScreen.MENU.name
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                        MenuTileButton(
+                            title = if (isEditing) "Mettre à jour" else "Sauvegarder",
+                            subtitle = if (uiState.isSaving) "Enregistrement en cours..." else "Valider l'entrée en base.",
+                            kicker = "Enregistrement",
+                            onClick = {
+                                val mursToSave = if (murs.isNotEmpty()) {
+                                    murs.toList()
+                                } else if (murDraftHasValues) {
+                                    listOf(murDraft)
+                                } else {
+                                    emptyList()
+                                }
+                                val portesToSave = if (portesList.isNotEmpty()) {
+                                    portesList.toList()
+                                } else if (porteDraftHasValues) {
+                                    listOf(porteDraft)
+                                } else {
+                                    emptyList()
+                                }
+                                val fenetresToSave = if (fenetresList.isNotEmpty()) {
+                                    fenetresList.toList()
+                                } else if (fenetreDraftHasValues) {
+                                    listOf(fenetreDraft)
+                                } else {
+                                    emptyList()
+                                }
+                                val plafondsToSave = if (plafonds.isNotEmpty()) {
+                                    plafonds.toList()
+                                } else if (plafondDraftHasValues) {
+                                    listOf(plafondDraft)
+                                } else {
+                                    emptyList()
+                                }
+                                val planchersToSave = if (planchers.isNotEmpty()) {
+                                    planchers.toList()
+                                } else if (plancherDraftHasValues) {
+                                    listOf(plancherDraft)
+                                } else {
+                                    emptyList()
+                                }
+                                val ecsGenerateurFinal = if (ecsGenerateur == "Autre (saisie manuelle)") {
+                                    ecsAutreGenerateur.trim()
+                                } else {
+                                    ecsGenerateur.trim()
+                                }
+
+                                val draftEntry = AuditEntry(
+                                    visitDate = visitDate.trim(),
+                                    rendezVousDate = "",
+                                    contractDate = contractDate.trim(),
+                                    contractFileName = contractFileName.trim(),
+                                    contractFileUri = contractFileUri.trim(),
+                                    contractDataUrl = contractDataUrl,
+                                    contractMimeType = contractMimeType,
+                                    fullName = fullName.trim(),
+                                    phone = phone.trim(),
+                                    address = address.trim(),
+                                    email = email.trim(),
+                                    associatedClientName = associatedClientName.trim(),
+                                    invoiceAmount = parseNumber(invoiceAmount),
+                                    invoiceFileName = invoiceFileName.trim(),
+                                    invoiceFileUri = invoiceFileUri.trim(),
+                                    invoiceDataUrl = invoiceDataUrl,
+                                    invoiceMimeType = invoiceMimeType,
+                                    ecsType = ecsSysteme.trim(),
+                                    ecsYear = ecsAnneeInstallation,
+                                    ecsVolume = ecsContenanceBallon.trim(),
+                                    householdFiscalResources = householdFiscalResources.trim(),
+                                    householdPeopleCount = householdPeopleCount.trim(),
+                                    constructionYear = constructionYear.trim(),
+                                    propertyStatus = propertyStatus,
+                                    habitableSurface = parseNumber(habitableSurface),
+                                    heatedSurface = parseNumber(heatedSurface),
+                                    levelsCount = parseNumber(levelsCount),
+                                    imageUris = selectedImageUris,
+                                    buildingComponents = BuildingComponents(
+                                        mur = mursToSave.firstOrNull() ?: MurComponent(),
+                                        murs = mursToSave,
+                                        plafond = plafondsToSave.firstOrNull() ?: PlafondComponent(),
+                                        plafonds = plafondsToSave,
+                                        plancher = planchersToSave.firstOrNull() ?: PlancherComponent(),
+                                        planchers = planchersToSave,
+                                        porte = portesToSave.firstOrNull() ?: PorteComponent(),
+                                        portes = portesToSave,
+                                        fenetres = fenetresToSave.firstOrNull() ?: FenetreComponent(),
+                                        fenetresList = fenetresToSave,
+                                        chauffage = ChauffageComponent(
+                                            natureInstallation = chauffageNatureInstallation,
+                                            filtreGenerateur = chauffageFiltre,
+                                            generateur = chauffageGenerateur,
+                                            autreGenerateur = chauffageAutreGenerateur.trim(),
+                                            anneeInstallation = chauffageAnneeInstallation,
+                                            anneeEstimee = chauffageAnneeEstimee,
+                                            emetteurs = chauffageEmetteurs.trim(),
+                                            rendements = chauffageRendements.trim(),
+                                            commentaires = chauffageCommentaires.trim(),
+                                            recommandations = chauffageRecommandations.trim(),
+                                            justificatifs = chauffageJustificatifs.trim(),
+                                            imageUris = chauffageImageUris
+                                        ),
+                                        ecs = EcsComponent(
+                                            description = ecsDescription.trim(),
+                                            systeme = ecsSysteme.trim(),
+                                            type = ecsSysteme.trim(),
+                                            filtreGenerateur = ecsFiltre,
+                                            generateur = ecsGenerateurFinal,
+                                            autreGenerateur = ecsAutreGenerateur.trim(),
+                                            energie = "",
+                                            generateurPlaceHorsVolumeChauffe = ecsGenerateurPlaceHorsVolumeChauffe,
+                                            chaudiereMurale = ecsChaudiereMurale,
+                                            niveauxDesservis = parseNumber(ecsNiveauxDesservis),
+                                            coupleAvecSystemeSolaire = ecsCoupleAvecSystemeSolaire,
+                                            anneeInstallation = ecsAnneeInstallation,
+                                            contenanceBallon = ecsContenanceBallon.trim(),
+                                            imageUris = ecsImageUris
+                                        )
+                                    )
+                                )
+                                val entry = if (editingEntryId != null) {
+                                    draftEntry.copy(
+                                        id = editingEntryId!!,
+                                        createdAt = editingEntryCreatedAt ?: draftEntry.createdAt
+                                    )
+                                } else {
+                                    draftEntry
+                                }
+                                viewModel.saveEntry(entry, isEdit = isEditing)
+                                currentScreenName = HomeScreen.MENU.name
+                                resetForm()
+                            },
+                            enabled = canSave && !uiState.isSaving,
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
             }
@@ -1020,7 +1897,12 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             item {
                 SectionCard("Connexion serveur") {
                     AuditTextField(
-                        label = "Port serveur (IP fixe: 88.165.24.84)",
+                        label = "IP serveur",
+                        value = uiState.serverHost,
+                        onValueChange = viewModel::updateServerHost
+                    )
+                    AuditTextField(
+                        label = "Port serveur",
                         value = uiState.serverPort,
                         onValueChange = viewModel::updateServerPort,
                         keyboardType = KeyboardType.Number
@@ -1034,9 +1916,11 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             }
 
             item {
-                ScrollableTabRow(selectedTabIndex = tabIndex) {
-                    tabs.forEachIndexed { index, title ->
-                        Tab(selected = tabIndex == index, onClick = { tabIndex = index }, text = { Text(title) })
+                SectionCard("Sous-menu du formulaire") {
+                    ScrollableTabRow(selectedTabIndex = tabIndex) {
+                        tabs.forEachIndexed { index, title ->
+                            Tab(selected = tabIndex == index, onClick = { tabIndex = index }, text = { Text(title) })
+                        }
                     }
                 }
             }
@@ -1044,11 +1928,14 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             when (tabIndex) {
                 0 -> item {
                     SectionCard("Informations bâtiment") {
-                        AuditTextField("Date de la visite", visitDate, { visitDate = it })
+                        DatePickerField("Date de la visite", visitDate) { visitDate = it }
+                        DatePickerField("Date du contrat", contractDate) { contractDate = it }
                         AuditTextField("Nom et Prénom", fullName, { fullName = it })
                         AuditTextField("Téléphone", phone, { phone = it }, KeyboardType.Phone)
                         AuditTextField("Adresse", address, { address = it })
                         AuditTextField("E-mail", email, { email = it }, KeyboardType.Email)
+                        AuditTextField("Apporteur d'affaire", associatedClientName, { associatedClientName = it })
+                        AuditTextField("Montant de la facture", invoiceAmount, { invoiceAmount = it }, KeyboardType.Decimal)
                         AuditTextField("Ressources fiscales du foyer", householdFiscalResources, { householdFiscalResources = it })
                         AuditTextField("Nombre de personne dans le foyer", householdPeopleCount, { householdPeopleCount = it }, KeyboardType.Number)
                         AuditTextField("Année de construction", constructionYear, { constructionYear = it }, KeyboardType.Number)
@@ -1056,6 +1943,106 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                         AuditTextField("Surface habitable", habitableSurface, { habitableSurface = it }, KeyboardType.Number)
                         AuditTextField("Surface chauffée", heatedSurface, { heatedSurface = it }, KeyboardType.Number)
                         AuditTextField("Nombre des niveaux", levelsCount, { levelsCount = it }, KeyboardType.Number)
+
+                        Text("Sous-menu administratif - Facture", fontWeight = FontWeight.SemiBold)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(
+                                onClick = { invoicePickerLauncher.launch(arrayOf("application/pdf", "image/*")) },
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text("Ajouter la facture")
+                            }
+                            if (invoiceFileUri.isNotBlank() || invoiceDataUrl.isNotBlank()) {
+                                Button(
+                                    onClick = {
+                                        openDocument(
+                                            context,
+                                            invoiceFileUri.ifBlank { invoiceDataUrl },
+                                            invoiceMimeType,
+                                            "Impossible d'ouvrir la facture."
+                                        )
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = Color(0xFFEFF5FB),
+                                        contentColor = Color(0xFF1D4F70)
+                                    ),
+                                    border = BorderStroke(1.dp, Color(0xFFCAD8E5))
+                                ) {
+                                    Text("Ouvrir la facture")
+                                }
+                            }
+                            if (invoiceFileUri.isNotBlank() || invoiceDataUrl.isNotBlank()) {
+                                Button(
+                                    onClick = {
+                                        invoiceFileName = ""
+                                        invoiceFileUri = ""
+                                        invoiceDataUrl = ""
+                                        invoiceMimeType = ""
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFCE7E7), contentColor = Color(0xFF7E2F2F)),
+                                    border = BorderStroke(1.dp, Color(0xFFE8B9B9))
+                                ) {
+                                    Text("Retirer")
+                                }
+                            }
+                        }
+                        Text(
+                            if (invoiceFileName.isNotBlank()) "Facture sélectionnée: $invoiceFileName" else "Aucune facture sélectionnée.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFF4E6670)
+                        )
+
+                        Text("Sous-menu administratif - Contrat", fontWeight = FontWeight.SemiBold)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Button(
+                                onClick = { contractPickerLauncher.launch(arrayOf("application/pdf", "image/*")) },
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text("Ajouter le contrat")
+                            }
+                            if (contractFileUri.isNotBlank() || contractDataUrl.isNotBlank()) {
+                                Button(
+                                    onClick = {
+                                        openDocument(
+                                            context,
+                                            contractFileUri.ifBlank { contractDataUrl },
+                                            contractMimeType,
+                                            "Impossible d'ouvrir le contrat."
+                                        )
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = Color(0xFFEFF5FB),
+                                        contentColor = Color(0xFF1D4F70)
+                                    ),
+                                    border = BorderStroke(1.dp, Color(0xFFCAD8E5))
+                                ) {
+                                    Text("Ouvrir le contrat")
+                                }
+                            }
+                            if (contractFileUri.isNotBlank() || contractDataUrl.isNotBlank()) {
+                                Button(
+                                    onClick = {
+                                        contractFileName = ""
+                                        contractFileUri = ""
+                                        contractDataUrl = ""
+                                        contractMimeType = ""
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFCE7E7), contentColor = Color(0xFF7E2F2F)),
+                                    border = BorderStroke(1.dp, Color(0xFFE8B9B9))
+                                ) {
+                                    Text("Retirer")
+                                }
+                            }
+                        }
+                        Text(
+                            if (contractFileName.isNotBlank()) "Contrat sélectionné: $contractFileName" else "Aucun contrat sélectionné.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFF4E6670)
+                        )
 
                         Text("Photos de la maison", fontWeight = FontWeight.Medium)
                         Button(
@@ -1222,6 +2209,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                     SectionCard("Plafond") {
                         ListSelector("Le plafond donne sur", plafondDonneSurOptions, plafondDonneSur) { plafondDonneSur = it }
                         ListSelector("Type de plafond", plafondTypeOptions, plafondType) { plafondType = it }
+                        AuditTextField("Sext", plafondSext, { plafondSext = it }, KeyboardType.Decimal)
 
                         RadioGroupField("Isolation ajoutée", isolationStatusOptions, plafondIsolationStatus) {
                             plafondIsolationStatus = it
@@ -1260,6 +2248,47 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                                 plafondImageUris = plafondImageUris.toMutableList().also { it.removeAt(index) }
                             }
                         )
+                        Button(
+                            onClick = {
+                                plafonds.add(plafondDraft)
+
+                                plafondDonneSur = ""
+                                plafondType = ""
+                                plafondSext = ""
+                                plafondIsolationStatus = "aucune"
+                                plafondIsoInterieur = false
+                                plafondIsoExterieur = false
+                                plafondIsoRepartie = false
+                                plafondIsoRupture = false
+                                plafondRIsolant = ""
+                                plafondEpaisseurIsolant = ""
+                                plafondAnneeIsolation = "Inconnue"
+                                plafondInertie = ""
+                                plafondUConnu = false
+                                plafondUValue = ""
+                                plafondImageUris = emptyList()
+                            },
+                            enabled = plafondDraftHasValues
+                        ) {
+                            Text("Ajouter ce plafond")
+                        }
+
+                        Text("Plafonds ajoutés: ${plafonds.size}", fontWeight = FontWeight.SemiBold)
+                        plafonds.forEachIndexed { index, plafond ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "Plafond ${index + 1}: ${plafond.typePlafond.ifBlank { "(inconnu)" }} (${plafond.imageUris.size} photo(s))",
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Button(onClick = { plafonds.removeAt(index) }) {
+                                    Text("Retirer")
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -1267,6 +2296,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                     SectionCard("Plancher") {
                         ListSelector("Le plancher donne sur", plancherDonneSurOptions, plancherDonneSur) { plancherDonneSur = it }
                         ListSelector("Type de plancher", plancherTypeOptions, plancherType) { plancherType = it }
+                        AuditTextField("Périmètre du plancher sur l'ext", plancherPerimetreExt, { plancherPerimetreExt = it }, KeyboardType.Decimal)
 
                         RadioGroupField("Isolation ajoutée", isolationStatusOptions, plancherIsolationStatus) {
                             plancherIsolationStatus = it
@@ -1305,6 +2335,47 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                                 plancherImageUris = plancherImageUris.toMutableList().also { it.removeAt(index) }
                             }
                         )
+                        Button(
+                            onClick = {
+                                planchers.add(plancherDraft)
+
+                                plancherDonneSur = ""
+                                plancherType = ""
+                                plancherPerimetreExt = ""
+                                plancherIsolationStatus = "aucune"
+                                plancherIsoInterieur = false
+                                plancherIsoExterieur = false
+                                plancherIsoRepartie = false
+                                plancherIsoRupture = false
+                                plancherRIsolant = ""
+                                plancherEpaisseurIsolant = ""
+                                plancherAnneeIsolation = "Inconnue"
+                                plancherInertie = ""
+                                plancherUConnu = false
+                                plancherUValue = ""
+                                plancherImageUris = emptyList()
+                            },
+                            enabled = plancherDraftHasValues
+                        ) {
+                            Text("Ajouter ce plancher")
+                        }
+
+                        Text("Planchers ajoutés: ${planchers.size}", fontWeight = FontWeight.SemiBold)
+                        planchers.forEachIndexed { index, plancher ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "Plancher ${index + 1}: ${plancher.typePlancher.ifBlank { "(inconnu)" }} (${plancher.imageUris.size} photo(s))",
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Button(onClick = { planchers.removeAt(index) }) {
+                                    Text("Retirer")
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -1445,7 +2516,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                                 }
                                 CheckmarkField("Estimée", chauffageAnneeEstimee) { chauffageAnneeEstimee = it }
                             }
-                            2 -> AuditTextField("Emetteurs", chauffageEmetteurs, { chauffageEmetteurs = it })
+                            2 -> ListSelector("Generateur", chauffageEmetteurSelectOptions, chauffageEmetteurs) { chauffageEmetteurs = it }
                             3 -> AuditTextField("Rendements", chauffageRendements, { chauffageRendements = it })
                             4 -> AuditTextField("Commentaires", chauffageCommentaires, { chauffageCommentaires = it })
                             5 -> AuditTextField("Recommandations", chauffageRecommandations, { chauffageRecommandations = it })
@@ -1462,126 +2533,53 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                         )
                     }
                 }
-            }
 
-            item {
-                Button(
-                    onClick = {
-                        val mursToSave = if (murs.isNotEmpty()) {
-                            murs.toList()
-                        } else if (murDraftHasValues) {
-                            listOf(murDraft)
-                        } else {
-                            emptyList()
+                7 -> item {
+                    SectionCard("ECS") {
+                        AuditTextField("Description ECS", ecsDescription, { ecsDescription = it })
+                        AuditTextField("Système", ecsSysteme, { ecsSysteme = it })
+                        ListSelector("Filtre générateur", chauffageFilters, ecsFiltre) {
+                            ecsFiltre = it
+                            ecsGenerateur = ""
+                            ecsAutreGenerateur = ""
                         }
-                        val portesToSave = if (portesList.isNotEmpty()) {
-                            portesList.toList()
-                        } else if (porteDraftHasValues) {
-                            listOf(porteDraft)
-                        } else {
-                            emptyList()
+                        ListSelector("Générateur", ecsGenerateurFilteredOptions, ecsGenerateur) {
+                            ecsGenerateur = it
+                            if (it != "Autre (saisie manuelle)") {
+                                ecsAutreGenerateur = ""
+                            }
                         }
-                        val fenetresToSave = if (fenetresList.isNotEmpty()) {
-                            fenetresList.toList()
-                        } else if (fenetreDraftHasValues) {
-                            listOf(fenetreDraft)
-                        } else {
-                            emptyList()
+                        if (ecsGenerateur == "Autre (saisie manuelle)") {
+                            AuditTextField("Autre générateur", ecsAutreGenerateur, { ecsAutreGenerateur = it })
                         }
-
-                        val draftEntry = AuditEntry(
-                            visitDate = visitDate.trim(),
-                            fullName = fullName.trim(),
-                            phone = phone.trim(),
-                            address = address.trim(),
-                            email = email.trim(),
-                            householdFiscalResources = householdFiscalResources.trim(),
-                            householdPeopleCount = householdPeopleCount.trim(),
-                            constructionYear = constructionYear.trim(),
-                            propertyStatus = propertyStatus,
-                            habitableSurface = parseNumber(habitableSurface),
-                            heatedSurface = parseNumber(heatedSurface),
-                            levelsCount = parseNumber(levelsCount),
-                            imageUris = selectedImageUris,
-                            buildingComponents = BuildingComponents(
-                                mur = mursToSave.firstOrNull() ?: MurComponent(),
-                                murs = mursToSave,
-                                plafond = PlafondComponent(
-                                    donneSur = plafondDonneSur,
-                                    typePlafond = plafondType,
-                                    isolationAjoutee = IsolationDetails(
-                                        status = plafondIsolationStatus,
-                                        interieur = plafondIsoInterieur,
-                                        exterieur = plafondIsoExterieur,
-                                        repartie = plafondIsoRepartie,
-                                        rupturePontsThermiques = plafondIsoRupture,
-                                        rIsolantValue = parseNumber(plafondRIsolant),
-                                        epaisseurIsolantCm = parseNumber(plafondEpaisseurIsolant),
-                                        anneeIsolation = plafondAnneeIsolation
-                                    ),
-                                    inertie = plafondInertie,
-                                    uConnu = plafondUConnu,
-                                    uValue = parseNumber(plafondUValue),
-                                    imageUris = plafondImageUris
-                                ),
-                                plancher = PlancherComponent(
-                                    donneSur = plancherDonneSur,
-                                    typePlancher = plancherType,
-                                    isolationAjoutee = IsolationDetails(
-                                        status = plancherIsolationStatus,
-                                        interieur = plancherIsoInterieur,
-                                        exterieur = plancherIsoExterieur,
-                                        repartie = plancherIsoRepartie,
-                                        rupturePontsThermiques = plancherIsoRupture,
-                                        rIsolantValue = parseNumber(plancherRIsolant),
-                                        epaisseurIsolantCm = parseNumber(plancherEpaisseurIsolant),
-                                        anneeIsolation = plancherAnneeIsolation
-                                    ),
-                                    inertie = plancherInertie,
-                                    uConnu = plancherUConnu,
-                                    uValue = parseNumber(plancherUValue),
-                                    imageUris = plancherImageUris
-                                ),
-                                porte = portesToSave.firstOrNull() ?: PorteComponent(),
-                                portes = portesToSave,
-                                fenetres = fenetresToSave.firstOrNull() ?: FenetreComponent(),
-                                fenetresList = fenetresToSave,
-                                chauffage = ChauffageComponent(
-                                    natureInstallation = chauffageNatureInstallation,
-                                    filtreGenerateur = chauffageFiltre,
-                                    generateur = chauffageGenerateur,
-                                    autreGenerateur = chauffageAutreGenerateur.trim(),
-                                    anneeInstallation = chauffageAnneeInstallation,
-                                    anneeEstimee = chauffageAnneeEstimee,
-                                    emetteurs = chauffageEmetteurs.trim(),
-                                    rendements = chauffageRendements.trim(),
-                                    commentaires = chauffageCommentaires.trim(),
-                                    recommandations = chauffageRecommandations.trim(),
-                                    justificatifs = chauffageJustificatifs.trim(),
-                                    imageUris = chauffageImageUris
-                                )
-                            )
+                        CheckmarkField(
+                            "Générateur placé hors du volume chauffé",
+                            ecsGenerateurPlaceHorsVolumeChauffe
+                        ) {
+                            ecsGenerateurPlaceHorsVolumeChauffe = it
+                        }
+                        CheckmarkField("Chaudière murale", ecsChaudiereMurale) { ecsChaudiereMurale = it }
+                        AuditTextField(
+                            "Nombre de niveaux desservis",
+                            ecsNiveauxDesservis,
+                            { ecsNiveauxDesservis = it },
+                            keyboardType = KeyboardType.Number
                         )
-                        val entry = if (editingEntryId != null) {
-                            draftEntry.copy(
-                                id = editingEntryId!!,
-                                createdAt = editingEntryCreatedAt ?: draftEntry.createdAt
-                            )
-                        } else {
-                            draftEntry
+                        CheckmarkField("Couplé avec un système solaire", ecsCoupleAvecSystemeSolaire) {
+                            ecsCoupleAvecSystemeSolaire = it
                         }
-                        viewModel.saveEntry(entry, isEdit = isEditing)
-                        currentScreenName = HomeScreen.MENU.name
-                        resetForm()
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = canSave && !uiState.isSaving,
-                    shape = RoundedCornerShape(16.dp)
-                ) {
-                    if (uiState.isSaving) {
-                        CircularProgressIndicator(color = MaterialTheme.colorScheme.onPrimary)
-                    } else {
-                        Text(if (isEditing) "Mettre à jour" else "Sauvegarder")
+                        ListSelector("Année installation", anneeInstallationOptions, ecsAnneeInstallation) {
+                            ecsAnneeInstallation = it
+                        }
+                        AuditTextField("Contenance ballon", ecsContenanceBallon, { ecsContenanceBallon = it })
+                        PhotoPickerField(
+                            title = "Photos ECS",
+                            imageUris = ecsImageUris,
+                            onAddClick = { ecsImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onRemove = { index ->
+                                ecsImageUris = ecsImageUris.toMutableList().also { it.removeAt(index) }
+                            }
+                        )
                     }
                 }
             }
@@ -1607,6 +2605,34 @@ private fun parseNumber(raw: String): Float? {
     return normalized.toFloatOrNull()
 }
 
+private fun openDocument(context: Context, uriString: String, mimeType: String, errorMessage: String) {
+    if (uriString.isBlank()) {
+        Toast.makeText(context, errorMessage, Toast.LENGTH_LONG).show()
+        return
+    }
+
+    val uri = Uri.parse(uriString)
+    val primaryIntent = Intent(Intent.ACTION_VIEW).apply {
+        setDataAndType(uri, mimeType.ifBlank { "*/*" })
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+
+    val opened = runCatching { context.startActivity(primaryIntent) }.isSuccess ||
+        runCatching {
+            context.startActivity(
+                Intent(Intent.ACTION_VIEW, uri).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+            )
+        }.isSuccess
+
+    if (!opened) {
+        Toast.makeText(context, errorMessage, Toast.LENGTH_LONG).show()
+    }
+}
+
 private fun formatInputNumber(value: Float?): String {
     if (value == null) return ""
     val intValue = value.toInt()
@@ -1624,23 +2650,344 @@ private fun orientationLabel(nord: Boolean, sud: Boolean, est: Boolean, ouest: B
 }
 
 @Composable
-private fun HeaderCard() {
+private fun HeaderBadge(text: String, soft: Boolean = false) {
+    Surface(
+        shape = RoundedCornerShape(999.dp),
+        color = if (soft) Color(0x33FFD8AF) else Color(0x2BFFFFFF),
+        border = BorderStroke(1.dp, Color(0x63FFFFFF))
+    ) {
+        Text(
+            text = text,
+            modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
+            color = Color(0xFFF2FAFF),
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.SemiBold
+        )
+    }
+}
+
+@Composable
+private fun HeaderMetricCard(label: String, value: String, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(12.dp),
+        color = Color(0x3D041C31),
+        border = BorderStroke(1.dp, Color(0x52FFFFFF))
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                text = label,
+                color = Color(0xFFCDE5F7),
+                style = MaterialTheme.typography.labelSmall
+            )
+            Text(
+                text = value,
+                color = Color.White,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+    }
+}
+
+@Composable
+private fun HeaderCard(
+    eyebrow: String = "Plateforme audit",
+    title: String = "Phi",
+    subtitle: String = "Pilotage des dossiers, collecte terrain et audits énergétiques.",
+    stats: List<Pair<String, String>> = emptyList()
+) {
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFF0E3A42))
+        colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFF0E3555)),
+        shape = RoundedCornerShape(22.dp)
     ) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                HeaderBadge(eyebrow)
+                HeaderBadge("DPE 3CL", soft = true)
+            }
             Text(
-                text = "crea app",
+                text = title,
                 color = Color.White,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "Spécification Liciel: listes, nombres, checkmarks, onglets, règles d'activation.",
+                text = subtitle,
                 color = Color(0xFFD2EEF2),
                 style = MaterialTheme.typography.bodyMedium
             )
+            if (stats.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    stats.chunked(2).forEach { row ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            row.forEach { (label, value) ->
+                                HeaderMetricCard(
+                                    label = label,
+                                    value = value,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                            if (row.size == 1) {
+                                Spacer(modifier = Modifier.weight(1f))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AuthLoadingScreen() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                brush = Brush.verticalGradient(
+                    colors = listOf(Color(0xFFEEF4FF), Color(0xFFF5FBF8), Color(0xFFFFF8F0))
+                )
+            )
+    ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 36.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            item {
+                HeaderCard(
+                    eyebrow = "Accès sécurisé",
+                    title = "Connexion à Phi",
+                    subtitle = "Chargement de votre session client."
+                )
+            }
+            item {
+                SectionCard("Connexion au compte") {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        CircularProgressIndicator()
+                        Text("Chargement de la session...")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AuthScreen(
+    mode: AuthMode,
+    name: String,
+    email: String,
+    password: String,
+    message: String?,
+    onModeChange: (AuthMode) -> Unit,
+    onNameChange: (String) -> Unit,
+    onEmailChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    onSubmit: () -> Unit,
+    onDismissMessage: () -> Unit
+) {
+    val isSignup = mode == AuthMode.SIGNUP
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                brush = Brush.verticalGradient(
+                    colors = listOf(Color(0xFFEEF4FF), Color(0xFFF5FBF8), Color(0xFFFFF8F0))
+                )
+            )
+    ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 36.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            item {
+                HeaderCard(
+                    eyebrow = "Accès sécurisé",
+                    title = "Bienvenue sur Phi",
+                    subtitle = "Connectez-vous pour retrouver vos dossiers, audits et documents."
+                )
+            }
+
+            item {
+                SectionCard(if (isSignup) "Créer un compte" else "Connexion") {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Button(
+                            onClick = { onModeChange(AuthMode.SIGNUP) },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("S'inscrire")
+                        }
+                        Button(
+                            onClick = { onModeChange(AuthMode.LOGIN) },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Se connecter")
+                        }
+                    }
+
+                    if (isSignup) {
+                        AuditTextField(
+                            label = "Nom",
+                            value = name,
+                            onValueChange = onNameChange
+                        )
+                    }
+
+                    AuditTextField(
+                        label = "Email",
+                        value = email,
+                        onValueChange = onEmailChange,
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Next
+                    )
+                    AuditTextField(
+                        label = "Mot de passe",
+                        value = password,
+                        onValueChange = onPasswordChange,
+                        keyboardType = KeyboardType.Password,
+                        visualTransformation = PasswordVisualTransformation(),
+                        imeAction = ImeAction.Done,
+                        onImeAction = onSubmit
+                    )
+
+                    Button(
+                        onClick = onSubmit,
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text(if (isSignup) "Créer le compte" else "Se connecter")
+                    }
+                }
+            }
+
+            message?.let { authMessage ->
+                item {
+                    ElevatedCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFFF3FBF5))
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(text = authMessage)
+                            Button(onClick = onDismissMessage) {
+                                Text("Fermer")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TrialExpiredScreen(
+    userName: String,
+    trial: TrialStatus?,
+    onOpenBilling: () -> Unit,
+    onCheckAccess: () -> Unit,
+    onLogout: () -> Unit
+) {
+    val trialDays = trial?.trialDays ?: 15
+    val startedAt = formatTrialUnixSeconds(trial?.startedAt)
+    val expiresAt = formatTrialUnixSeconds(trial?.expiresAt)
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                brush = Brush.verticalGradient(
+                    colors = listOf(Color(0xFFEEF4FF), Color(0xFFF5FBF8), Color(0xFFFFF8F0))
+                )
+            )
+    ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 36.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            item {
+                HeaderCard(
+                    eyebrow = "Abonnement requis",
+                    title = "Essai terminé",
+                    subtitle = "Bonjour ${userName.ifBlank { "utilisateur" }}, votre essai de $trialDays jours est expiré."
+                )
+            }
+
+            item {
+                SectionCard("Accès restreint") {
+                    Text(
+                        text = "Les actions de création, édition, synchronisation et génération de rapports sont bloquées jusqu'à activation d'une offre payante.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        text = "Début de l'essai : $startedAt",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF5D7185)
+                    )
+                    Text(
+                        text = "Expiration : $expiresAt",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF5D7185)
+                    )
+
+                    Button(
+                        onClick = onOpenBilling,
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFC06D45),
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Text("Passer à une offre payante")
+                    }
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Button(
+                            onClick = onCheckAccess,
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color(0xFFEAF2FB),
+                                contentColor = Color(0xFF1A4D70)
+                            )
+                        ) {
+                            Text("Vérifier mon accès")
+                        }
+                        Button(
+                            onClick = onLogout,
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color(0xFFF7FBFF),
+                                contentColor = Color(0xFF1A4D70)
+                            ),
+                            border = BorderStroke(1.dp, Color(0xFFCAD8E5))
+                        ) {
+                            Text("Se déconnecter")
+                        }
+                    }
+
+                    Text(
+                        text = "Besoin d'aide ? contact@phi-app.fr",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF5D7185)
+                    )
+                }
+            }
         }
     }
 }
@@ -1649,8 +2996,9 @@ private fun HeaderCard() {
 private fun SectionCard(title: String, content: @Composable ColumnScope.() -> Unit) {
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
-        shape = RoundedCornerShape(18.dp)
+        colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFFFCFEFF)),
+        shape = RoundedCornerShape(18.dp),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp)
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -1664,6 +3012,64 @@ private fun SectionCard(title: String, content: @Composable ColumnScope.() -> Un
             )
             content()
         }
+    }
+}
+
+@Composable
+private fun MenuTileButton(
+    title: String,
+    subtitle: String,
+    kicker: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    danger: Boolean = false
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier.height(112.dp),
+        shape = RoundedCornerShape(14.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = if (danger) Color(0xFFFFE8E8) else Color(0xFFF0F6FD),
+            contentColor = if (danger) Color(0xFF7E2F2F) else Color(0xFF183F5B),
+            disabledContainerColor = Color(0xFFE8EDF2),
+            disabledContentColor = Color(0xFF7A8EA0)
+        ),
+        border = BorderStroke(
+            1.dp,
+            if (danger) Color(0xFFE8B9B9) else Color(0xFFCADDED)
+        )
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            Text(
+                text = kicker,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.SemiBold
+            )
+            Text(text = title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Text(text = subtitle, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+private fun SummaryPill(text: String) {
+    Surface(
+        shape = RoundedCornerShape(999.dp),
+        color = Color(0xFFEBF3FB),
+        border = BorderStroke(1.dp, Color(0xFFCBDCED))
+    ) {
+        Text(
+            text = text,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            color = Color(0xFF17496A),
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.SemiBold
+        )
     }
 }
 
@@ -1694,18 +3100,83 @@ private fun AuditTextField(
     value: String,
     onValueChange: (String) -> Unit,
     keyboardType: KeyboardType = KeyboardType.Text,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    imeAction: ImeAction = ImeAction.Default,
+    onImeAction: (() -> Unit)? = null
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
         label = { Text(label) },
         modifier = Modifier.fillMaxWidth(),
-        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = keyboardType),
+        keyboardOptions = KeyboardOptions(
+            keyboardType = keyboardType,
+            imeAction = imeAction
+        ),
+        keyboardActions = KeyboardActions(
+            onDone = { onImeAction?.invoke() },
+            onGo = { onImeAction?.invoke() },
+            onSearch = { onImeAction?.invoke() },
+            onSend = { onImeAction?.invoke() }
+        ),
         singleLine = true,
         shape = RoundedCornerShape(12.dp),
-        enabled = enabled
+        enabled = enabled,
+        visualTransformation = visualTransformation
     )
+}
+
+@Composable
+private fun DatePickerField(
+    label: String,
+    value: String,
+    onDateSelected: (String) -> Unit
+) {
+    val context = LocalContext.current
+
+    val openPicker = {
+        val calendar = Calendar.getInstance()
+        if (value.isNotBlank()) {
+            runCatching {
+                SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(value)
+            }.getOrNull()?.let { parsed ->
+                calendar.time = parsed
+            }
+        }
+
+        DatePickerDialog(
+            context,
+            { _, year, month, dayOfMonth ->
+                onDateSelected(String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, dayOfMonth))
+            },
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH)
+        ).show()
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        OutlinedTextField(
+            value = value,
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(label) },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp)
+        )
+        Button(
+            onClick = openPicker,
+            shape = RoundedCornerShape(12.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFFEFF5FB),
+                contentColor = Color(0xFF1D4F70)
+            ),
+            border = BorderStroke(1.dp, Color(0xFFCAD8E5))
+        ) {
+            Text("Choisir la date")
+        }
+    }
 }
 
 @Composable
@@ -1805,14 +3276,26 @@ private fun EntryMenuScreen(
     onNewHouse: () -> Unit,
     onOpenEntry: (AuditEntry) -> Unit,
     onEditEntry: (AuditEntry) -> Unit,
-    onDismissMessage: () -> Unit
+    onDismissMessage: () -> Unit,
+    currentUserName: String,
+    currentUserEmail: String,
+    onLogout: () -> Unit
 ) {
+    val latestEntry = uiState.entries.firstOrNull()
+    val readyAudits = uiState.entries.count { entry ->
+        uiState.auditByEntryId[entry.id]?.status?.equals("ready", ignoreCase = true) == true
+    }
+    val withPhotos = uiState.entries.count { it.imageUris.isNotEmpty() }
+    val trialStatus = trialStatusLabel(uiState.trial)
+    val trialStartedAt = formatTrialUnixSeconds(uiState.trial?.startedAt)
+    val trialExpiresAt = trialExpirationLabel(uiState.trial)
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(
                 brush = Brush.verticalGradient(
-                    colors = listOf(Color(0xFFE7F6F7), Color(0xFFFDF8EF), Color(0xFFF9FBFC))
+                    colors = listOf(Color(0xFFEEF4FF), Color(0xFFF5FBF8), Color(0xFFFFF8F0))
                 )
             )
     ) {
@@ -1821,17 +3304,84 @@ private fun EntryMenuScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 36.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            item { HeaderCard() }
+            item {
+                HeaderCard(
+                    eyebrow = "Menu principal",
+                    title = "Tableau de bord des Dossiers",
+                    subtitle = "Accès rapide aux dossiers maisons, à la création de nouveaux relevés et au suivi des rapports.",
+                    stats = listOf(
+                        "Entrées" to uiState.entries.size.toString(),
+                        "Audits prêts" to readyAudits.toString(),
+                        "Dossiers avec photos" to withPhotos.toString(),
+                        "Temps restant" to trialStatus
+                    )
+                )
+            }
 
             item {
-                SectionCard("Menu") {
-                    Button(
-                        onClick = onNewHouse,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text("+ Nouvelle maison")
+                SectionCard("Sous-menu de navigation") {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            MenuTileButton(
+                                title = "Créer une maison",
+                                subtitle = "Lancer un nouveau dossier complet.",
+                                kicker = "Nouveau dossier",
+                                onClick = onNewHouse,
+                                modifier = Modifier.weight(1f)
+                            )
+                            MenuTileButton(
+                                title = latestEntry?.fullName?.ifBlank { "Sans nom" } ?: "Aucun dossier",
+                                subtitle = latestEntry?.visitDate?.ifBlank { "Date non renseignée" } ?: "Aucune entrée enregistrée.",
+                                kicker = "Dernier dossier",
+                                onClick = { latestEntry?.let(onOpenEntry) },
+                                enabled = latestEntry != null,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            MenuTileButton(
+                                title = "Voir les entrées",
+                                subtitle = "Consulter puis modifier les dossiers.",
+                                kicker = "Bibliothèque",
+                                onClick = {
+                                    val first = uiState.entries.firstOrNull()
+                                    if (first != null) {
+                                        onOpenEntry(first)
+                                    }
+                                },
+                                enabled = uiState.entries.isNotEmpty(),
+                                modifier = Modifier.weight(1f)
+                            )
+                            MenuTileButton(
+                                title = "Se déconnecter",
+                                subtitle = "Fermer la session active.",
+                                kicker = "Compte",
+                                onClick = onLogout,
+                                danger = true,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
+                }
+            }
+
+            item {
+                SectionCard("Compte utilisateur") {
+                    DetailRows(
+                        rows = listOf(
+                            "Nom" to detailText(currentUserName),
+                            "Email" to detailText(currentUserEmail),
+                            "Temps restant" to trialStatus,
+                            "Début de l'essai" to trialStartedAt,
+                            "Expiration" to trialExpiresAt
+                        )
+                    )
                 }
             }
 
@@ -1855,16 +3405,18 @@ private fun EntryMenuScreen(
             }
 
             item {
-                Text(
-                    text = "Entrées enregistrées (${uiState.entries.size})",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = "Appui court: détails. Appui long: modifier.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF4E6670)
-                )
+                SectionCard("Entrées enregistrées (${uiState.entries.size})") {
+                    Text(
+                        text = "Appui court: détails. Appui long: modifier.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF4E6670)
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SummaryPill("${readyAudits} audit(s) prêt(s)")
+                        SummaryPill("${(uiState.entries.size - readyAudits).coerceAtLeast(0)} audit(s) en attente")
+                        SummaryPill("${withPhotos} avec photo(s)")
+                    }
+                }
             }
 
             if (uiState.entries.isEmpty()) {
@@ -1887,7 +3439,13 @@ private fun EntryMenuScreen(
 }
 
 @Composable
-private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () -> Unit) {
+private fun EntryDetailScreen(
+    entry: AuditEntry,
+    auditState: AuditDetailUiState?,
+    onRefreshAudit: (Boolean) -> Unit,
+    onBack: () -> Unit,
+    onEdit: () -> Unit
+) {
     val walls = remember(entry) {
         when {
             entry.buildingComponents.murs.isNotEmpty() -> entry.buildingComponents.murs
@@ -1909,6 +3467,20 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () 
             else -> emptyList()
         }
     }
+    val ceilings = remember(entry) {
+        when {
+            entry.buildingComponents.plafonds.isNotEmpty() -> entry.buildingComponents.plafonds
+            entry.buildingComponents.plafond != PlafondComponent() -> listOf(entry.buildingComponents.plafond)
+            else -> emptyList()
+        }
+    }
+    val floors = remember(entry) {
+        when {
+            entry.buildingComponents.planchers.isNotEmpty() -> entry.buildingComponents.planchers
+            entry.buildingComponents.plancher != PlancherComponent() -> listOf(entry.buildingComponents.plancher)
+            else -> emptyList()
+        }
+    }
 
     val sectionImages = remember(entry) {
         buildList<Pair<String, String>> {
@@ -1916,8 +3488,12 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () 
                 mur.imageUris.forEach { uri -> add("Mur ${index + 1}" to uri) }
             }
 
-            entry.buildingComponents.plafond.imageUris.forEach { uri -> add("Plafond" to uri) }
-            entry.buildingComponents.plancher.imageUris.forEach { uri -> add("Plancher" to uri) }
+            ceilings.forEachIndexed { index, plafond ->
+                plafond.imageUris.forEach { uri -> add("Plafond ${index + 1}" to uri) }
+            }
+            floors.forEachIndexed { index, plancher ->
+                plancher.imageUris.forEach { uri -> add("Plancher ${index + 1}" to uri) }
+            }
 
             doors.forEachIndexed { index, porte ->
                 porte.imageUris.forEach { uri -> add("Porte ${index + 1}" to uri) }
@@ -1928,7 +3504,14 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () 
             }
 
             entry.buildingComponents.chauffage.imageUris.forEach { uri -> add("Chauffage" to uri) }
+            entry.buildingComponents.ecs.imageUris.forEach { uri -> add("ECS" to uri) }
         }
+    }
+    val context = LocalContext.current
+    val auditStatus = auditState?.status?.trim()?.lowercase(Locale.ROOT) ?: "idle"
+
+    LaunchedEffect(entry.id) {
+        onRefreshAudit(false)
     }
 
     Box(
@@ -1936,7 +3519,7 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () 
             .fillMaxSize()
             .background(
                 brush = Brush.verticalGradient(
-                    colors = listOf(Color(0xFFE7F6F7), Color(0xFFFDF8EF), Color(0xFFF9FBFC))
+                    colors = listOf(Color(0xFFEEF4FF), Color(0xFFF5FBF8), Color(0xFFFFF8F0))
                 )
             )
     ) {
@@ -1945,16 +3528,71 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () 
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 36.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            item { HeaderCard() }
+            item {
+                HeaderCard(
+                    eyebrow = "Sous-menu détail",
+                    title = entry.fullName.ifBlank { "Entrée enregistrée" },
+                    subtitle = "Vue complète du dossier, audit énergétique, PDF/XML et détails techniques.",
+                    stats = listOf(
+                        "Identifiant" to entry.id.take(8),
+                        "Audit" to when (auditStatus) {
+                            "ready" -> "Prêt"
+                            "error" -> "Erreur"
+                            else -> "En cours"
+                        },
+                        "Sections photo" to sectionImages.size.toString()
+                    )
+                )
+            }
 
             item {
-                SectionCard("Entrée enregistrée") {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Button(onClick = onBack, shape = RoundedCornerShape(12.dp)) {
-                            Text("Retour au menu")
+                SectionCard("Sous-menu de l'entrée") {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            MenuTileButton(
+                                title = "Retour au menu",
+                                subtitle = "Revenir à la liste des dossiers.",
+                                kicker = "Navigation",
+                                onClick = onBack,
+                                modifier = Modifier.weight(1f)
+                            )
+                            MenuTileButton(
+                                title = "Modifier l'entrée",
+                                subtitle = "Rouvrir le formulaire prérempli.",
+                                kicker = "Edition",
+                                onClick = onEdit,
+                                modifier = Modifier.weight(1f)
+                            )
                         }
-                        Button(onClick = onEdit, shape = RoundedCornerShape(12.dp)) {
-                            Text("Modifier cette entrée")
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            MenuTileButton(
+                                title = if (auditState?.isLoading == true) "Actualisation..." else "Actualiser l'audit",
+                                subtitle = "Recharge les données de rapport.",
+                                kicker = "Audit",
+                                onClick = { onRefreshAudit(true) },
+                                enabled = auditState?.isLoading != true,
+                                modifier = Modifier.weight(1f)
+                            )
+                            MenuTileButton(
+                                title = "Ouvrir le PDF",
+                                subtitle = if (auditState?.pdfUrl.isNullOrBlank()) "PDF indisponible" else "Consulter le rapport.",
+                                kicker = "Document",
+                                onClick = {
+                                    val url = auditState?.pdfUrl.orEmpty()
+                                    if (url.isNotBlank()) {
+                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                                        runCatching { context.startActivity(intent) }
+                                    }
+                                },
+                                enabled = !auditState?.pdfUrl.isNullOrBlank(),
+                                modifier = Modifier.weight(1f)
+                            )
                         }
                     }
                     DetailRows(
@@ -1975,10 +3613,19 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () 
                     DetailRows(
                         rows = listOf(
                             "Date de visite" to detailText(entry.visitDate),
+                            "Date du contrat" to detailText(entry.contractDate),
                             "Nom complet" to detailText(entry.fullName),
                             "Téléphone" to detailText(entry.phone),
                             "Adresse" to detailText(entry.address),
                             "Email" to detailText(entry.email),
+                            "Apporteur d'affaire" to detailText(entry.associatedClientName),
+                            "Montant de la facture" to detailNumber(entry.invoiceAmount, "EUR"),
+                            "Facture" to detailText(entry.invoiceFileName.ifBlank {
+                                if (entry.invoiceFileUri.isNotBlank() || entry.invoiceDataUrl.isNotBlank()) "Document joint" else ""
+                            }),
+                            "Contrat" to detailText(entry.contractFileName.ifBlank {
+                                if (entry.contractFileUri.isNotBlank() || entry.contractDataUrl.isNotBlank()) "Document joint" else ""
+                            }),
                             "Ressources fiscales du foyer" to detailText(entry.householdFiscalResources),
                             "Nombre de personnes du foyer" to detailText(entry.householdPeopleCount),
                             "Année de construction" to detailText(entry.constructionYear),
@@ -1996,12 +3643,222 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () 
                     DetailRows(
                         rows = listOf(
                             "Nombre de murs" to walls.size.toString(),
+                            "Nombre de plafonds" to ceilings.size.toString(),
+                            "Nombre de planchers" to floors.size.toString(),
                             "Nombre de portes" to doors.size.toString(),
                             "Nombre de fenêtres" to windows.size.toString(),
                             "Photos générales de la maison" to entry.imageUris.size.toString(),
                             "Photos des sections" to sectionImages.size.toString()
                         )
                     )
+                }
+            }
+
+            item {
+                SectionCard("Document XML") {
+                    if (!auditState?.xmlUrl.isNullOrBlank() || !auditState?.dossierUrl.isNullOrBlank()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            if (!auditState?.xmlUrl.isNullOrBlank()) {
+                                Button(
+                                    onClick = {
+                                        val url = auditState?.xmlUrl.orEmpty()
+                                        val manager = context.getSystemService(DownloadManager::class.java)
+                                        val requested = runCatching {
+                                            val request = DownloadManager.Request(Uri.parse(url))
+                                                .setMimeType("application/xml")
+                                                .setTitle("Audit XML")
+                                                .setDescription("Téléchargement du fichier XML")
+                                                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                                                .setDestinationInExternalPublicDir(
+                                                    Environment.DIRECTORY_DOWNLOADS,
+                                                    "audit_${entry.id}.xml"
+                                                )
+                                            manager.enqueue(request)
+                                        }.isSuccess
+                                        if (requested) {
+                                            Toast.makeText(
+                                                context,
+                                                "Téléchargement XML démarré.",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        } else {
+                                            Toast.makeText(
+                                                context,
+                                                "Impossible de télécharger le XML.",
+                                                Toast.LENGTH_LONG
+                                            ).show()
+                                        }
+                                    },
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Text("Télécharger le XML")
+                                }
+                            }
+
+                            if (!auditState?.dossierUrl.isNullOrBlank()) {
+                                Button(
+                                    onClick = {
+                                        val url = auditState?.dossierUrl.orEmpty()
+                                        val manager = context.getSystemService(DownloadManager::class.java)
+                                        val requested = runCatching {
+                                            val request = DownloadManager.Request(Uri.parse(url))
+                                                .setMimeType("application/zip")
+                                                .setTitle("Dossier administratif")
+                                                .setDescription("Téléchargement du dossier pour import administratif")
+                                                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                                                .setDestinationInExternalPublicDir(
+                                                    Environment.DIRECTORY_DOWNLOADS,
+                                                    "dossier_${entry.id}.zip"
+                                                )
+                                            manager.enqueue(request)
+                                        }.isSuccess
+                                        if (requested) {
+                                            Toast.makeText(
+                                                context,
+                                                "Téléchargement du dossier démarré.",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        } else {
+                                            Toast.makeText(
+                                                context,
+                                                "Impossible de télécharger le dossier.",
+                                                Toast.LENGTH_LONG
+                                            ).show()
+                                        }
+                                    },
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Text("Télécharger le Dossier (pour import de l'administratif)")
+                                }
+                            }
+                        }
+                    } else {
+                        Text("XML et dossier non encore disponibles.")
+                    }
+                }
+            }
+
+            item {
+                SectionCard("Facture") {
+                    val invoiceLink = entry.invoiceFileUri.ifBlank { entry.invoiceDataUrl }
+                    if (invoiceLink.isNotBlank()) {
+                        Button(
+                            onClick = {
+                                openDocument(
+                                    context,
+                                    invoiceLink,
+                                    entry.invoiceMimeType,
+                                    "Impossible d'ouvrir la facture."
+                                )
+                            },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Ouvrir la facture")
+                        }
+                        if (entry.invoiceFileName.isNotBlank()) {
+                            Text("Nom du fichier: ${entry.invoiceFileName}")
+                        }
+                    } else {
+                        Text("Aucune facture jointe.")
+                    }
+                }
+            }
+
+            item {
+                SectionCard("Contrat") {
+                    val contractLink = entry.contractFileUri.ifBlank { entry.contractDataUrl }
+                    if (contractLink.isNotBlank()) {
+                        Button(
+                            onClick = {
+                                openDocument(
+                                    context,
+                                    contractLink,
+                                    entry.contractMimeType,
+                                    "Impossible d'ouvrir le contrat."
+                                )
+                            },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Ouvrir le contrat")
+                        }
+                        if (entry.contractFileName.isNotBlank()) {
+                            Text("Nom du fichier: ${entry.contractFileName}")
+                        }
+                    } else {
+                        Text("Aucun contrat joint.")
+                    }
+                }
+            }
+
+            item {
+                SectionCard("Audit énergétique") {
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Button(
+                            onClick = { onRefreshAudit(true) },
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Actualiser l'audit")
+                        }
+
+                        if (!auditState?.pdfUrl.isNullOrBlank()) {
+                            Button(
+                                onClick = {
+                                    val url = auditState?.pdfUrl.orEmpty()
+                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                                    val launched = runCatching { context.startActivity(intent) }.isSuccess
+                                    if (!launched) {
+                                        Toast.makeText(
+                                            context,
+                                            "Impossible d'ouvrir le PDF.",
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                    }
+                                },
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Text("Ouvrir le PDF")
+                            }
+                        }
+                    }
+
+                    if (auditState?.isLoading == true) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            CircularProgressIndicator()
+                            Text("Chargement de l'audit...")
+                        }
+                    }
+
+                    when (auditStatus) {
+                        "processing" -> {
+                            Text(auditState?.message ?: "Creation de l'audit en cours...")
+                        }
+
+                        "error" -> {
+                            Text(auditState?.message ?: "Erreur pendant la création de l'audit.")
+                        }
+
+                        "ready" -> {
+                            if (!auditState?.generatedAt.isNullOrBlank()) {
+                                DetailRows(
+                                    rows = listOf(
+                                        "Généré le" to detailText(auditState?.generatedAt.orEmpty())
+                                    )
+                                )
+                            }
+                            if (!auditState?.report.isNullOrBlankJson()) {
+                                AuditSummaryBlock(report = auditState?.report)
+                            } else {
+                                Text("Rapport disponible mais contenu vide.")
+                            }
+                        }
+
+                        else -> {
+                            Text(auditState?.message ?: "Creation de l'audit en cours...")
+                        }
+                    }
                 }
             }
 
@@ -2053,49 +3910,69 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () 
                 }
             }
 
-            item {
-                SectionCard("Plafond") {
-                    DetailRows(
-                        rows = listOf(
-                            "Donne sur" to detailText(entry.buildingComponents.plafond.donneSur),
-                            "Type de plafond" to detailText(entry.buildingComponents.plafond.typePlafond),
-                            "État isolation ajoutée" to detailIsolationStatus(entry.buildingComponents.plafond.isolationAjoutee.status),
-                            "Isolation intérieure" to detailYesNo(entry.buildingComponents.plafond.isolationAjoutee.interieur),
-                            "Isolation extérieure" to detailYesNo(entry.buildingComponents.plafond.isolationAjoutee.exterieur),
-                            "Isolation répartie" to detailYesNo(entry.buildingComponents.plafond.isolationAjoutee.repartie),
-                            "Rupture ponts thermiques" to detailYesNo(entry.buildingComponents.plafond.isolationAjoutee.rupturePontsThermiques),
-                            "R isolant" to detailNumber(entry.buildingComponents.plafond.isolationAjoutee.rIsolantValue),
-                            "Épaisseur isolant" to detailNumber(entry.buildingComponents.plafond.isolationAjoutee.epaisseurIsolantCm, "cm"),
-                            "Année isolation" to detailText(entry.buildingComponents.plafond.isolationAjoutee.anneeIsolation),
-                            "Inertie" to detailText(entry.buildingComponents.plafond.inertie),
-                            "U connu" to detailYesNo(entry.buildingComponents.plafond.uConnu),
-                            "Valeur U" to detailNumber(entry.buildingComponents.plafond.uValue),
-                            "Photos du plafond" to entry.buildingComponents.plafond.imageUris.size.toString()
+            if (ceilings.isEmpty()) {
+                item {
+                    SectionCard("Plafonds") {
+                        Text("Aucun plafond enregistré.")
+                    }
+                }
+            } else {
+                items(ceilings.size) { index ->
+                    val plafond = ceilings[index]
+                    SectionCard("Plafond ${index + 1}") {
+                        DetailRows(
+                            rows = listOf(
+                                "Donne sur" to detailText(plafond.donneSur),
+                                "Type de plafond" to detailText(plafond.typePlafond),
+                                "Sext" to detailNumber(plafond.sext),
+                                "État isolation ajoutée" to detailIsolationStatus(plafond.isolationAjoutee.status),
+                                "Isolation intérieure" to detailYesNo(plafond.isolationAjoutee.interieur),
+                                "Isolation extérieure" to detailYesNo(plafond.isolationAjoutee.exterieur),
+                                "Isolation répartie" to detailYesNo(plafond.isolationAjoutee.repartie),
+                                "Rupture ponts thermiques" to detailYesNo(plafond.isolationAjoutee.rupturePontsThermiques),
+                                "R isolant" to detailNumber(plafond.isolationAjoutee.rIsolantValue),
+                                "Épaisseur isolant" to detailNumber(plafond.isolationAjoutee.epaisseurIsolantCm, "cm"),
+                                "Année isolation" to detailText(plafond.isolationAjoutee.anneeIsolation),
+                                "Inertie" to detailText(plafond.inertie),
+                                "U connu" to detailYesNo(plafond.uConnu),
+                                "Valeur U" to detailNumber(plafond.uValue),
+                                "Photos du plafond" to plafond.imageUris.size.toString()
+                            )
                         )
-                    )
+                    }
                 }
             }
 
-            item {
-                SectionCard("Plancher") {
-                    DetailRows(
-                        rows = listOf(
-                            "Donne sur" to detailText(entry.buildingComponents.plancher.donneSur),
-                            "Type de plancher" to detailText(entry.buildingComponents.plancher.typePlancher),
-                            "État isolation ajoutée" to detailIsolationStatus(entry.buildingComponents.plancher.isolationAjoutee.status),
-                            "Isolation intérieure" to detailYesNo(entry.buildingComponents.plancher.isolationAjoutee.interieur),
-                            "Isolation extérieure" to detailYesNo(entry.buildingComponents.plancher.isolationAjoutee.exterieur),
-                            "Isolation répartie" to detailYesNo(entry.buildingComponents.plancher.isolationAjoutee.repartie),
-                            "Rupture ponts thermiques" to detailYesNo(entry.buildingComponents.plancher.isolationAjoutee.rupturePontsThermiques),
-                            "R isolant" to detailNumber(entry.buildingComponents.plancher.isolationAjoutee.rIsolantValue),
-                            "Épaisseur isolant" to detailNumber(entry.buildingComponents.plancher.isolationAjoutee.epaisseurIsolantCm, "cm"),
-                            "Année isolation" to detailText(entry.buildingComponents.plancher.isolationAjoutee.anneeIsolation),
-                            "Inertie" to detailText(entry.buildingComponents.plancher.inertie),
-                            "U connu" to detailYesNo(entry.buildingComponents.plancher.uConnu),
-                            "Valeur U" to detailNumber(entry.buildingComponents.plancher.uValue),
-                            "Photos du plancher" to entry.buildingComponents.plancher.imageUris.size.toString()
+            if (floors.isEmpty()) {
+                item {
+                    SectionCard("Planchers") {
+                        Text("Aucun plancher enregistré.")
+                    }
+                }
+            } else {
+                items(floors.size) { index ->
+                    val plancher = floors[index]
+                    SectionCard("Plancher ${index + 1}") {
+                        DetailRows(
+                            rows = listOf(
+                                "Donne sur" to detailText(plancher.donneSur),
+                                "Type de plancher" to detailText(plancher.typePlancher),
+                                "Périmètre du plancher sur l'ext" to detailNumber(plancher.perimetrePlancherExt),
+                                "État isolation ajoutée" to detailIsolationStatus(plancher.isolationAjoutee.status),
+                                "Isolation intérieure" to detailYesNo(plancher.isolationAjoutee.interieur),
+                                "Isolation extérieure" to detailYesNo(plancher.isolationAjoutee.exterieur),
+                                "Isolation répartie" to detailYesNo(plancher.isolationAjoutee.repartie),
+                                "Rupture ponts thermiques" to detailYesNo(plancher.isolationAjoutee.rupturePontsThermiques),
+                                "R isolant" to detailNumber(plancher.isolationAjoutee.rIsolantValue),
+                                "Épaisseur isolant" to detailNumber(plancher.isolationAjoutee.epaisseurIsolantCm, "cm"),
+                                "Année isolation" to detailText(plancher.isolationAjoutee.anneeIsolation),
+                                "Inertie" to detailText(plancher.inertie),
+                                "U connu" to detailYesNo(plancher.uConnu),
+                                "Valeur U" to detailNumber(plancher.uValue),
+                                "Photos du plancher" to plancher.imageUris.size.toString()
+                            )
                         )
-                    )
+                    }
                 }
             }
 
@@ -2174,6 +4051,27 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () 
             }
 
             item {
+                SectionCard("ECS") {
+                    DetailRows(
+                        rows = listOf(
+                            "Description ECS" to detailText(entry.buildingComponents.ecs.description),
+                            "Système" to detailText(entry.buildingComponents.ecs.systeme.ifBlank { entry.buildingComponents.ecs.type }),
+                            "Filtre générateur" to detailText(entry.buildingComponents.ecs.filtreGenerateur),
+                            "Générateur" to detailText(entry.buildingComponents.ecs.generateur),
+                            "Autre générateur" to detailText(entry.buildingComponents.ecs.autreGenerateur),
+                            "Générateur placé hors volume chauffé" to detailYesNo(entry.buildingComponents.ecs.generateurPlaceHorsVolumeChauffe),
+                            "Chaudière murale" to detailYesNo(entry.buildingComponents.ecs.chaudiereMurale),
+                            "Niveaux desservis" to detailNumber(entry.buildingComponents.ecs.niveauxDesservis),
+                            "Couplé avec un système solaire" to detailYesNo(entry.buildingComponents.ecs.coupleAvecSystemeSolaire),
+                            "Année d'installation" to detailText(entry.buildingComponents.ecs.anneeInstallation),
+                            "Contenance ballon" to detailText(entry.buildingComponents.ecs.contenanceBallon),
+                            "Photos ECS" to entry.buildingComponents.ecs.imageUris.size.toString()
+                        )
+                    )
+                }
+            }
+
+            item {
                 SectionCard("Images de la maison") {
                     if (entry.imageUris.isEmpty()) {
                         Text("Aucune image enregistrée.")
@@ -2214,6 +4112,277 @@ private fun EntryDetailScreen(entry: AuditEntry, onBack: () -> Unit, onEdit: () 
                 }
             }
         }
+    }
+}
+
+private fun JsonObject?.isNullOrBlankJson(): Boolean = this == null || this.isEmpty()
+
+private fun auditLabelFromKey(key: String): String {
+    val cleaned = key.trim().replace('_', ' ')
+    if (cleaned.isEmpty()) return key
+    return cleaned.replaceFirstChar { char ->
+        if (char.isLowerCase()) {
+            char.titlecase(Locale.getDefault())
+        } else {
+            char.toString()
+        }
+    }
+}
+
+private fun JsonObject.objectOrNull(key: String): JsonObject? = this[key] as? JsonObject
+
+private fun JsonObject.arrayOrNull(key: String): JsonArray? = this[key] as? JsonArray
+
+private fun JsonObject.stringOrNull(key: String): String? {
+    val primitive = this[key] as? JsonPrimitive ?: return null
+    val raw = primitive.contentOrNull ?: primitive.toString().trim('"')
+    return raw.trim().takeIf { it.isNotEmpty() }
+}
+
+private fun JsonObject.numberOrNull(key: String): Double? {
+    val primitive = this[key] as? JsonPrimitive ?: return null
+    return primitive.doubleOrNull ?: primitive.contentOrNull?.replace(',', '.')?.toDoubleOrNull()
+}
+
+private fun formatAuditText(value: String?): String = value?.trim()?.takeIf { it.isNotEmpty() } ?: "Non renseigné"
+
+private fun formatAuditNumber(value: Double?, unit: String = "", decimals: Int = 1): String {
+    if (value == null || value.isNaN() || value.isInfinite()) return "Non renseigné"
+    val text = String.format(Locale.FRANCE, "%.${decimals}f", value)
+    return if (unit.isBlank()) text else "$text $unit"
+}
+
+private fun formatAuditMoney(value: Double?): String {
+    val text = formatAuditNumber(value, decimals = 0)
+    return if (text == "Non renseigné") text else "$text €"
+}
+
+private fun formatAuditPercent(value: Double?): String {
+    val text = formatAuditNumber(value, decimals = 1)
+    return if (text == "Non renseigné") text else "$text %"
+}
+
+private fun keepImportantRows(rows: List<Pair<String, String>>): List<Pair<String, String>> {
+    return rows.filter { (_, value) ->
+        value.isNotBlank() && value != "Non renseigné"
+    }
+}
+
+private fun summarizeStepWork(step: JsonObject): String {
+    val descriptions = (step.arrayOrNull("travaux") ?: JsonArray(emptyList()))
+        .mapNotNull { it as? JsonObject }
+        .mapNotNull { work ->
+            work.stringOrNull("description") ?: work.stringOrNull("lot")
+        }
+        .take(2)
+    return if (descriptions.isEmpty()) "Non renseigné" else descriptions.joinToString(" | ")
+}
+
+private fun topDeperditionRows(deperditions: JsonObject?): List<Pair<String, String>> {
+    if (deperditions == null) return emptyList()
+    val lossLabels = listOf(
+        "dp_toiture" to "Toiture",
+        "dp_murs" to "Murs",
+        "dp_plancher" to "Plancher",
+        "dp_vitrage" to "Vitrages",
+        "dp_portes" to "Portes",
+        "dp_ponts_thermiques" to "Ponts thermiques",
+        "dp_renouvellement_air" to "Renouvellement d'air"
+    )
+    return lossLabels
+        .mapNotNull { (key, label) ->
+            deperditions.numberOrNull(key)?.let { value -> label to value }
+        }
+        .sortedByDescending { it.second }
+        .take(3)
+        .mapIndexed { index, (label, value) ->
+            "Poste majeur ${index + 1}" to "$label: ${formatAuditNumber(value, decimals = 1)}"
+        }
+}
+
+@Composable
+private fun AuditSummarySection(
+    title: String,
+    rows: List<Pair<String, String>>,
+    note: String? = null
+) {
+    val filteredRows = keepImportantRows(rows)
+    val noteText = formatAuditText(note)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color(0xFFF8FCFF))
+            .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(title, fontWeight = FontWeight.SemiBold, color = Color(0xFF1A4A56))
+        if (filteredRows.isNotEmpty()) {
+            DetailRows(rows = filteredRows)
+        } else {
+            Text("Aucune donnée importante.")
+        }
+        if (noteText != "Non renseigné") {
+            Text(noteText, color = Color(0xFF4E6670))
+        }
+    }
+}
+
+@Composable
+private fun AuditSummaryBlock(report: JsonObject?) {
+    if (report == null || report.isEmpty()) {
+        Text("Rapport disponible mais contenu vide.")
+        return
+    }
+
+    val building = report.objectOrNull("building")
+    val deperditions = report.objectOrNull("deperditions")
+    val consommations = report.objectOrNull("consommations_initiales")
+    val scenarios = report.arrayOrNull("scenarios") ?: JsonArray(emptyList())
+    val comparison = report.arrayOrNull("comparison") ?: JsonArray(emptyList())
+    val opiqibiDetail = report.objectOrNull("opiqibi_detail")
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        AuditSummarySection(
+            title = "Synthèse globale",
+            rows = listOf(
+                "Version" to formatAuditText(report.stringOrNull("version")),
+                "Date de génération" to formatAuditText(report.stringOrNull("generated_at")),
+                "Score OPIQIBI" to formatAuditNumber(report.numberOrNull("opiqibi_score"), unit = "/20", decimals = 2)
+            )
+        )
+
+        if (building != null) {
+            AuditSummarySection(
+                title = "Bâtiment",
+                rows = listOf(
+                    "Référence" to formatAuditText(building.stringOrNull("reference")),
+                    "Adresse" to formatAuditText(building.stringOrNull("adresse")),
+                    "Type de bien" to formatAuditText(building.stringOrNull("type_bien")),
+                    "Année construction" to formatAuditNumber(building.numberOrNull("annee_construction"), decimals = 0),
+                    "Surface habitable" to formatAuditNumber(building.numberOrNull("surface_habitable"), unit = "m2", decimals = 1),
+                    "Nombre de niveaux" to formatAuditNumber(building.numberOrNull("nombre_niveaux"), decimals = 0),
+                    "Zone climatique" to formatAuditText(building.stringOrNull("zone_climatique")),
+                    "Classe DPE actuelle" to formatAuditText(building.stringOrNull("classe_dpe_actuel")),
+                    "Classe GES actuelle" to formatAuditText(building.stringOrNull("classe_ges_actuel")),
+                    "CEP actuel" to formatAuditNumber(building.numberOrNull("cep_m2_actuel"), unit = "kWhEP/m2.an", decimals = 1),
+                    "GES actuel" to formatAuditNumber(building.numberOrNull("ges_m2_actuel"), unit = "kgCO2/m2.an", decimals = 2),
+                    "Coût annuel actuel" to formatAuditMoney(building.numberOrNull("cout_annuel_actuel"))
+                )
+            )
+        }
+
+        if (consommations != null) {
+            AuditSummarySection(
+                title = "Consommations initiales",
+                rows = listOf(
+                    "EP totale" to formatAuditNumber(consommations.numberOrNull("ep_total"), unit = "kWh/an", decimals = 1),
+                    "EP/m2" to formatAuditNumber(consommations.numberOrNull("ep_m2"), unit = "kWhEP/m2.an", decimals = 1),
+                    "EF/m2" to formatAuditNumber(consommations.numberOrNull("ef_m2"), unit = "kWhEF/m2.an", decimals = 1),
+                    "GES/m2" to formatAuditNumber(consommations.numberOrNull("ges_m2"), unit = "kgCO2/m2.an", decimals = 2),
+                    "Coût annuel" to formatAuditMoney(consommations.numberOrNull("cout_total"))
+                )
+            )
+        }
+
+        if (deperditions != null) {
+            AuditSummarySection(
+                title = "Déperditions",
+                rows = listOf(
+                    "Déperditions totales" to formatAuditNumber(deperditions.numberOrNull("dp_total"), decimals = 1)
+                ) + topDeperditionRows(deperditions)
+            )
+        }
+
+        if (scenarios.isNotEmpty()) {
+            AuditSummarySection(
+                title = "Scénarios de travaux",
+                rows = listOf("Nombre de scénarios" to scenarios.size.toString())
+            )
+            scenarios.forEachIndexed { scenarioIndex, scenarioElement ->
+                val scenario = scenarioElement as? JsonObject ?: return@forEachIndexed
+                val scenarioName = formatAuditText(scenario.stringOrNull("nom"))
+                val steps = scenario.arrayOrNull("etapes") ?: JsonArray(emptyList())
+                val scenarioTitle = "Scénario ${scenario.numberOrNull("numero")?.toInt() ?: (scenarioIndex + 1)} - ${if (scenarioName == "Non renseigné") "Sans nom" else scenarioName}"
+
+                AuditSummarySection(
+                    title = scenarioTitle,
+                    rows = listOf(
+                        "Étapes" to steps.size.toString(),
+                        "Classe DPE finale" to formatAuditText(scenario.stringOrNull("classe_dpe_finale")),
+                        "Classe GES finale" to formatAuditText(scenario.stringOrNull("classe_ges_finale")),
+                        "CEP final" to formatAuditNumber(scenario.numberOrNull("cep_m2_final"), unit = "kWhEP/m2.an", decimals = 1),
+                        "GES final" to formatAuditNumber(scenario.numberOrNull("ges_m2_final"), unit = "kgCO2/m2.an", decimals = 2),
+                        "Coût total TTC" to formatAuditMoney(scenario.numberOrNull("cout_total_ttc")),
+                        "Aides totales" to formatAuditMoney(scenario.numberOrNull("aide_totale")),
+                        "Reste à charge" to formatAuditMoney(scenario.numberOrNull("reste_a_charge_total")),
+                        "Gain facture annuel" to formatAuditMoney(scenario.numberOrNull("gain_facture_annuel")),
+                        "Temps de retour (aides)" to formatAuditNumber(scenario.numberOrNull("temps_retour_aide"), unit = "ans", decimals = 1)
+                    ),
+                    note = scenario.stringOrNull("objectif")
+                )
+
+                steps.forEachIndexed stepLoop@{ stepIndex, stepElement ->
+                    val step = stepElement as? JsonObject ?: return@stepLoop
+                    val stepTitle = "Étape ${step.numberOrNull("ordre")?.toInt() ?: (stepIndex + 1)} - ${formatAuditText(step.stringOrNull("nom"))}"
+                    AuditSummarySection(
+                        title = stepTitle,
+                        rows = listOf(
+                            "Travaux principaux" to summarizeStepWork(step),
+                            "Coût étape TTC" to formatAuditMoney(step.numberOrNull("cout_total_ttc")),
+                            "Aides étape" to formatAuditMoney(step.numberOrNull("aide_totale")),
+                            "Reste à charge" to formatAuditMoney(step.numberOrNull("reste_a_charge")),
+                            "Classe DPE" to formatAuditText(step.stringOrNull("classe_dpe")),
+                            "Classe GES" to formatAuditText(step.stringOrNull("classe_ges")),
+                            "Gain EP" to formatAuditPercent(step.numberOrNull("gain_ep_pct")),
+                            "Gain facture" to formatAuditMoney(step.numberOrNull("gain_facture"))
+                        )
+                    )
+                }
+            }
+        }
+
+        if (comparison.isNotEmpty()) {
+            val comparisonRows = comparison.mapIndexedNotNull { index, element ->
+                val item = element as? JsonObject ?: return@mapIndexedNotNull null
+                val label = item.stringOrNull("scenario_nom")
+                    ?: "Scénario ${item.numberOrNull("scenario_numero")?.toInt() ?: (index + 1)}"
+                val summary = listOf(
+                    "gain EP ${formatAuditPercent(item.numberOrNull("gain_ep_pct"))}",
+                    "coût ${formatAuditMoney(item.numberOrNull("cout_total_ttc"))}",
+                    "reste ${formatAuditMoney(item.numberOrNull("reste_a_charge"))}"
+                ).joinToString(" | ")
+                label to summary
+            }
+            if (comparisonRows.isNotEmpty()) {
+                AuditSummarySection(title = "Comparaison rapide", rows = comparisonRows)
+            }
+        }
+
+        if (opiqibiDetail != null) {
+            val sectionScoreRows = opiqibiDetail.objectOrNull("section_scores")
+                ?.entries
+                ?.mapNotNull { (key, value) ->
+                    val score = (value as? JsonPrimitive)?.doubleOrNull ?: return@mapNotNull null
+                    auditLabelFromKey(key) to formatAuditNumber(score, unit = "/20", decimals = 1)
+                }
+                ?.sortedBy { it.first }
+                ?: emptyList()
+            AuditSummarySection(
+                title = "Qualité OPIQIBI",
+                rows = listOf(
+                    "Résultat" to if ((opiqibiDetail["passing"] as? JsonPrimitive)?.contentOrNull == "true") "Validé" else "À corriger"
+                ) + sectionScoreRows
+            )
+        }
+
+        AuditSummarySection(
+            title = "Recommandations",
+            rows = listOf(
+                "Synthèse" to formatAuditText(report.stringOrNull("recommandation_generale")),
+                "Observations" to formatAuditText(report.stringOrNull("observations"))
+            )
+        )
     }
 }
 
@@ -2291,6 +4460,10 @@ private fun EntryCard(
     }
     val firstWall = entry.buildingComponents.murs.firstOrNull()?.typeMur
         ?: entry.buildingComponents.mur.typeMur
+    val firstPlafond = entry.buildingComponents.plafonds.firstOrNull()?.typePlafond
+        ?: entry.buildingComponents.plafond.typePlafond
+    val firstPlancher = entry.buildingComponents.planchers.firstOrNull()?.typePlancher
+        ?: entry.buildingComponents.plancher.typePlancher
     val cardModifier = Modifier
         .fillMaxWidth()
         .clip(RoundedCornerShape(16.dp))
@@ -2307,24 +4480,43 @@ private fun EntryCard(
 
     ElevatedCard(
         modifier = cardModifier,
-        colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFFFFFBF3))
+        colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFFFAFDFF)),
+        shape = RoundedCornerShape(16.dp)
     ) {
-        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = entry.fullName.ifBlank { "Sans nom" },
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    text = formatDate(entry.createdAt),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color(0xFF5D7185)
+                )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                SummaryPill("Visite ${entry.visitDate.ifBlank { "-" }}")
+                SummaryPill("Murs $wallCount")
+                SummaryPill("Photos ${entry.imageUris.size}")
+            }
             Text(
-                text = entry.fullName.ifBlank { "Sans nom" },
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold
+                text = "Mur principal: ${firstWall.ifBlank { "-" }}",
+                style = MaterialTheme.typography.bodySmall
             )
-            Text(text = "Visite: ${entry.visitDate.ifBlank { "-" }}")
-            Text(text = "Murs: $wallCount")
-            Text(text = "Mur principal: ${firstWall.ifBlank { "-" }}")
-            Text(text = "Plafond: ${entry.buildingComponents.plafond.typePlafond.ifBlank { "-" }}")
-            Text(text = "Plancher: ${entry.buildingComponents.plancher.typePlancher.ifBlank { "-" }}")
-            Text(text = "Photos: ${entry.imageUris.size}")
             Text(
-                text = "Enregistré: ${formatDate(entry.createdAt)}",
+                text = "Plafond: ${firstPlafond.ifBlank { "-" }}",
+                style = MaterialTheme.typography.bodySmall
+            )
+            Text(
+                text = "Plancher: ${firstPlancher.ifBlank { "-" }}",
                 style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF585858)
+                color = Color(0xFF334D64)
             )
         }
     }
@@ -2333,4 +4525,28 @@ private fun EntryCard(
 private fun formatDate(time: Long): String {
     val formatter = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
     return formatter.format(Date(time))
+}
+
+private fun formatTrialUnixSeconds(seconds: Long?): String {
+    if (seconds == null || seconds <= 0L) return "-"
+    return formatDate(seconds * 1000L)
+}
+
+private fun trialRemainingDays(trial: TrialStatus): Long {
+    val remaining = trial.remainingSeconds.coerceAtLeast(0L)
+    if (remaining <= 0L) return 0L
+    return (remaining + 86_399L) / 86_400L
+}
+
+private fun trialStatusLabel(trial: TrialStatus?): String {
+    if (trial == null) return "Inconnu"
+    if (trial.bypass) return "∞ Illimité"
+    if (!trial.active) return "Expiré"
+    return "${trialRemainingDays(trial)} j restants"
+}
+
+private fun trialExpirationLabel(trial: TrialStatus?): String {
+    if (trial == null) return "-"
+    if (trial.bypass) return "∞ Illimité (code invité)"
+    return formatTrialUnixSeconds(trial.expiresAt)
 }

@@ -1,0 +1,104 @@
+{
+  "received_at": "2026-02-24T09:39:01.417731Z",
+  "data": {
+    "id": "0b93dd1f-736e-49e7-80f9-835fc54fd79a",
+    "createdAt": 1771925940893,
+    "fullName": "test",
+    "phone": "06",
+    "address": "test",
+    "email": "test",
+    "ecsYear": "Inconnue",
+    "householdFiscalResources": "53000",
+    "householdPeopleCount": "5",
+    "constructionYear": "1990",
+    "propertyStatus": "occupant",
+    "habitableSurface": 150.0,
+    "heatedSurface": 140.0,
+    "levelsCount": 4.0,
+    "buildingComponents": {
+      "mur": {
+        "surface": 52.0,
+        "donneSur": "Des circulations avec ouverture directe sur l'extérieur",
+        "sext": 53.0,
+        "sch": 52.0,
+        "typeMur": "Mur en pan de bois sans remplissage tout venant",
+        "epaisseur": "65 cm"
+      },
+      "murs": [
+        {
+          "surface": 52.0,
+          "donneSur": "Des circulations avec ouverture directe sur l'extérieur",
+          "sext": 53.0,
+          "sch": 52.0,
+          "typeMur": "Mur en pan de bois sans remplissage tout venant",
+          "epaisseur": "65 cm"
+        },
+        {
+          "surface": 53.0,
+          "donneSur": "Un hall d'entrée sans dispositif de fermeture automatique",
+          "sext": 53.0,
+          "sch": 52.0,
+          "orientationPrincipale": {
+            "nord": true
+          },
+          "typeMur": "Mur sandwich béton/isolant/béton (sans isolation rapportée)",
+          "epaisseur": "55 cm"
+        }
+      ],
+      "plafond": {
+        "donneSur": "un comble fortement ventilé",
+        "typePlafond": "Plafond sur solives métalliques",
+        "sext": 53.0
+      },
+      "plancher": {
+        "donneSur": "un garage privé collectif",
+        "typePlancher": "Bordeaux et remplissage",
+        "perimetrePlancherExt": 52.0,
+        "isolationAjoutee": {
+          "status": "renseignée",
+          "repartie": true
+        }
+      },
+      "porte": {
+        "implantation": "au nu extérieur",
+        "nature": "Bois - Porte avec 30-60% de vitrage simple",
+        "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur en pan de bois sans remplissage tout venant donnant sur Des circulations avec ouverture directe sur l'extérieur"
+      },
+      "portes": [
+        {
+          "implantation": "au nu extérieur",
+          "nature": "Bois - Porte avec 30-60% de vitrage simple",
+          "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur en pan de bois sans remplissage tout venant donnant sur Des circulations avec ouverture directe sur l'extérieur"
+        }
+      ],
+      "fenetres": {
+        "typeMenuiserie": "Portes-fenêtres fixes",
+        "typePose": "au nu intérieur",
+        "materiau": "Métal sans rupteur de ponts thermiques",
+        "fermetures": "Volets battants bois (tablier < 22mm)",
+        "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur en pan de bois sans remplissage tout venant donnant sur Des circulations avec ouverture directe sur l'extérieur",
+        "inclinaison": "< 75°",
+        "orientation": "Nord"
+      },
+      "fenetresList": [
+        {
+          "typeMenuiserie": "Portes-fenêtres fixes",
+          "typePose": "au nu intérieur",
+          "materiau": "Métal sans rupteur de ponts thermiques",
+          "fermetures": "Volets battants bois (tablier < 22mm)",
+          "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur en pan de bois sans remplissage tout venant donnant sur Des circulations avec ouverture directe sur l'extérieur",
+          "inclinaison": "< 75°",
+          "orientation": "Nord"
+        }
+      ],
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage PAC avec relève par chaudière",
+        "generateur": "Electrique - PAC air/eau installée avant 2008",
+        "emetteurs": "GPL - Chaudière GPL/propane/butane à condensation installée à partir de 2016"
+      },
+      "ecs": {
+        "generateur": "Electrique - PAC géothermique installée à partir de 2017"
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="crea app"
+        android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.CreaApp"
         android:usesCleartextTraffic="true">

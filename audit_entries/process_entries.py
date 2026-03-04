@@ -13,11 +13,11 @@ Modes:
   3. Watch directory for new files (--watch)
 
 This script uses a dual-path export strategy:
-  - Path A (preferred): JSON -> BuildingInput -> export_ademe_xml(building)
-  - Path B (fallback):  JSON -> export_ademe_xml_from_json(entry)
+  - Path A (authoritative): JSON -> export_ademe_xml_from_json(entry)
+  - Path B (fallback):      JSON -> BuildingInput -> export_ademe_xml(building)
 
-Path B is used automatically when the entry is incomplete for full DPE
-calculation (e.g. missing mandatory fields for BuildingInput).
+Path A preserves exact Liciel labels from app payload and avoids silent defaults.
+Path B is kept only as compatibility fallback.
 """
 
 from __future__ import annotations
@@ -112,17 +112,24 @@ def _generate_xml(entry: dict[str, Any], json_path: Path) -> tuple[str, str, Any
     meta = _build_metadata(entry, json_path)
 
     try:
+        xml_string = export_ademe_xml_from_json(entry, meta)
+        return xml_string, "raw_json", None, None
+    except Exception as raw_exc:
+        allow_fallback = os.environ.get("XML_EXPORT_ALLOW_BUILDING_FALLBACK", "").strip().lower() in {
+            "1",
+            "true",
+            "yes",
+        }
+        if not allow_fallback:
+            raise
+        log.warning(
+            "Raw JSON export failed for %s (%s). Falling back to BuildingInput export because XML_EXPORT_ALLOW_BUILDING_FALLBACK is enabled.",
+            json_path.name,
+            raw_exc,
+        )
         adapter_result = form_entry_to_adapter_result(entry)
         xml_string = export_ademe_xml(adapter_result.building, meta)
-        return xml_string, "building", adapter_result, None
-    except Exception as adapter_exc:
-        log.warning(
-            "Adapter path failed for %s (%s). Falling back to direct JSON->XML export.",
-            json_path.name,
-            adapter_exc,
-        )
-        xml_string = export_ademe_xml_from_json(entry, meta)
-        return xml_string, "raw_json", None, adapter_exc
+        return xml_string, "building", adapter_result, raw_exc
 
 
 def process_json_to_xml(json_path: str, output_dir: str | None = None, force: bool = False) -> str | None:

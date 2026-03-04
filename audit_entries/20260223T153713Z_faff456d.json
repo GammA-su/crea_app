@@ -1,0 +1,91 @@
+{
+  "received_at": "2026-02-23T15:37:13.602391Z",
+  "data": {
+    "id": "6c9c0f93-a4fa-4ca2-9e68-e0d92df90cec",
+    "createdAt": 1771861034196,
+    "fullName": "Yannis ZOUITNI",
+    "phone": "0651595034",
+    "address": "1 rue de la pierre",
+    "email": "yest@yest.fr",
+    "ecsYear": "2001-2005",
+    "householdFiscalResources": "53000",
+    "householdPeopleCount": "6",
+    "constructionYear": "1980",
+    "propertyStatus": "occupant",
+    "habitableSurface": 150.0,
+    "heatedSurface": 147.0,
+    "buildingComponents": {
+      "mur": {
+        "surface": 58.0,
+        "donneSur": "Un garage privé locatif",
+        "sext": 58.0,
+        "sch": 56.0,
+        "typeMur": "Cloison de plâtre",
+        "epaisseur": "60 cm"
+      },
+      "murs": [
+        {
+          "surface": 58.0,
+          "donneSur": "Un garage privé locatif",
+          "sext": 58.0,
+          "sch": 56.0,
+          "typeMur": "Cloison de plâtre",
+          "epaisseur": "60 cm"
+        },
+        {
+          "surface": 56.0,
+          "donneSur": "Un vide sanitaire",
+          "typeMur": "Mur en béton de mächefer"
+        }
+      ],
+      "plafond": {
+        "donneSur": "l'extérieur (terrasse)",
+        "typePlafond": "Dalle béton"
+      },
+      "plancher": {
+        "donneSur": "un vide-sanitaire",
+        "typePlancher": "Plancher lourd type entrevous terre-cuite, poutrelle béton",
+        "perimetrePlancherExt": 58.0
+      },
+      "porte": {
+        "implantation": "en tunnel",
+        "nature": "Métal - Porte opaque pleine",
+        "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Cloison de plâtre donnant sur Un garage privé locatif"
+      },
+      "portes": [
+        {
+          "implantation": "en tunnel",
+          "nature": "Métal - Porte opaque pleine",
+          "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Cloison de plâtre donnant sur Un garage privé locatif"
+        }
+      ],
+      "fenetres": {
+        "typeMenuiserie": "Fenêtres fixes",
+        "typePose": "au nu intérieur",
+        "materiau": "Bois/métal",
+        "fermetures": "Jalousie accordéon",
+        "paroiSelectionnee": "Mur 2 (Orientation non renseignée): Mur en béton de mächefer donnant sur Un vide sanitaire",
+        "orientation": "Sud"
+      },
+      "fenetresList": [
+        {
+          "typeMenuiserie": "Fenêtres fixes",
+          "typePose": "au nu intérieur",
+          "materiau": "Bois/métal",
+          "fermetures": "Jalousie accordéon",
+          "paroiSelectionnee": "Mur 2 (Orientation non renseignée): Mur en béton de mächefer donnant sur Un vide sanitaire",
+          "orientation": "Sud"
+        }
+      ],
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage simple",
+        "generateur": "Gaz Naturel - Radiateur à gaz indépendant ou autonome installé avant 2006",
+        "emetteurs": "Fioul - Chaudière fioul classique installée avant 1970"
+      },
+      "ecs": {
+        "generateur": "GPL - Accumulateur GPL/propane/butane classique installé avant 1990",
+        "anneeInstallation": "2001-2005"
+      }
+    }
+  }
+}

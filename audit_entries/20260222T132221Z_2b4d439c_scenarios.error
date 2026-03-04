@@ -1,0 +1,21 @@
+RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+
+Traceback (most recent call last):
+  File "/home/alpahos/1to/crea_3cll/dpe-3cl-engine/scripts/generate_scenario_artifacts.py", line 354, in _process_file
+    advisor = run_audit_advisor(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/alpahos/1to/crea_3cll/dpe-3cl-engine/src/audit/llm_advisor.py", line 498, in run_audit_advisor
+    call = _call_llm(llm_client, resolved_provider, resolved_model, SYSTEM_PROMPT, user_message)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alpahos/1to/crea_3cll/dpe-3cl-engine/src/audit/llm_advisor.py", line 256, in _call_llm
+    response = client.responses.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alpahos/1to/crea_3cll/dpe-3cl-engine/.venv/lib/python3.12/site-packages/openai/resources/responses/responses.py", line 876, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/home/alpahos/1to/crea_3cll/dpe-3cl-engine/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1297, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alpahos/1to/crea_3cll/dpe-3cl-engine/.venv/lib/python3.12/site-packages/openai/_base_client.py", line 1070, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}

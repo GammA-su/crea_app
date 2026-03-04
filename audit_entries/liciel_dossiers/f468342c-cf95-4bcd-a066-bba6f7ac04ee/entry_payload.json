@@ -1,0 +1,190 @@
+{
+  "id": "f468342c-cf95-4bcd-a066-bba6f7ac04ee",
+  "createdAt": 1772632398079,
+  "fullName": "testsub",
+  "phone": "0651595034",
+  "address": "test",
+  "email": "test3@test.com",
+  "invoiceAmount": 530.0,
+  "ecsYear": "2001-2005",
+  "ecsVolume": "207",
+  "householdFiscalResources": "53009",
+  "householdPeopleCount": "4",
+  "constructionYear": "1990",
+  "propertyStatus": "occupant",
+  "habitableSurface": 150.0,
+  "heatedSurface": 148.0,
+  "levelsCount": 3.0,
+  "buildingComponents": {
+    "mur": {
+      "surface": 50.0,
+      "donneSur": "Un hall d'entrée sans dispositif de fermeture automatique",
+      "sext": 70.0,
+      "sextIsolee": true,
+      "sch": 70.0,
+      "schIsolee": true,
+      "isolationParoiDefautInconnu": true,
+      "orientationPrincipale": {
+        "nord": true
+      },
+      "typeMur": "Mur en blocs de béton plein",
+      "epaisseur": "50 cm",
+      "ancienAvecEnduitIsolant": true,
+      "doublageActive": true,
+      "doublageType": "15mm ou matériau inconnu",
+      "isolationAjoutee": {
+        "status": "renseignée",
+        "interieur": true,
+        "rIsolantValue": 3.0,
+        "epaisseurIsolantCm": 25.0
+      },
+      "inertie": "Légère",
+      "uConnu": true,
+      "uValue": 10.0
+    },
+    "murs": [
+      {
+        "surface": 50.0,
+        "donneSur": "Un hall d'entrée sans dispositif de fermeture automatique",
+        "sext": 70.0,
+        "sextIsolee": true,
+        "sch": 70.0,
+        "schIsolee": true,
+        "isolationParoiDefautInconnu": true,
+        "orientationPrincipale": {
+          "nord": true
+        },
+        "typeMur": "Mur en blocs de béton plein",
+        "epaisseur": "50 cm",
+        "ancienAvecEnduitIsolant": true,
+        "doublageActive": true,
+        "doublageType": "15mm ou matériau inconnu",
+        "isolationAjoutee": {
+          "status": "renseignée",
+          "interieur": true,
+          "rIsolantValue": 3.0,
+          "epaisseurIsolantCm": 25.0
+        },
+        "inertie": "Légère",
+        "uConnu": true,
+        "uValue": 10.0
+      }
+    ],
+    "plafond": {
+      "donneSur": "un local chauffé",
+      "typePlafond": "Plafond en bac acier",
+      "sext": 50.0,
+      "isolationAjoutee": {
+        "status": "renseignée",
+        "repartie": true,
+        "rIsolantValue": 23.0,
+        "epaisseurIsolantCm": 30.0,
+        "anneeIsolation": "1978-1982"
+      },
+      "inertie": "Lourde"
+    },
+    "plafonds": [
+      {
+        "donneSur": "un local chauffé",
+        "typePlafond": "Plafond en bac acier",
+        "sext": 50.0,
+        "isolationAjoutee": {
+          "status": "renseignée",
+          "repartie": true,
+          "rIsolantValue": 23.0,
+          "epaisseurIsolantCm": 30.0,
+          "anneeIsolation": "1978-1982"
+        },
+        "inertie": "Lourde"
+      }
+    ],
+    "plancher": {
+      "donneSur": "un garage privé collectif",
+      "typePlancher": "Plancher bois sur solives bois",
+      "perimetrePlancherExt": 30.0,
+      "isolationAjoutee": {
+        "status": "renseignée",
+        "interieur": true,
+        "rIsolantValue": 23.0,
+        "epaisseurIsolantCm": 30.0,
+        "anneeIsolation": "1983-1988"
+      },
+      "inertie": "Légère",
+      "uConnu": true,
+      "uValue": 30.0
+    },
+    "planchers": [
+      {
+        "donneSur": "un garage privé collectif",
+        "typePlancher": "Plancher bois sur solives bois",
+        "perimetrePlancherExt": 30.0,
+        "isolationAjoutee": {
+          "status": "renseignée",
+          "interieur": true,
+          "rIsolantValue": 23.0,
+          "epaisseurIsolantCm": 30.0,
+          "anneeIsolation": "1983-1988"
+        },
+        "inertie": "Légère",
+        "uConnu": true,
+        "uValue": 30.0
+      }
+    ],
+    "porte": {
+      "implantation": "au nu intérieur",
+      "retourIsolant": true,
+      "nature": "Bois - Porte opaque pleine",
+      "paroiSelectionnee": "Mur 1 (Nord): Mur en blocs de béton plein donnant sur Un hall d'entrée sans dispositif de fermeture automatique",
+      "soustraireSurfaceParoi": true,
+      "pasEnContactParoiOpaque": true
+    },
+    "portes": [
+      {
+        "implantation": "au nu intérieur",
+        "retourIsolant": true,
+        "nature": "Bois - Porte opaque pleine",
+        "paroiSelectionnee": "Mur 1 (Nord): Mur en blocs de béton plein donnant sur Un hall d'entrée sans dispositif de fermeture automatique",
+        "soustraireSurfaceParoi": true,
+        "pasEnContactParoiOpaque": true
+      }
+    ],
+    "fenetres": {
+      "typeMenuiserie": "Fenêtres battantes",
+      "typePose": "au nu intérieur",
+      "materiau": "Bois",
+      "fermetures": "Persienne coulissante PVC (tablier > 22mm)",
+      "paroiSelectionnee": "Mur 1 (Nord): Mur en blocs de béton plein donnant sur Un hall d'entrée sans dispositif de fermeture automatique",
+      "soustraireSurfaceParoi": true,
+      "verandaOuPasContactOpaque": true,
+      "inclinaison": "< 25°",
+      "orientation": "Sud"
+    },
+    "fenetresList": [
+      {
+        "typeMenuiserie": "Fenêtres battantes",
+        "typePose": "au nu intérieur",
+        "materiau": "Bois",
+        "fermetures": "Persienne coulissante PVC (tablier > 22mm)",
+        "paroiSelectionnee": "Mur 1 (Nord): Mur en blocs de béton plein donnant sur Un hall d'entrée sans dispositif de fermeture automatique",
+        "soustraireSurfaceParoi": true,
+        "verandaOuPasContactOpaque": true,
+        "inclinaison": "< 25°",
+        "orientation": "Sud"
+      }
+    ],
+    "chauffage": {
+      "natureInstallation": "Installation de chauffage simple",
+      "generateur": "Electrique - Chaudière électrique",
+      "anneeInstallation": "1989-2000"
+    },
+    "ecs": {
+      "generateur": "Electrique - Chauffe-eau thermodynamique sur air ambiant (sur local non chauffé) installé entre 2010 et 2014",
+      "generateurPlaceHorsVolumeChauffe": true,
+      "chaudiereMurale": true,
+      "niveauxDesservis": 4.0,
+      "coupleAvecSystemeSolaire": true,
+      "anneeInstallation": "2001-2005",
+      "contenanceBallon": "207"
+    }
+  }
+}

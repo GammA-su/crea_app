@@ -1,0 +1,106 @@
+{
+  "received_at": "2026-02-20T11:46:03.585610Z",
+  "data": {
+    "id": "7514fea4-ff5f-4f5f-8a26-5a0c9d4f3e0c",
+    "createdAt": 1771582733520,
+    "visitDate": "2025-05-25",
+    "contractDate": "2025-04-25",
+    "fullName": "CHAOUCH Rachid",
+    "phone": "0616696805",
+    "address": "57 rue de la corne de fer",
+    "email": "r.chaouch@free.fr",
+    "householdFiscalResources": "53829",
+    "householdPeopleCount": "5",
+    "constructionYear": "1975",
+    "propertyStatus": "occupant",
+    "habitableSurface": 150.0,
+    "heatedSurface": 141.87,
+    "levelsCount": 2.0,
+    "buildingComponents": {
+      "mur": {
+        "surface": 17.25,
+        "donneSur": "un local chauffé",
+        "typeMur": "Mur en briques pleines doubles avec lame d'air",
+        "epaisseur": "≤ 40 cm",
+        "isolationAjoutee": {
+          "status": "renseignée",
+          "interieur": true
+        }
+      },
+      "murs": [
+        {
+          "surface": 17.25,
+          "donneSur": "un local chauffé",
+          "typeMur": "Mur en briques pleines doubles avec lame d'air",
+          "epaisseur": "≤ 40 cm",
+          "isolationAjoutee": {
+            "status": "renseignée",
+            "interieur": true
+          }
+        },
+        {
+          "surface": 11.75,
+          "donneSur": "Un vide sanitaire",
+          "orientationPrincipale": {
+            "nord": true
+          },
+          "typeMur": "Mur en briques pleines doubles avec lame d'air",
+          "epaisseur": "≤ 40 cm",
+          "isolationAjoutee": {
+            "status": "renseignée",
+            "exterieur": true
+          }
+        }
+      ],
+      "plafond": {
+        "donneSur": "un local chauffé",
+        "typePlafond": "Plafond en plaque de plâtre",
+        "isolationAjoutee": {
+          "status": "renseignée",
+          "interieur": true
+        }
+      },
+      "plancher": {
+        "donneSur": "un sous-sol non chauffé",
+        "typePlancher": "Plancher bois sur solives bois"
+      },
+      "porte": {
+        "implantation": "au nu intérieur",
+        "nature": "Bois - Porte avec double vitrage",
+        "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur en briques pleines doubles avec lame d'air donnant sur un local chauffé"
+      },
+      "portes": [
+        {
+          "implantation": "au nu intérieur",
+          "nature": "Bois - Porte avec double vitrage",
+          "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur en briques pleines doubles avec lame d'air donnant sur un local chauffé"
+        }
+      ],
+      "fenetres": {
+        "typeMenuiserie": "Fenêtres oscillo-battantes",
+        "typePose": "au nu intérieur",
+        "materiau": "PVC",
+        "fermetures": "Persiennes avec ajours fixes",
+        "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur en briques pleines doubles avec lame d'air donnant sur un local chauffé",
+        "inclinaison": "< 25°",
+        "orientation": "Sud"
+      },
+      "fenetresList": [
+        {
+          "typeMenuiserie": "Fenêtres oscillo-battantes",
+          "typePose": "au nu intérieur",
+          "materiau": "PVC",
+          "fermetures": "Persiennes avec ajours fixes",
+          "paroiSelectionnee": "Mur 1 (Orientation non renseignée): Mur en briques pleines doubles avec lame d'air donnant sur un local chauffé",
+          "inclinaison": "< 25°",
+          "orientation": "Sud"
+        }
+      ],
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage simple",
+        "generateur": "Electrique - Plafond rayonnant électrique sans régulation terminale",
+        "anneeInstallation": "2001-2005"
+      }
+    }
+  }
+}

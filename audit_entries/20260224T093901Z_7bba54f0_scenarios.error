@@ -1,0 +1,19 @@
+ValidationError: 1 validation error for BuildingInput
+telephone
+  String should have at least 6 characters [type=string_too_short, input_value='06', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short
+
+Traceback (most recent call last):
+  File "/home/alpahos/1to/crea_3cll/dpe-3cl-engine/scripts/generate_scenario_artifacts.py", line 341, in _process_file
+    adapted = form_entry_to_adapter_result(payload)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alpahos/1to/crea_3cll/dpe-3cl-engine/src/adapters/mobile_audit.py", line 2213, in form_entry_to_adapter_result
+    building = BuildingInput.model_validate(payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alpahos/1to/crea_3cll/dpe-3cl-engine/.venv/lib/python3.12/site-packages/pydantic/main.py", line 716, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for BuildingInput
+telephone
+  String should have at least 6 characters [type=string_too_short, input_value='06', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_too_short

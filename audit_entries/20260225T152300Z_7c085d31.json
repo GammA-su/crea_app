@@ -1,0 +1,165 @@
+{
+  "received_at": "2026-02-25T15:23:00.965550Z",
+  "data": {
+    "id": "eb73fa4d-616f-45a7-9774-cf304ecbeca1",
+    "createdAt": 1772032351167,
+    "fullName": "test",
+    "phone": "0651595034",
+    "address": "1 rue de la test",
+    "email": "test@test.fr",
+    "invoiceAmount": 500.0,
+    "ecsYear": "Inconnue",
+    "ecsVolume": "201",
+    "householdFiscalResources": "51000",
+    "householdPeopleCount": "4",
+    "constructionYear": "1990",
+    "propertyStatus": "occupant",
+    "habitableSurface": 150.0,
+    "heatedSurface": 140.0,
+    "levelsCount": 5.0,
+    "buildingComponents": {
+      "mur": {
+        "surface": 56.0,
+        "donneSur": "un local chauffé",
+        "orientationPrincipale": {
+          "nord": true
+        },
+        "typeMur": "Mur en pan de bois sans remplissage tout venant",
+        "epaisseur": "≤ 40 cm"
+      },
+      "murs": [
+        {
+          "surface": 56.0,
+          "donneSur": "un local chauffé",
+          "orientationPrincipale": {
+            "nord": true
+          },
+          "typeMur": "Mur en pan de bois sans remplissage tout venant",
+          "epaisseur": "≤ 40 cm"
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "Une paroi enterrée",
+          "typeMur": "Mur en pierre de taille et moellons constitué d'un seul matériau ou inconnu",
+          "epaisseur": "45 cm",
+          "isolationAjoutee": {
+            "status": "renseignée",
+            "interieur": true
+          }
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "L'extérieur",
+          "typeMur": "Mur en pisé ou béton de terre stabilisé (à partir d'argile crue)",
+          "epaisseur": "50 cm"
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "Un vide sanitaire",
+          "typeMur": "Mur bois (rondin)",
+          "epaisseur": "55 cm"
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "Un garage privé locatif",
+          "typeMur": "Mur en béton banché",
+          "epaisseur": "60 cm"
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "D'autres dépendances",
+          "typeMur": "Mur en blocs de béton plein"
+        },
+        {
+          "surface": 50.0,
+          "donneSur": "D'autres dépendances",
+          "orientationPrincipale": {
+            "nord": true
+          },
+          "typeMur": "Mur en briques creuses",
+          "epaisseur": "65 cm"
+        }
+      ],
+      "plafond": {
+        "donneSur": "un local chauffé",
+        "typePlafond": "Plafond en plaque de plâtre"
+      },
+      "plancher": {
+        "donneSur": "un local chauffé",
+        "typePlancher": "Plancher avec ou sans remplissage",
+        "perimetrePlancherExt": 50.0
+      },
+      "porte": {
+        "implantation": "au nu intérieur",
+        "nature": "PVC - Porte opaque pleine",
+        "paroiSelectionnee": "Mur 1 (Nord): Mur en pan de bois sans remplissage tout venant donnant sur un local chauffé"
+      },
+      "portes": [
+        {
+          "implantation": "au nu intérieur",
+          "nature": "PVC - Porte opaque pleine",
+          "paroiSelectionnee": "Mur 1 (Nord): Mur en pan de bois sans remplissage tout venant donnant sur un local chauffé"
+        },
+        {
+          "implantation": "en tunnel",
+          "nature": "PVC - Porte avec moins de 30% de vitrage simple",
+          "paroiSelectionnee": "Mur 2 (Orientation non renseignée): Mur en pierre de taille et moellons constitué d'un seul matériau ou inconnu donnant sur Une paroi enterrée"
+        },
+        {
+          "implantation": "au nu extérieur",
+          "nature": "PVC - Porte avec 30-60% de vitrage simple",
+          "paroiSelectionnee": "Mur 3 (Orientation non renseignée): Mur en pisé ou béton de terre stabilisé (à partir d'argile crue) donnant sur L'extérieur"
+        }
+      ],
+      "fenetres": {
+        "typeMenuiserie": "Fenêtres battantes",
+        "typePose": "au nu intérieur",
+        "materiau": "Métal avec rupteur de ponts thermiques",
+        "fermetures": "Pas de protection solaire",
+        "paroiSelectionnee": "Mur 1 (Nord): Mur en pan de bois sans remplissage tout venant donnant sur un local chauffé",
+        "inclinaison": "horizontale",
+        "orientation": "Nord"
+      },
+      "fenetresList": [
+        {
+          "typeMenuiserie": "Fenêtres battantes",
+          "typePose": "au nu intérieur",
+          "materiau": "Métal avec rupteur de ponts thermiques",
+          "fermetures": "Pas de protection solaire",
+          "paroiSelectionnee": "Mur 1 (Nord): Mur en pan de bois sans remplissage tout venant donnant sur un local chauffé",
+          "inclinaison": "horizontale",
+          "orientation": "Nord"
+        },
+        {
+          "typeMenuiserie": "Fenêtres coulissantes",
+          "typePose": "au nu extérieur",
+          "materiau": "Métal sans rupteur de ponts thermiques",
+          "fermetures": "Fermeture à lames orientables",
+          "paroiSelectionnee": "Mur 2 (Orientation non renseignée): Mur en pierre de taille et moellons constitué d'un seul matériau ou inconnu donnant sur Une paroi enterrée",
+          "inclinaison": "< 25°",
+          "orientation": "Sud"
+        },
+        {
+          "typeMenuiserie": "Fenêtres oscillo-battantes",
+          "typePose": "au nu extérieur",
+          "materiau": "PVC",
+          "fermetures": "Fermeture sans ajours en position déployée",
+          "paroiSelectionnee": "Mur 3 (Orientation non renseignée): Mur en pisé ou béton de terre stabilisé (à partir d'argile crue) donnant sur L'extérieur",
+          "inclinaison": "< 75°",
+          "orientation": "Est"
+        }
+      ],
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage simple",
+        "generateur": "Electrique - Chaudière électrique",
+        "anneeInstallation": "Avant 1948",
+        "emetteurs": "Gaz Naturel - Chaudière gaz classique installée avant 1981"
+      },
+      "ecs": {
+        "generateur": "Electrique - Chauffe eau électrique instantané",
+        "niveauxDesservis": 4.0,
+        "contenanceBallon": "201"
+      }
+    }
+  }
+}

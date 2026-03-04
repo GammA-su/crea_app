@@ -13,12 +13,7 @@ ENGINE_DIR = os.path.expanduser("~/1to/crea_3cll/dpe-3cl-engine")
 if ENGINE_DIR not in sys.path:
     sys.path.insert(0, ENGINE_DIR)
 
-from src.adapters import (  # type: ignore
-    DPEMetadata,
-    export_ademe_xml,
-    export_ademe_xml_from_json,
-    form_entry_to_adapter_result,
-)
+from src.adapters import DPEMetadata, export_ademe_xml_from_json  # type: ignore
 
 # -- Logging -------------------------------------------------------------------
 logging.basicConfig(
@@ -88,39 +83,21 @@ def generate_xml(json_path: Path) -> Path | None:
 
         meta = _build_metadata(entry, json_path)
 
-        # Preferred path: parse full building then export.
-        try:
-            result = form_entry_to_adapter_result(entry)
-            building = result.building
-            xml_string = export_ademe_xml(building, meta)
-            mode = "building"
-        except Exception as adapter_exc:
-            # Fallback path for incomplete entries: direct JSON -> XML mapping.
-            log.warning(
-                "Adapter path failed for %s (%s). Falling back to direct JSON->XML export.",
-                json_path.name,
-                adapter_exc,
-            )
-            xml_string = export_ademe_xml_from_json(entry, meta)
-            mode = "raw_json"
-            result = None
-            building = None
+        # Authoritative path: raw payload -> XML.
+        # This preserves exact Liciel labels from app payload and avoids adapter defaults.
+        xml_string = export_ademe_xml_from_json(entry, meta)
+        mode = "raw_json"
 
         xml_path = json_path.with_suffix(".xml")
         xml_path.write_text(xml_string, encoding="utf-8")
 
-        if mode == "building" and building is not None:
-            log.info("OK XML: %s [mode=%s, %s]", xml_path.name, mode, building.adresse)
-            for warning in result.warnings:
-                log.warning("  warning: %s", warning)
-        else:
-            data = entry.get("data", entry)
-            log.info(
-                "OK XML: %s [mode=%s, %s]",
-                xml_path.name,
-                mode,
-                data.get("address", ""),
-            )
+        data = entry.get("data", entry)
+        log.info(
+            "OK XML: %s [mode=%s, %s]",
+            xml_path.name,
+            mode,
+            data.get("address", ""),
+        )
 
         return xml_path
 

@@ -1,0 +1,46 @@
+{
+  "id": "e8b26e03-fa72-4548-9df6-e68629993958",
+  "createdAt": 1772447475580,
+  "fullName": "test",
+  "phone": "0651595034",
+  "address": "test",
+  "email": "test@test.fr",
+  "invoiceAmount": 5300.0,
+  "ecsYear": "Inconnue",
+  "householdFiscalResources": "5600",
+  "householdPeopleCount": "5",
+  "constructionYear": "1990",
+  "propertyStatus": "occupant",
+  "habitableSurface": 150.0,
+  "heatedSurface": 120.0,
+  "levelsCount": 4.0,
+  "buildingComponents": {
+    "mur": {
+      "surface": 58.0,
+      "donneSur": "Un sous sol non chauffé",
+      "orientationPrincipale": {
+        "nord": true
+      },
+      "typeMur": "Mur en briques creuses",
+      "epaisseur": "45 cm"
+    },
+    "murs": [
+      {
+        "surface": 58.0,
+        "donneSur": "Un sous sol non chauffé",
+        "orientationPrincipale": {
+          "nord": true
+        },
+        "typeMur": "Mur en briques creuses",
+        "epaisseur": "45 cm"
+      }
+    ],
+    "chauffage": {
+      "natureInstallation": "Installation de chauffage chaudière bois avec relève par chaudière ou une PAC",
+      "generateur": "Electrique - PAC air/air sans réseau de distribution installée entre 2008 et 2014"
+    },
+    "ecs": {
+      "generateur": "Electrique - Chauffe-eau thermodynamique sur air extérieur installé entre 2010 et 2014"
+    }
+  }
+}

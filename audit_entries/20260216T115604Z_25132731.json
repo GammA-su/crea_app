@@ -1,0 +1,72 @@
+{
+  "received_at": "2026-02-16T11:56:04.326803Z",
+  "data": {
+    "id": "55099197-e467-4e26-86ce-421c78a71def",
+    "createdAt": 1771240666369,
+    "visitDate": "19/12/2003",
+    "fullName": "Yannis",
+    "phone": "0651595034",
+    "address": "1 avenue Bartholdi",
+    "email": "deltareally@gmail.com",
+    "householdFiscalResources": "10000",
+    "householdPeopleCount": "2",
+    "constructionYear": "1999",
+    "propertyStatus": "occupant",
+    "habitableSurface": 500.0,
+    "heatedSurface": 250.0,
+    "levelsCount": 3.0,
+    "buildingComponents": {
+      "mur": {
+        "surface": 52.0,
+        "donneSur": "Un sous sol non chauffé",
+        "sext": 50.0,
+        "sch": 23.0,
+        "orientationPrincipale": {
+          "nord": true
+        },
+        "typeMur": "Mur en briques pleines doubles avec lame d'air",
+        "epaisseur": "65 cm",
+        "isolationAjoutee": {
+          "status": "renseignée",
+          "interieur": true,
+          "rIsolantValue": 52.0,
+          "epaisseurIsolantCm": 25.0,
+          "anneeIsolation": "2013-2021"
+        },
+        "inertie": "Lourde"
+      },
+      "murs": [
+        {
+          "surface": 52.0,
+          "donneSur": "Un sous sol non chauffé",
+          "sext": 50.0,
+          "sch": 23.0,
+          "orientationPrincipale": {
+            "nord": true
+          },
+          "typeMur": "Mur en briques pleines doubles avec lame d'air",
+          "epaisseur": "65 cm",
+          "isolationAjoutee": {
+            "status": "renseignée",
+            "interieur": true,
+            "rIsolantValue": 52.0,
+            "epaisseurIsolantCm": 25.0,
+            "anneeIsolation": "2013-2021"
+          },
+          "inertie": "Lourde"
+        }
+      ],
+      "plafond": {
+        "donneSur": "un comble très faiblement ventilé",
+        "typePlafond": "Plafond sous solives métalliques",
+        "imageUris": [
+          "content://com.android.providers.media.documents/document/image%3A1000006714"
+        ]
+      },
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage PAC avec relève par chaudière condensation (Hybride)",
+        "generateur": "Electrique - Autres émetteurs à effet joule"
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# crea app (Android)
+# Phi (Android)
 
 Android app for energy-audit workers to capture house details, store each visit locally, and send it to your PC server.
 
