@@ -2,12 +2,14 @@ package com.crea.app
 
 import android.content.Intent
 import android.content.Context
+import android.content.ContentValues
 import android.app.DatePickerDialog
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
 import android.widget.Toast
 import android.app.DownloadManager
+import android.provider.MediaStore
 import android.provider.OpenableColumns
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -40,6 +42,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -53,6 +56,7 @@ import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -787,6 +791,29 @@ private enum class HomeScreen {
     DETAIL
 }
 
+private enum class PhotoSection {
+    GENERAL,
+    MUR,
+    PLAFOND,
+    PLANCHER,
+    PORTE,
+    FENETRE,
+    CHAUFFAGE,
+    ECS
+}
+
+private fun createCameraImageUri(context: Context): Uri? {
+    val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+    val values = ContentValues().apply {
+        put(MediaStore.Images.Media.DISPLAY_NAME, "phi_$timestamp.jpg")
+        put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+        put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Phi")
+    }
+    return runCatching {
+        context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+    }.getOrNull()
+}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -1010,11 +1037,11 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     val murDraft = MurComponent(
         surface = parseNumber(murSurface),
         donneSur = murDonneSur,
-        sext = parseNumber(murSext),
-        sextIsolee = murSextIsolee,
-        sch = parseNumber(murSch),
-        schIsolee = murSchIsolee,
-        isolationParoiDefautInconnu = murIsoParoiDefautInconnu,
+        sext = null,
+        sextIsolee = false,
+        sch = null,
+        schIsolee = false,
+        isolationParoiDefautInconnu = false,
         orientationPrincipale = OrientationPrincipale(
             nord = murNord,
             sud = murSud,
@@ -1023,9 +1050,9 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         ),
         typeMur = murType,
         epaisseur = murEpaisseur,
-        ancienAvecEnduitIsolant = murAncienEnduitIsolant,
-        doublageActive = murDoublageActive,
-        doublageType = murDoublageType,
+        ancienAvecEnduitIsolant = false,
+        doublageActive = false,
+        doublageType = "",
         isolationAjoutee = IsolationDetails(
             status = murIsolationStatus,
             interieur = murIsoInterieur,
@@ -1037,8 +1064,8 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             anneeIsolation = murAnneeIsolation
         ),
         inertie = murInertie,
-        uConnu = murUConnu,
-        uValue = parseNumber(murUValue),
+        uConnu = false,
+        uValue = null,
         imageUris = murImageUris
     )
     val murDraftHasValues = murType.isNotBlank() ||
@@ -1049,7 +1076,7 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
     val plafondDraft = PlafondComponent(
         donneSur = plafondDonneSur,
         typePlafond = plafondType,
-        sext = parseNumber(plafondSext),
+        sext = null,
         isolationAjoutee = IsolationDetails(
             status = plafondIsolationStatus,
             interieur = plafondIsoInterieur,
@@ -1061,13 +1088,12 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             anneeIsolation = plafondAnneeIsolation
         ),
         inertie = plafondInertie,
-        uConnu = plafondUConnu,
-        uValue = parseNumber(plafondUValue),
+        uConnu = false,
+        uValue = null,
         imageUris = plafondImageUris
     )
     val plafondDraftHasValues = plafondType.isNotBlank() ||
         plafondDonneSur.isNotBlank() ||
-        plafondSext.isNotBlank() ||
         plafondImageUris.isNotEmpty()
     val plancherDraft = PlancherComponent(
         donneSur = plancherDonneSur,
@@ -1084,8 +1110,8 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             anneeIsolation = plancherAnneeIsolation
         ),
         inertie = plancherInertie,
-        uConnu = plancherUConnu,
-        uValue = parseNumber(plancherUValue),
+        uConnu = false,
+        uValue = null,
         imageUris = plancherImageUris
     )
     val plancherDraftHasValues = plancherType.isNotBlank() ||
@@ -1094,11 +1120,11 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         plancherImageUris.isNotEmpty()
     val porteDraft = PorteComponent(
         implantation = porteImplantation,
-        retourIsolant = porteRetourIsolant,
+        retourIsolant = false,
         nature = porteNature,
         paroiSelectionnee = porteParoiSelectionnee,
-        soustraireSurfaceParoi = porteSoustraireSurface,
-        pasEnContactParoiOpaque = portePasContactParoiOpaque,
+        soustraireSurfaceParoi = false,
+        pasEnContactParoiOpaque = false,
         imageUris = porteImageUris
     )
     val porteDraftHasValues = porteNature.isNotBlank() ||
@@ -1111,8 +1137,8 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
         materiau = fenetreMateriau,
         fermetures = fenetreFermeture,
         paroiSelectionnee = fenetreParoiSelectionnee,
-        soustraireSurfaceParoi = fenetreSoustraireSurface,
-        verandaOuPasContactOpaque = fenetreVerandaNoOpaque,
+        soustraireSurfaceParoi = false,
+        verandaOuPasContactOpaque = false,
         inclinaison = fenetreInclinaison,
         orientation = fenetreOrientation,
         imageUris = fenetreImageUris
@@ -1170,6 +1196,44 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
             }
         }
         (current + uris.map { it.toString() }).distinct()
+    }
+    val appendImageUriToSection: (PhotoSection, Uri) -> Unit = { section, uri ->
+        val value = uri.toString()
+        when (section) {
+            PhotoSection.GENERAL -> selectedImageUris = (selectedImageUris + value).distinct()
+            PhotoSection.MUR -> murImageUris = (murImageUris + value).distinct()
+            PhotoSection.PLAFOND -> plafondImageUris = (plafondImageUris + value).distinct()
+            PhotoSection.PLANCHER -> plancherImageUris = (plancherImageUris + value).distinct()
+            PhotoSection.PORTE -> porteImageUris = (porteImageUris + value).distinct()
+            PhotoSection.FENETRE -> fenetreImageUris = (fenetreImageUris + value).distinct()
+            PhotoSection.CHAUFFAGE -> chauffageImageUris = (chauffageImageUris + value).distinct()
+            PhotoSection.ECS -> ecsImageUris = (ecsImageUris + value).distinct()
+        }
+    }
+    var pendingPhotoSection by remember { mutableStateOf<PhotoSection?>(null) }
+    var pendingCameraImageUri by remember { mutableStateOf<Uri?>(null) }
+    val cameraImageLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicture()
+    ) { success ->
+        val target = pendingPhotoSection
+        val uri = pendingCameraImageUri
+        if (success && target != null && uri != null) {
+            appendImageUriToSection(target, uri)
+        } else if (uri != null) {
+            runCatching { context.contentResolver.delete(uri, null, null) }
+        }
+        pendingPhotoSection = null
+        pendingCameraImageUri = null
+    }
+    val launchCameraForSection: (PhotoSection) -> Unit = { section ->
+        val uri = createCameraImageUri(context)
+        if (uri == null) {
+            Toast.makeText(context, "Impossible d'ouvrir l'appareil photo.", Toast.LENGTH_SHORT).show()
+        } else {
+            pendingPhotoSection = section
+            pendingCameraImageUri = uri
+            cameraImageLauncher.launch(uri)
+        }
     }
     val resolveDisplayName: (Uri) -> String = { uri ->
         val resolver = context.contentResolver
@@ -2044,40 +2108,15 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                             color = Color(0xFF4E6670)
                         )
 
-                        Text("Photos de la maison", fontWeight = FontWeight.Medium)
-                        Button(
-                            onClick = { imagePickerLauncher.launch(arrayOf("image/*")) },
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Text("Ajouter des photos")
-                        }
-                        Text("Photos sélectionnées: ${selectedImageUris.size}")
-                        selectedImageUris.forEachIndexed { index, uriString ->
-                            ElevatedCard(
-                                modifier = Modifier.fillMaxWidth(),
-                                colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFFF8FBFF))
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(10.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    AsyncImage(
-                                        model = Uri.parse(uriString),
-                                        contentDescription = "Photo maison ${index + 1}",
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(180.dp)
-                                            .clip(RoundedCornerShape(10.dp)),
-                                        contentScale = ContentScale.Crop
-                                    )
-                                    Button(onClick = {
-                                        selectedImageUris = selectedImageUris.toMutableList().also { it.removeAt(index) }
-                                    }) {
-                                        Text("Retirer")
-                                    }
-                                }
+                        PhotoPickerField(
+                            title = "Photos de la maison",
+                            imageUris = selectedImageUris,
+                            onPickFromGallery = { imagePickerLauncher.launch(arrayOf("image/*")) },
+                            onTakePhoto = { launchCameraForSection(PhotoSection.GENERAL) },
+                            onRemove = { index ->
+                                selectedImageUris = selectedImageUris.toMutableList().also { it.removeAt(index) }
                             }
-                        }
+                        )
                     }
                 }
 
@@ -2085,11 +2124,6 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                     SectionCard("Mur") {
                         AuditTextField("Surface", murSurface, { murSurface = it }, KeyboardType.Decimal)
                         ListSelector("Le mur donne sur", wallFacingOptions, murDonneSur) { murDonneSur = it }
-                        AuditTextField("Sext", murSext, { murSext = it }, KeyboardType.Decimal)
-                        CheckmarkField("Sext isolée", murSextIsolee) { murSextIsolee = it }
-                        AuditTextField("Sch", murSch, { murSch = it }, KeyboardType.Decimal)
-                        CheckmarkField("Sch isolée", murSchIsolee) { murSchIsolee = it }
-                        CheckmarkField("Etat d'isolation des parois prises par défaut car inconnu", murIsoParoiDefautInconnu) { murIsoParoiDefautInconnu = it }
 
                         Text("Orientation principale", fontWeight = FontWeight.Medium)
                         CheckmarkField("Nord", murNord) { murNord = it }
@@ -2099,15 +2133,6 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
 
                         ListSelector("Type de mur", wallTypeOptions, murType) { murType = it }
                         ListSelector("Épaisseur", wallThicknessOptions, murEpaisseur) { murEpaisseur = it }
-                        CheckmarkField("Ancien avec enduit isolant", murAncienEnduitIsolant) { murAncienEnduitIsolant = it }
-
-                        CheckmarkField("Doublage", murDoublageActive) {
-                            murDoublageActive = it
-                            if (!it) murDoublageType = ""
-                        }
-                        if (murDoublageActive) {
-                            RadioGroupField("Type de doublage", doublageOptions, murDoublageType) { murDoublageType = it }
-                        }
 
                         RadioGroupField("Isolation ajoutée", isolationStatusOptions, murIsolationStatus) {
                             murIsolationStatus = it
@@ -2132,17 +2157,11 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                         ListSelector("année d'isolation", insulationYearOptions, murAnneeIsolation, enabled = murIsoEnabled) { murAnneeIsolation = it }
 
                         ListSelector("Inertie", inertiaOptions, murInertie) { murInertie = it }
-
-                        CheckmarkField("U connus", murUConnu) {
-                            murUConnu = it
-                            if (!it) murUValue = ""
-                        }
-                        AuditTextField("U", murUValue, { murUValue = it }, KeyboardType.Decimal, enabled = murUConnu)
-                        Text(if (murUConnu) "U = ${murUValue.ifBlank { "(non saisi)" }}" else "U = (auto/defaut)")
                         PhotoPickerField(
                             title = "Photos du mur",
                             imageUris = murImageUris,
-                            onAddClick = { murImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onPickFromGallery = { murImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onTakePhoto = { launchCameraForSection(PhotoSection.MUR) },
                             onRemove = { index ->
                                 murImageUris = murImageUris.toMutableList().also { it.removeAt(index) }
                             }
@@ -2209,7 +2228,6 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                     SectionCard("Plafond") {
                         ListSelector("Le plafond donne sur", plafondDonneSurOptions, plafondDonneSur) { plafondDonneSur = it }
                         ListSelector("Type de plafond", plafondTypeOptions, plafondType) { plafondType = it }
-                        AuditTextField("Sext", plafondSext, { plafondSext = it }, KeyboardType.Decimal)
 
                         RadioGroupField("Isolation ajoutée", isolationStatusOptions, plafondIsolationStatus) {
                             plafondIsolationStatus = it
@@ -2234,16 +2252,11 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                         ListSelector("année d'isolation", insulationYearOptions, plafondAnneeIsolation, enabled = plafondIsoEnabled) { plafondAnneeIsolation = it }
 
                         ListSelector("Inertie", inertiaOptions, plafondInertie) { plafondInertie = it }
-                        CheckmarkField("U connus", plafondUConnu) {
-                            plafondUConnu = it
-                            if (!it) plafondUValue = ""
-                        }
-                        AuditTextField("U", plafondUValue, { plafondUValue = it }, KeyboardType.Decimal, enabled = plafondUConnu)
-                        Text(if (plafondUConnu) "U = ${plafondUValue.ifBlank { "(non saisi)" }}" else "U = (auto/defaut)")
                         PhotoPickerField(
                             title = "Photos du plafond",
                             imageUris = plafondImageUris,
-                            onAddClick = { plafondImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onPickFromGallery = { plafondImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onTakePhoto = { launchCameraForSection(PhotoSection.PLAFOND) },
                             onRemove = { index ->
                                 plafondImageUris = plafondImageUris.toMutableList().also { it.removeAt(index) }
                             }
@@ -2321,16 +2334,11 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                         ListSelector("année d'isolation", insulationYearOptions, plancherAnneeIsolation, enabled = plancherIsoEnabled) { plancherAnneeIsolation = it }
 
                         ListSelector("Inertie", inertiaOptions, plancherInertie) { plancherInertie = it }
-                        CheckmarkField("U connus", plancherUConnu) {
-                            plancherUConnu = it
-                            if (!it) plancherUValue = ""
-                        }
-                        AuditTextField("U", plancherUValue, { plancherUValue = it }, KeyboardType.Decimal, enabled = plancherUConnu)
-                        Text(if (plancherUConnu) "U = ${plancherUValue.ifBlank { "(non saisi)" }}" else "U = (auto/defaut)")
                         PhotoPickerField(
                             title = "Photos du plancher",
                             imageUris = plancherImageUris,
-                            onAddClick = { plancherImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onPickFromGallery = { plancherImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onTakePhoto = { launchCameraForSection(PhotoSection.PLANCHER) },
                             onRemove = { index ->
                                 plancherImageUris = plancherImageUris.toMutableList().also { it.removeAt(index) }
                             }
@@ -2382,15 +2390,13 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                 4 -> item {
                     SectionCard("Porte") {
                         ListSelector("Implantation", porteImplantationOptions, porteImplantation) { porteImplantation = it }
-                        CheckmarkField("Avec retour d’isolant", porteRetourIsolant) { porteRetourIsolant = it }
                         ListSelector("Nature", porteNatureOptions, porteNature) { porteNature = it }
                         ListSelector("Positionnement porte/fenêtre", paroiOptions, porteParoiSelectionnee) { porteParoiSelectionnee = it }
-                        CheckmarkField("Soustraire la surface à celle de la paroi sélectionnée", porteSoustraireSurface) { porteSoustraireSurface = it }
-                        CheckmarkField("Cette porte n'est pas directement en contact avec une paroi opaque", portePasContactParoiOpaque) { portePasContactParoiOpaque = it }
                         PhotoPickerField(
                             title = "Photos de la porte",
                             imageUris = porteImageUris,
-                            onAddClick = { porteImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onPickFromGallery = { porteImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onTakePhoto = { launchCameraForSection(PhotoSection.PORTE) },
                             onRemove = { index ->
                                 porteImageUris = porteImageUris.toMutableList().also { it.removeAt(index) }
                             }
@@ -2439,14 +2445,13 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                         ListSelector("Matériaux", fenetreMateriauxOptions, fenetreMateriau) { fenetreMateriau = it }
                         ListSelector("Fermetures", fenetreFermetureOptions, fenetreFermeture) { fenetreFermeture = it }
                         ListSelector("Positionnement", paroiOptions, fenetreParoiSelectionnee) { fenetreParoiSelectionnee = it }
-                        CheckmarkField("Soustraire la surface à celle de la paroi sélectionnée", fenetreSoustraireSurface) { fenetreSoustraireSurface = it }
-                        CheckmarkField("Fenêtre / Porte Fenêtre de veranda chauffée ou pas directement en contact avec une paroi opaque", fenetreVerandaNoOpaque) { fenetreVerandaNoOpaque = it }
                         RadioGroupField("Inclinaison", inclinaisonOptions, fenetreInclinaison) { fenetreInclinaison = it }
                         RadioGroupField("Orientation de la baie", orientationSimpleOptions, fenetreOrientation) { fenetreOrientation = it }
                         PhotoPickerField(
                             title = "Photos de la fenêtre / baie",
                             imageUris = fenetreImageUris,
-                            onAddClick = { fenetreImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onPickFromGallery = { fenetreImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onTakePhoto = { launchCameraForSection(PhotoSection.FENETRE) },
                             onRemove = { index ->
                                 fenetreImageUris = fenetreImageUris.toMutableList().also { it.removeAt(index) }
                             }
@@ -2526,7 +2531,8 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                         PhotoPickerField(
                             title = "Photos du chauffage",
                             imageUris = chauffageImageUris,
-                            onAddClick = { chauffageImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onPickFromGallery = { chauffageImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onTakePhoto = { launchCameraForSection(PhotoSection.CHAUFFAGE) },
                             onRemove = { index ->
                                 chauffageImageUris = chauffageImageUris.toMutableList().also { it.removeAt(index) }
                             }
@@ -2575,7 +2581,8 @@ private fun AuditAppScreen(viewModel: AuditViewModel = viewModel()) {
                         PhotoPickerField(
                             title = "Photos ECS",
                             imageUris = ecsImageUris,
-                            onAddClick = { ecsImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onPickFromGallery = { ecsImagePickerLauncher.launch(arrayOf("image/*")) },
+                            onTakePhoto = { launchCameraForSection(PhotoSection.ECS) },
                             onRemove = { index ->
                                 ecsImageUris = ecsImageUris.toMutableList().also { it.removeAt(index) }
                             }
@@ -3233,15 +3240,50 @@ private fun ListSelector(
 private fun PhotoPickerField(
     title: String,
     imageUris: List<String>,
-    onAddClick: () -> Unit,
+    onPickFromGallery: () -> Unit,
+    onTakePhoto: () -> Unit,
     onRemove: (Int) -> Unit
 ) {
+    var showSourceDialog by rememberSaveable { mutableStateOf(false) }
+
     Text(title, fontWeight = FontWeight.Medium)
     Button(
-        onClick = onAddClick,
+        onClick = { showSourceDialog = true },
         shape = RoundedCornerShape(12.dp)
     ) {
-        Text("Ajouter des photos")
+        Text("Ajouter une photo")
+    }
+    if (showSourceDialog) {
+        AlertDialog(
+            onDismissRequest = { showSourceDialog = false },
+            title = { Text("Ajouter une photo") },
+            text = { Text("Choisissez une source") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showSourceDialog = false
+                        onTakePhoto()
+                    }
+                ) {
+                    Text("Prendre une photo")
+                }
+            },
+            dismissButton = {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    TextButton(
+                        onClick = {
+                            showSourceDialog = false
+                            onPickFromGallery()
+                        }
+                    ) {
+                        Text("Galerie")
+                    }
+                    TextButton(onClick = { showSourceDialog = false }) {
+                        Text("Annuler")
+                    }
+                }
+            }
+        )
     }
     Text("Photos sélectionnées: ${imageUris.size}")
     imageUris.forEachIndexed { index, uriString ->
@@ -3876,11 +3918,6 @@ private fun EntryDetailScreen(
                             rows = listOf(
                                 "Surface" to detailNumber(mur.surface, "m2"),
                                 "Donne sur" to detailText(mur.donneSur),
-                                "Sext" to detailNumber(mur.sext),
-                                "Sext isolée" to detailYesNo(mur.sextIsolee),
-                                "Sch" to detailNumber(mur.sch),
-                                "Sch isolée" to detailYesNo(mur.schIsolee),
-                                "Isolation par défaut inconnue" to detailYesNo(mur.isolationParoiDefautInconnu),
                                 "Orientation principale" to orientationLabel(
                                     mur.orientationPrincipale.nord,
                                     mur.orientationPrincipale.sud,
@@ -3889,9 +3926,6 @@ private fun EntryDetailScreen(
                                 ),
                                 "Type de mur" to detailText(mur.typeMur),
                                 "Épaisseur" to detailText(mur.epaisseur),
-                                "Mur ancien avec enduit isolant" to detailYesNo(mur.ancienAvecEnduitIsolant),
-                                "Doublage actif" to detailYesNo(mur.doublageActive),
-                                "Type de doublage" to detailText(mur.doublageType),
                                 "État isolation ajoutée" to detailIsolationStatus(mur.isolationAjoutee.status),
                                 "Isolation intérieure" to detailYesNo(mur.isolationAjoutee.interieur),
                                 "Isolation extérieure" to detailYesNo(mur.isolationAjoutee.exterieur),
@@ -3901,8 +3935,6 @@ private fun EntryDetailScreen(
                                 "Épaisseur isolant" to detailNumber(mur.isolationAjoutee.epaisseurIsolantCm, "cm"),
                                 "Année isolation" to detailText(mur.isolationAjoutee.anneeIsolation),
                                 "Inertie" to detailText(mur.inertie),
-                                "U connu" to detailYesNo(mur.uConnu),
-                                "Valeur U" to detailNumber(mur.uValue),
                                 "Photos du mur" to mur.imageUris.size.toString()
                             )
                         )
@@ -3924,7 +3956,6 @@ private fun EntryDetailScreen(
                             rows = listOf(
                                 "Donne sur" to detailText(plafond.donneSur),
                                 "Type de plafond" to detailText(plafond.typePlafond),
-                                "Sext" to detailNumber(plafond.sext),
                                 "État isolation ajoutée" to detailIsolationStatus(plafond.isolationAjoutee.status),
                                 "Isolation intérieure" to detailYesNo(plafond.isolationAjoutee.interieur),
                                 "Isolation extérieure" to detailYesNo(plafond.isolationAjoutee.exterieur),
@@ -3934,8 +3965,6 @@ private fun EntryDetailScreen(
                                 "Épaisseur isolant" to detailNumber(plafond.isolationAjoutee.epaisseurIsolantCm, "cm"),
                                 "Année isolation" to detailText(plafond.isolationAjoutee.anneeIsolation),
                                 "Inertie" to detailText(plafond.inertie),
-                                "U connu" to detailYesNo(plafond.uConnu),
-                                "Valeur U" to detailNumber(plafond.uValue),
                                 "Photos du plafond" to plafond.imageUris.size.toString()
                             )
                         )
@@ -3967,8 +3996,6 @@ private fun EntryDetailScreen(
                                 "Épaisseur isolant" to detailNumber(plancher.isolationAjoutee.epaisseurIsolantCm, "cm"),
                                 "Année isolation" to detailText(plancher.isolationAjoutee.anneeIsolation),
                                 "Inertie" to detailText(plancher.inertie),
-                                "U connu" to detailYesNo(plancher.uConnu),
-                                "Valeur U" to detailNumber(plancher.uValue),
                                 "Photos du plancher" to plancher.imageUris.size.toString()
                             )
                         )
@@ -3989,11 +4016,8 @@ private fun EntryDetailScreen(
                         DetailRows(
                             rows = listOf(
                                 "Implantation" to detailText(porte.implantation),
-                                "Retour isolant" to detailYesNo(porte.retourIsolant),
                                 "Nature" to detailText(porte.nature),
                                 "Paroi sélectionnée" to detailText(porte.paroiSelectionnee),
-                                "Soustraire surface de la paroi" to detailYesNo(porte.soustraireSurfaceParoi),
-                                "Pas en contact avec paroi opaque" to detailYesNo(porte.pasEnContactParoiOpaque),
                                 "Photos de la porte" to porte.imageUris.size.toString()
                             )
                         )
@@ -4018,8 +4042,6 @@ private fun EntryDetailScreen(
                                 "Matériau" to detailText(fenetre.materiau),
                                 "Fermetures" to detailText(fenetre.fermetures),
                                 "Paroi sélectionnée" to detailText(fenetre.paroiSelectionnee),
-                                "Soustraire surface de la paroi" to detailYesNo(fenetre.soustraireSurfaceParoi),
-                                "Véranda ou pas de contact opaque" to detailYesNo(fenetre.verandaOuPasContactOpaque),
                                 "Inclinaison" to detailText(fenetre.inclinaison),
                                 "Orientation" to detailText(fenetre.orientation),
                                 "Photos de la fenêtre" to fenetre.imageUris.size.toString()

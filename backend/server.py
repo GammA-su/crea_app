@@ -283,11 +283,18 @@ class AppDB:
                     email TEXT NOT NULL UNIQUE,
                     password_salt TEXT NOT NULL,
                     password_hash TEXT NOT NULL,
-                    server_port TEXT NOT NULL DEFAULT '8080',
+                    server_port TEXT NOT NULL DEFAULT '32779',
                     server_path TEXT NOT NULL DEFAULT '/audit',
                     created_at INTEGER NOT NULL,
                     trial_exempt INTEGER NOT NULL DEFAULT 0
                 )
+                """
+            )
+            conn.execute(
+                """
+                UPDATE users
+                SET server_port = '32779'
+                WHERE server_port = '57779'
                 """
             )
             conn.execute(
@@ -524,10 +531,28 @@ class AppDB:
                     trial_exempt = 1
                 cursor = conn.execute(
                     """
-                    INSERT INTO users (name, email, password_salt, password_hash, created_at, trial_exempt)
-                    VALUES (?, ?, ?, ?, ?, ?)
+                    INSERT INTO users (
+                        name,
+                        email,
+                        password_salt,
+                        password_hash,
+                        server_port,
+                        server_path,
+                        created_at,
+                        trial_exempt
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     """,
-                    (name.strip(), email_normalized, salt_hex, hash_hex, created_at, trial_exempt),
+                    (
+                        name.strip(),
+                        email_normalized,
+                        salt_hex,
+                        hash_hex,
+                        "32779",
+                        "/audit",
+                        created_at,
+                        trial_exempt,
+                    ),
                 )
                 conn.commit()
             except ValueError:
@@ -839,15 +864,15 @@ class AppDB:
             ).fetchone()
 
         if row is None:
-            return {"port": "8080", "path": "/audit"}
+            return {"port": "32779", "path": "/audit"}
 
         return {
-            "port": row["server_port"] or "8080",
+            "port": row["server_port"] or "32779",
             "path": row["server_path"] or "/audit",
         }
 
     def update_server_config(self, user_id: int, port: str, path: str) -> dict:
-        port_value = str(port).strip() or "8080"
+        port_value = str(port).strip() or "32779"
         path_value = str(path).strip() or "/audit"
 
         with self._connect() as conn:
@@ -1957,7 +1982,7 @@ class AppHandler(BaseHTTPRequestHandler):
 
             try:
                 payload = self._parse_json_body()
-                port = payload.get("port", "8080")
+                port = payload.get("port", "32779")
                 api_path = payload.get("path", "/audit")
                 assert self.db is not None
                 config = self.db.update_server_config(int(user["id"]), str(port), str(api_path))

@@ -2,7 +2,10 @@ package com.crea.app
 
 import android.content.Context
 import java.io.IOException
+import java.net.ConnectException
+import java.net.SocketTimeoutException
 import java.net.URLEncoder
+import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -23,11 +26,11 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 
-const val DEFAULT_SERVER_IP = "88.165.24.84"
+const val DEFAULT_SERVER_IP = "88.182.176.125"
 
 data class ServerConfig(
     val host: String = DEFAULT_SERVER_IP,
-    val port: String = "8080",
+    val port: String = "32779",
     val path: String = "/audit"
 )
 
@@ -80,7 +83,7 @@ class AuditRepository(context: Context) {
 
     companion object {
         const val SERVER_IP = DEFAULT_SERVER_IP
-        private const val ACCOUNT_API_PORT = "49152"
+        private const val ACCOUNT_API_PORT = "32777"
 
         private const val PREFS_NAME = "crea_account_prefs"
         private const val KEY_SERVER_HOST = "server_host"
@@ -102,9 +105,11 @@ class AuditRepository(context: Context) {
         .callTimeout(15, TimeUnit.SECONDS)
         .build()
 
+    private fun accountApiBaseUrl(): String = "http://$SERVER_IP:$ACCOUNT_API_PORT"
+
     private fun accountApiUrl(path: String): String {
         val normalized = if (path.startsWith("/")) path else "/$path"
-        return "http://$SERVER_IP:$ACCOUNT_API_PORT$normalized"
+        return "${accountApiBaseUrl()}$normalized"
     }
 
     private fun loadSavedServerHost(): String {
@@ -158,6 +163,41 @@ class AuditRepository(context: Context) {
         }
 
         return IOException(message)
+    }
+
+    private fun rootCause(error: Throwable): Throwable {
+        var current = error
+        while (current.cause != null && current.cause !== current) {
+            current = current.cause!!
+        }
+        return current
+    }
+
+    private fun decorateNetworkError(error: IOException, targetUrl: String): IOException {
+        val cause = rootCause(error)
+        val message = when (cause) {
+            is UnknownHostException -> {
+                "Hôte introuvable pour $targetUrl."
+            }
+            is SocketTimeoutException -> {
+                "Connexion impossible vers $targetUrl. Vérifiez que le port distant répond."
+            }
+            is ConnectException -> {
+                val raw = cause.message.orEmpty().lowercase()
+                if ("timed out" in raw || "timeout" in raw) {
+                    if (targetUrl.startsWith(accountApiBaseUrl())) {
+                        "Connexion impossible vers $targetUrl. Le backend répond localement sur le port 7778: vérifiez la redirection/NAT externe 32777 -> 7778 et l'ouverture du port sur la box ou le pare-feu."
+                    } else {
+                        "Connexion impossible vers $targetUrl. Vérifiez que le serveur d'audit écoute bien sur ce port et qu'aucun pare-feu ne le bloque."
+                    }
+                } else {
+                    "Connexion refusée par $targetUrl. Vérifiez que le service est démarré et écoute sur le bon port."
+                }
+            }
+            else -> null
+        }
+
+        return if (message.isNullOrBlank()) error else IOException(message, error)
     }
 
     private fun parseTrial(payload: JsonObject?): TrialStatus? {
@@ -251,6 +291,11 @@ class AuditRepository(context: Context) {
                     }
                 }
             }
+        }.recoverCatching { error ->
+            if (error is IOException) {
+                throw decorateNetworkError(error, accountApiUrl(path))
+            }
+            throw error
         }
     }
 
@@ -341,7 +386,7 @@ class AuditRepository(context: Context) {
             .mapCatching { response ->
                 ServerConfig(
                     host = loadSavedServerHost(),
-                    port = response["port"]?.jsonPrimitive?.contentOrNull ?: "8080",
+                    port = response["port"]?.jsonPrimitive?.contentOrNull ?: "32779",
                     path = response["path"]?.jsonPrimitive?.contentOrNull ?: "/audit"
                 )
             }
@@ -432,6 +477,11 @@ class AuditRepository(context: Context) {
                 }
                 response.body?.string().orEmpty()
             }
+        }.recoverCatching { error ->
+            if (error is IOException) {
+                throw decorateNetworkError(error, url)
+            }
+            throw error
         }
     }
 }

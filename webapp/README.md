@@ -26,6 +26,7 @@ Puis ouvrir:
 - Le bouton `Sauvegarder`:
   - enregistre l'entrée dans le compte utilisateur
   - tente ensuite l'envoi DPE vers `http://88.165.24.84:<port><path>`
+  - pour l'accès web public au backend compte, utiliser désormais `http://88.165.24.84:32777`
 - Édition d'une entrée:
   - appui long sur une carte dans la liste
   - bouton `Modifier` dans la carte

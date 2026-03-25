@@ -73,7 +73,7 @@ python3 backend/invite_code_admin.py --backend-url "https://ton-domaine.com" --j
 Si tu vois `backend response is not valid JSON`:
 - ton `--backend-url` ne pointe probablement pas vers le backend `crea_app` (réponse HTML d'un site statique/proxy).
 - il faut une URL qui sert bien `POST /api/invite-codes/generate`.
-- exemple local/NAT chez toi: `http://88.165.24.84:49152`
+- exemple local/NAT chez toi: `http://88.165.24.84:32777`
 
 ## Endpoints API
 
@@ -98,12 +98,12 @@ Quand l'essai est expiré, les endpoints métier répondent:
 ## Ports (ton contexte)
 
 Tu as indiqué:
-- externe: `49152`
+- externe: `32777`
 - interne: `7778`
 - IP: `88.165.24.84`
 
 Le serveur ici écoute en interne sur `7778`.
 Avec ton NAT/redirection déjà configuré, l'accès public devient:
-- `http://88.165.24.84:49152`
+- `http://88.165.24.84:32777`
 
 Le frontend est servi par ce backend, donc les appels API restent sur le même host/port.

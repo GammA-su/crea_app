@@ -648,7 +648,7 @@ const state = {
   isSaving: false,
   message: null,
   serverHost: SERVER_IP,
-  serverPort: "8080",
+  serverPort: "32779",
   serverPath: "/audit",
   authToken: "",
   currentUser: null,
@@ -818,7 +818,7 @@ async function loadAccountData() {
 
   state.entries = Array.isArray(entriesResponse.entries) ? entriesResponse.entries : [];
   state.serverHost = loadSavedServerHost();
-  state.serverPort = typeof configResponse.port === "string" && configResponse.port ? configResponse.port : "8080";
+  state.serverPort = typeof configResponse.port === "string" && configResponse.port ? configResponse.port : "32779";
   state.serverPath = typeof configResponse.path === "string" && configResponse.path ? configResponse.path : "/audit";
   state.auditReports = {};
 }
@@ -1882,11 +1882,11 @@ function buildMurFromDraft(draft) {
   return {
     surface: parseNumber(draft.surface),
     donneSur: draft.donneSur,
-    sext: parseNumber(draft.sext),
-    sextIsolee: draft.sextIsolee,
-    sch: parseNumber(draft.sch),
-    schIsolee: draft.schIsolee,
-    isolationParoiDefautInconnu: draft.isolationParoiDefautInconnu,
+    sext: null,
+    sextIsolee: false,
+    sch: null,
+    schIsolee: false,
+    isolationParoiDefautInconnu: false,
     orientationPrincipale: {
       nord: draft.nord,
       sud: draft.sud,
@@ -1895,9 +1895,9 @@ function buildMurFromDraft(draft) {
     },
     typeMur: draft.typeMur,
     epaisseur: draft.epaisseur,
-    ancienAvecEnduitIsolant: draft.ancienAvecEnduitIsolant,
-    doublageActive: draft.doublageActive,
-    doublageType: draft.doublageType,
+    ancienAvecEnduitIsolant: false,
+    doublageActive: false,
+    doublageType: "",
     isolationAjoutee: {
       status: draft.isolationStatus,
       interieur: draft.isoInterieur,
@@ -1909,8 +1909,8 @@ function buildMurFromDraft(draft) {
       anneeIsolation: draft.anneeIsolation
     },
     inertie: draft.inertie,
-    uConnu: draft.uConnu,
-    uValue: parseNumber(draft.uValue),
+    uConnu: false,
+    uValue: null,
     imageUris: clone(draft.imageUris)
   };
 }
@@ -1951,11 +1951,11 @@ function murToDraft(mur) {
 function buildPorteFromDraft(draft) {
   return {
     implantation: draft.implantation,
-    retourIsolant: draft.retourIsolant,
+    retourIsolant: false,
     nature: draft.nature,
     paroiSelectionnee: draft.paroiSelectionnee,
-    soustraireSurfaceParoi: draft.soustraireSurfaceParoi,
-    pasEnContactParoiOpaque: draft.pasEnContactParoiOpaque,
+    soustraireSurfaceParoi: false,
+    pasEnContactParoiOpaque: false,
     imageUris: clone(draft.imageUris)
   };
 }
@@ -1979,8 +1979,8 @@ function buildFenetreFromDraft(draft) {
     materiau: draft.materiau,
     fermetures: draft.fermetures,
     paroiSelectionnee: draft.paroiSelectionnee,
-    soustraireSurfaceParoi: draft.soustraireSurfaceParoi,
-    verandaOuPasContactOpaque: draft.verandaOuPasContactOpaque,
+    soustraireSurfaceParoi: false,
+    verandaOuPasContactOpaque: false,
     inclinaison: draft.inclinaison,
     orientation: draft.orientation,
     imageUris: clone(draft.imageUris)
@@ -2006,7 +2006,7 @@ function buildPlafondFromDraft(draft) {
   return {
     donneSur: draft.donneSur,
     typePlafond: draft.typePlafond,
-    sext: parseNumber(draft.sext),
+    sext: null,
     isolationAjoutee: {
       status: draft.isolationStatus,
       interieur: draft.isoInterieur,
@@ -2018,8 +2018,8 @@ function buildPlafondFromDraft(draft) {
       anneeIsolation: draft.anneeIsolation
     },
     inertie: draft.inertie,
-    uConnu: draft.uConnu,
-    uValue: parseNumber(draft.uValue),
+    uConnu: false,
+    uValue: null,
     imageUris: clone(draft.imageUris)
   };
 }
@@ -2060,8 +2060,8 @@ function buildPlancherFromDraft(draft) {
       anneeIsolation: draft.anneeIsolation
     },
     inertie: draft.inertie,
-    uConnu: draft.uConnu,
-    uValue: parseNumber(draft.uValue),
+    uConnu: false,
+    uValue: null,
     imageUris: clone(draft.imageUris)
   };
 }
@@ -3706,43 +3706,6 @@ function renderMurTab() {
         mur.donneSur = value;
       }
     }),
-    textField({
-      label: "Sext",
-      value: mur.sext,
-      inputMode: "decimal",
-      onInput: (value) => {
-        mur.sext = value;
-      }
-    }),
-    checkboxField({
-      label: "Sext isolée",
-      checked: mur.sextIsolee,
-      onChange: (checked) => {
-        mur.sextIsolee = checked;
-      }
-    }),
-    textField({
-      label: "Sch",
-      value: mur.sch,
-      inputMode: "decimal",
-      onInput: (value) => {
-        mur.sch = value;
-      }
-    }),
-    checkboxField({
-      label: "Sch isolée",
-      checked: mur.schIsolee,
-      onChange: (checked) => {
-        mur.schIsolee = checked;
-      }
-    }),
-    checkboxField({
-      label: "Etat d'isolation des parois prises par défaut car inconnu",
-      checked: mur.isolationParoiDefautInconnu,
-      onChange: (checked) => {
-        mur.isolationParoiDefautInconnu = checked;
-      }
-    }),
     el("p", { className: "field-legend", text: "Orientation principale" }),
     checkboxField({
       label: "Nord",
@@ -3788,31 +3751,6 @@ function renderMurTab() {
         mur.epaisseur = value;
       }
     }),
-    checkboxField({
-      label: "Ancien avec enduit isolant",
-      checked: mur.ancienAvecEnduitIsolant,
-      onChange: (checked) => {
-        mur.ancienAvecEnduitIsolant = checked;
-      }
-    }),
-    checkboxField({
-      label: "Doublage",
-      checked: mur.doublageActive,
-      onChange: (checked) => {
-        mur.doublageActive = checked;
-        if (!checked) mur.doublageType = "";
-      }
-    }),
-    mur.doublageActive
-      ? radioGroupField({
-          label: "Type de doublage",
-          options: doublageOptions,
-          selected: mur.doublageType,
-          onSelect: (value) => {
-            mur.doublageType = value;
-          }
-        })
-      : null,
     radioGroupField({
       label: "Isolation ajoutée",
       options: isolationStatusOptions,
@@ -3897,26 +3835,6 @@ function renderMurTab() {
         mur.inertie = value;
       }
     }),
-    checkboxField({
-      label: "U connus",
-      checked: mur.uConnu,
-      onChange: (checked) => {
-        mur.uConnu = checked;
-        if (!checked) {
-          mur.uValue = "";
-        }
-      }
-    }),
-    textField({
-      label: "U",
-      value: mur.uValue,
-      inputMode: "decimal",
-      disabled: !mur.uConnu,
-      onInput: (value) => {
-        mur.uValue = value;
-      }
-    }),
-    el("p", { className: "subtle", text: mur.uConnu ? `U = ${mur.uValue || "(non saisi)"}` : "U = (auto/defaut)" }),
     photoPickerField({
       title: "Photos du mur",
       imageUris: mur.imageUris,
@@ -3986,14 +3904,6 @@ function renderPlafondTab() {
       selected: plafond.typePlafond,
       onChange: (value) => {
         plafond.typePlafond = value;
-      }
-    }),
-    textField({
-      label: "Sext",
-      value: plafond.sext,
-      inputMode: "decimal",
-      onInput: (value) => {
-        plafond.sext = value;
       }
     }),
     radioGroupField({
@@ -4080,24 +3990,6 @@ function renderPlafondTab() {
         plafond.inertie = value;
       }
     }),
-    checkboxField({
-      label: "U connus",
-      checked: plafond.uConnu,
-      onChange: (checked) => {
-        plafond.uConnu = checked;
-        if (!checked) plafond.uValue = "";
-      }
-    }),
-    textField({
-      label: "U",
-      value: plafond.uValue,
-      inputMode: "decimal",
-      disabled: !plafond.uConnu,
-      onInput: (value) => {
-        plafond.uValue = value;
-      }
-    }),
-    el("p", { className: "subtle", text: plafond.uConnu ? `U = ${plafond.uValue || "(non saisi)"}` : "U = (auto/defaut)" }),
     photoPickerField({
       title: "Photos du plafond",
       imageUris: plafond.imageUris,
@@ -4261,24 +4153,6 @@ function renderPlancherTab() {
         plancher.inertie = value;
       }
     }),
-    checkboxField({
-      label: "U connus",
-      checked: plancher.uConnu,
-      onChange: (checked) => {
-        plancher.uConnu = checked;
-        if (!checked) plancher.uValue = "";
-      }
-    }),
-    textField({
-      label: "U",
-      value: plancher.uValue,
-      inputMode: "decimal",
-      disabled: !plancher.uConnu,
-      onInput: (value) => {
-        plancher.uValue = value;
-      }
-    }),
-    el("p", { className: "subtle", text: plancher.uConnu ? `U = ${plancher.uValue || "(non saisi)"}` : "U = (auto/defaut)" }),
     photoPickerField({
       title: "Photos du plancher",
       imageUris: plancher.imageUris,
@@ -4342,13 +4216,6 @@ function renderPorteTab() {
         porte.implantation = value;
       }
     }),
-    checkboxField({
-      label: "Avec retour d’isolant",
-      checked: porte.retourIsolant,
-      onChange: (checked) => {
-        porte.retourIsolant = checked;
-      }
-    }),
     selectField({
       label: "Nature",
       options: porteNatureOptions,
@@ -4363,20 +4230,6 @@ function renderPorteTab() {
       selected: porte.paroiSelectionnee,
       onChange: (value) => {
         porte.paroiSelectionnee = value;
-      }
-    }),
-    checkboxField({
-      label: "Soustraire la surface à celle de la paroi sélectionnée",
-      checked: porte.soustraireSurfaceParoi,
-      onChange: (checked) => {
-        porte.soustraireSurfaceParoi = checked;
-      }
-    }),
-    checkboxField({
-      label: "Cette porte n'est pas directement en contact avec une paroi opaque",
-      checked: porte.pasEnContactParoiOpaque,
-      onChange: (checked) => {
-        porte.pasEnContactParoiOpaque = checked;
       }
     }),
     photoPickerField({
@@ -4470,20 +4323,6 @@ function renderFenetreTab() {
       selected: fenetre.paroiSelectionnee,
       onChange: (value) => {
         fenetre.paroiSelectionnee = value;
-      }
-    }),
-    checkboxField({
-      label: "Soustraire la surface à celle de la paroi sélectionnée",
-      checked: fenetre.soustraireSurfaceParoi,
-      onChange: (checked) => {
-        fenetre.soustraireSurfaceParoi = checked;
-      }
-    }),
-    checkboxField({
-      label: "Fenêtre / Porte Fenêtre de veranda chauffée ou pas directement en contact avec une paroi opaque",
-      checked: fenetre.verandaOuPasContactOpaque,
-      onChange: (checked) => {
-        fenetre.verandaOuPasContactOpaque = checked;
       }
     }),
     radioGroupField({
@@ -5303,11 +5142,6 @@ function renderEntryDetailScreen(entry) {
           makeDetailRows([
             ["Surface", detailNumber(mur.surface, "m2")],
             ["Donne sur", detailText(mur.donneSur)],
-            ["Sext", detailNumber(mur.sext)],
-            ["Sext isolée", detailYesNo(mur.sextIsolee)],
-            ["Sch", detailNumber(mur.sch)],
-            ["Sch isolée", detailYesNo(mur.schIsolee)],
-            ["Isolation par défaut inconnue", detailYesNo(mur.isolationParoiDefautInconnu)],
             [
               "Orientation principale",
               orientationLabel(
@@ -5319,9 +5153,6 @@ function renderEntryDetailScreen(entry) {
             ],
             ["Type de mur", detailText(mur.typeMur)],
             ["Épaisseur", detailText(mur.epaisseur)],
-            ["Mur ancien avec enduit isolant", detailYesNo(mur.ancienAvecEnduitIsolant)],
-            ["Doublage actif", detailYesNo(mur.doublageActive)],
-            ["Type de doublage", detailText(mur.doublageType)],
             ["État isolation ajoutée", detailIsolationStatus(mur.isolationAjoutee?.status)],
             ["Isolation intérieure", detailYesNo(mur.isolationAjoutee?.interieur)],
             ["Isolation extérieure", detailYesNo(mur.isolationAjoutee?.exterieur)],
@@ -5331,8 +5162,6 @@ function renderEntryDetailScreen(entry) {
             ["Épaisseur isolant", detailNumber(mur.isolationAjoutee?.epaisseurIsolantCm, "cm")],
             ["Année isolation", detailText(mur.isolationAjoutee?.anneeIsolation)],
             ["Inertie", detailText(mur.inertie)],
-            ["U connu", detailYesNo(mur.uConnu)],
-            ["Valeur U", detailNumber(mur.uValue)],
             ["Photos du mur", String((mur.imageUris || []).length)]
           ])
         )
@@ -5350,7 +5179,6 @@ function renderEntryDetailScreen(entry) {
           makeDetailRows([
             ["Donne sur", detailText(plafond.donneSur)],
             ["Type de plafond", detailText(plafond.typePlafond)],
-            ["Sext", detailNumber(plafond.sext)],
             ["État isolation ajoutée", detailIsolationStatus(plafond.isolationAjoutee?.status)],
             ["Isolation intérieure", detailYesNo(plafond.isolationAjoutee?.interieur)],
             ["Isolation extérieure", detailYesNo(plafond.isolationAjoutee?.exterieur)],
@@ -5360,8 +5188,6 @@ function renderEntryDetailScreen(entry) {
             ["Épaisseur isolant", detailNumber(plafond.isolationAjoutee?.epaisseurIsolantCm, "cm")],
             ["Année isolation", detailText(plafond.isolationAjoutee?.anneeIsolation)],
             ["Inertie", detailText(plafond.inertie)],
-            ["U connu", detailYesNo(plafond.uConnu)],
-            ["Valeur U", detailNumber(plafond.uValue)],
             ["Photos du plafond", String((plafond.imageUris || []).length)]
           ])
         )
@@ -5389,8 +5215,6 @@ function renderEntryDetailScreen(entry) {
             ["Épaisseur isolant", detailNumber(plancher.isolationAjoutee?.epaisseurIsolantCm, "cm")],
             ["Année isolation", detailText(plancher.isolationAjoutee?.anneeIsolation)],
             ["Inertie", detailText(plancher.inertie)],
-            ["U connu", detailYesNo(plancher.uConnu)],
-            ["Valeur U", detailNumber(plancher.uValue)],
             ["Photos du plancher", String((plancher.imageUris || []).length)]
           ])
         )
@@ -5407,11 +5231,8 @@ function renderEntryDetailScreen(entry) {
           `Porte ${index + 1}`,
           makeDetailRows([
             ["Implantation", detailText(porte.implantation)],
-            ["Retour isolant", detailYesNo(porte.retourIsolant)],
             ["Nature", detailText(porte.nature)],
             ["Paroi sélectionnée", detailText(porte.paroiSelectionnee)],
-            ["Soustraire surface de la paroi", detailYesNo(porte.soustraireSurfaceParoi)],
-            ["Pas en contact avec paroi opaque", detailYesNo(porte.pasEnContactParoiOpaque)],
             ["Photos de la porte", String((porte.imageUris || []).length)]
           ])
         )
@@ -5432,8 +5253,6 @@ function renderEntryDetailScreen(entry) {
             ["Matériau", detailText(fenetre.materiau)],
             ["Fermetures", detailText(fenetre.fermetures)],
             ["Paroi sélectionnée", detailText(fenetre.paroiSelectionnee)],
-            ["Soustraire surface de la paroi", detailYesNo(fenetre.soustraireSurfaceParoi)],
-            ["Véranda ou pas de contact opaque", detailYesNo(fenetre.verandaOuPasContactOpaque)],
             ["Inclinaison", detailText(fenetre.inclinaison)],
             ["Orientation", detailText(fenetre.orientation)],
             ["Photos de la fenêtre", String((fenetre.imageUris || []).length)]

@@ -1,0 +1,61 @@
+{
+  "id": "b4def12a-a859-4514-9ebd-0b61a56fac2d",
+  "createdAt": 1774441726307,
+  "visitDate": "2026-03-25",
+  "fullName": "Yannis",
+  "phone": "0651595034",
+  "address": "1 avenue Bartholdi",
+  "email": "deltareally@gmail.com",
+  "invoiceAmount": 53000.0,
+  "ecsYear": "2006-2012",
+  "ecsVolume": "129",
+  "householdFiscalResources": "76000",
+  "householdPeopleCount": "5",
+  "constructionYear": "1990",
+  "propertyStatus": "occupant",
+  "habitableSurface": 150.0,
+  "heatedSurface": 130.0,
+  "levelsCount": 2.0,
+  "buildingComponents": {
+    "mur": {
+      "surface": 30.0,
+      "donneSur": "Un local non chauffé non accessible",
+      "orientationPrincipale": {
+        "sud": true
+      },
+      "typeMur": "Mur en briques pleines doubles avec lame d'air",
+      "epaisseur": "65 cm"
+    },
+    "murs": [
+      {
+        "surface": 30.0,
+        "donneSur": "Un local non chauffé non accessible",
+        "orientationPrincipale": {
+          "sud": true
+        },
+        "typeMur": "Mur en briques pleines doubles avec lame d'air",
+        "epaisseur": "65 cm"
+      }
+    ],
+    "plafond": {
+      "donneSur": "un espace tampon solarisé (véranda, loggia fermée)",
+      "typePlafond": "Dalle béton"
+    },
+    "plafonds": [
+      {
+        "donneSur": "un espace tampon solarisé (véranda, loggia fermée)",
+        "typePlafond": "Dalle béton"
+      }
+    ],
+    "chauffage": {
+      "natureInstallation": "Installation de chauffage simple",
+      "generateur": "Electrique - Radiateur électrique à accumulation",
+      "anneeInstallation": "1983-1988"
+    },
+    "ecs": {
+      "generateur": "Electrique - Chauffe-eau thermodynamique sur air ambiant (sur local non chauffé) installé entre 2010 et 2014",
+      "anneeInstallation": "2006-2012",
+      "contenanceBallon": "129"
+    }
+  }
+}

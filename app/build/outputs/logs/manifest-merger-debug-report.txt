@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:2:1-23:12
-INJECTED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:2:1-23:12
-INJECTED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:2:1-23:12
-INJECTED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:2:1-23:12
+ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:2:1-25:12
+INJECTED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:2:1-25:12
+INJECTED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:2:1-25:12
+INJECTED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:2:1-25:12
 MERGED from [com.google.android.material:material:1.12.0] /home/alpahos/.gradle/caches/8.10.2/transforms/518f6baaf372cf3179fba2666145403d/transformed/material-1.12.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /home/alpahos/.gradle/caches/8.10.2/transforms/b58a0a9fbcaaa4a0c6417057be929eac/transformed/constraintlayout-2.0.1/AndroidManifest.xml:2:1-11:12
 MERGED from [io.coil-kt:coil-compose:2.7.0] /home/alpahos/.gradle/caches/8.10.2/transforms/f7165c7f16b7b319802e099ba2781c05/transformed/coil-compose-2.7.0/AndroidManifest.xml:2:1-7:12
@@ -95,8 +95,8 @@ ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:4:5-67
 	android:name
 		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:4:22-64
 application
-ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:6:5-21:19
-INJECTED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:6:5-21:19
+ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:6:5-23:19
+INJECTED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:6:5-23:19
 MERGED from [com.google.android.material:material:1.12.0] /home/alpahos/.gradle/caches/8.10.2/transforms/518f6baaf372cf3179fba2666145403d/transformed/material-1.12.0/AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.12.0] /home/alpahos/.gradle/caches/8.10.2/transforms/518f6baaf372cf3179fba2666145403d/transformed/material-1.12.0/AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /home/alpahos/.gradle/caches/8.10.2/transforms/b58a0a9fbcaaa4a0c6417057be929eac/transformed/constraintlayout-2.0.1/AndroidManifest.xml:9:5-20
@@ -122,31 +122,35 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] /home/alpahos/.gradle/cache
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.13.1] /home/alpahos/.gradle/caches/8.10.2/transforms/ebfaa84b4c70c95330bd5607e296b7ae/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:9:9-35
+		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:11:9-35
 	android:label
-		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:8:9-41
+		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:9:9-41
+	android:roundIcon
+		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:10:9-54
+	android:icon
+		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:8:9-43
 	android:allowBackup
 		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:7:9-35
 	android:theme
-		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:10:9-45
+		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:12:9-45
 	android:usesCleartextTraffic
-		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:11:9-44
+		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:13:9-44
 activity#com.crea.app.MainActivity
-ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:12:9-20:20
+ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:14:9-22:20
 	android:exported
-		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:14:13-36
+		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:16:13-36
 	android:name
-		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:13:13-41
+		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:15:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:15:13-19:29
+ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:17:13-21:29
 action#android.intent.action.MAIN
-ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:16:17-69
+ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:18:17-69
 	android:name
-		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:16:25-66
+		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:18:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:18:17-77
+ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:20:17-77
 	android:name
-		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:18:27-74
+		ADDED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml:20:27-74
 uses-sdk
 INJECTED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /home/alpahos/1to/crea_app/app/src/main/AndroidManifest.xml
