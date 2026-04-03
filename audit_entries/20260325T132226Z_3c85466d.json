@@ -1,0 +1,222 @@
+{
+  "received_at": "2026-03-25T13:22:26.713827Z",
+  "data": {
+    "id": "b4def12a-a859-4514-9ebd-0b61a56fac2d",
+    "createdAt": 1774441726307,
+    "visitDate": "2026-03-25",
+    "rendezVousDate": "",
+    "contractDate": "",
+    "contractFileName": "",
+    "contractFileUri": "",
+    "contractDataUrl": "",
+    "contractMimeType": "",
+    "fullName": "Yannis",
+    "phone": "0651595034",
+    "address": "1 avenue Bartholdi",
+    "email": "deltareally@gmail.com",
+    "associatedClientName": "",
+    "invoiceAmount": 53000,
+    "invoiceFileName": "",
+    "invoiceFileUri": "",
+    "invoiceDataUrl": "",
+    "invoiceMimeType": "",
+    "ecsType": "",
+    "ecsYear": "2006-2012",
+    "ecsVolume": "129",
+    "householdFiscalResources": "76000",
+    "householdPeopleCount": "5",
+    "constructionYear": "1990",
+    "propertyStatus": "occupant",
+    "habitableSurface": 150,
+    "heatedSurface": 130,
+    "levelsCount": 2,
+    "imageUris": [],
+    "buildingComponents": {
+      "mur": {
+        "surface": 30,
+        "donneSur": "Un local non chauffé non accessible",
+        "sext": null,
+        "sextIsolee": false,
+        "sch": null,
+        "schIsolee": false,
+        "isolationParoiDefautInconnu": false,
+        "orientationPrincipale": {
+          "nord": false,
+          "sud": true,
+          "ouest": false,
+          "est": false
+        },
+        "typeMur": "Mur en briques pleines doubles avec lame d'air",
+        "epaisseur": "65 cm",
+        "ancienAvecEnduitIsolant": false,
+        "doublageActive": false,
+        "doublageType": "",
+        "isolationAjoutee": {
+          "status": "aucune",
+          "interieur": false,
+          "exterieur": false,
+          "repartie": false,
+          "rupturePontsThermiques": false,
+          "rIsolantValue": null,
+          "epaisseurIsolantCm": null,
+          "anneeIsolation": "Inconnue"
+        },
+        "inertie": "",
+        "uConnu": false,
+        "uValue": null,
+        "imageUris": []
+      },
+      "murs": [
+        {
+          "surface": 30,
+          "donneSur": "Un local non chauffé non accessible",
+          "sext": null,
+          "sextIsolee": false,
+          "sch": null,
+          "schIsolee": false,
+          "isolationParoiDefautInconnu": false,
+          "orientationPrincipale": {
+            "nord": false,
+            "sud": true,
+            "ouest": false,
+            "est": false
+          },
+          "typeMur": "Mur en briques pleines doubles avec lame d'air",
+          "epaisseur": "65 cm",
+          "ancienAvecEnduitIsolant": false,
+          "doublageActive": false,
+          "doublageType": "",
+          "isolationAjoutee": {
+            "status": "aucune",
+            "interieur": false,
+            "exterieur": false,
+            "repartie": false,
+            "rupturePontsThermiques": false,
+            "rIsolantValue": null,
+            "epaisseurIsolantCm": null,
+            "anneeIsolation": "Inconnue"
+          },
+          "inertie": "",
+          "uConnu": false,
+          "uValue": null,
+          "imageUris": []
+        }
+      ],
+      "plafond": {
+        "donneSur": "un espace tampon solarisé (véranda, loggia fermée)",
+        "typePlafond": "Dalle béton",
+        "sext": null,
+        "isolationAjoutee": {
+          "status": "aucune",
+          "interieur": false,
+          "exterieur": false,
+          "repartie": false,
+          "rupturePontsThermiques": false,
+          "rIsolantValue": null,
+          "epaisseurIsolantCm": null,
+          "anneeIsolation": "Inconnue"
+        },
+        "inertie": "",
+        "uConnu": false,
+        "uValue": null,
+        "imageUris": []
+      },
+      "plafonds": [
+        {
+          "donneSur": "un espace tampon solarisé (véranda, loggia fermée)",
+          "typePlafond": "Dalle béton",
+          "sext": null,
+          "isolationAjoutee": {
+            "status": "aucune",
+            "interieur": false,
+            "exterieur": false,
+            "repartie": false,
+            "rupturePontsThermiques": false,
+            "rIsolantValue": null,
+            "epaisseurIsolantCm": null,
+            "anneeIsolation": "Inconnue"
+          },
+          "inertie": "",
+          "uConnu": false,
+          "uValue": null,
+          "imageUris": []
+        }
+      ],
+      "plancher": {
+        "donneSur": "",
+        "typePlancher": "",
+        "spb": null,
+        "spbIsolee": false,
+        "perimetrePlancherExt": null,
+        "isolationAjoutee": {
+          "status": "aucune",
+          "interieur": false,
+          "exterieur": false,
+          "repartie": false,
+          "rupturePontsThermiques": false,
+          "rIsolantValue": null,
+          "epaisseurIsolantCm": null,
+          "anneeIsolation": "Inconnue"
+        },
+        "inertie": "",
+        "uConnu": false,
+        "uValue": null,
+        "imageUris": []
+      },
+      "planchers": [],
+      "porte": {
+        "implantation": "",
+        "retourIsolant": false,
+        "nature": "",
+        "paroiSelectionnee": "",
+        "soustraireSurfaceParoi": false,
+        "pasEnContactParoiOpaque": false,
+        "imageUris": []
+      },
+      "portes": [],
+      "fenetres": {
+        "typeMenuiserie": "",
+        "typePose": "",
+        "materiau": "",
+        "fermetures": "",
+        "paroiSelectionnee": "",
+        "soustraireSurfaceParoi": false,
+        "verandaOuPasContactOpaque": false,
+        "inclinaison": "",
+        "orientation": "",
+        "imageUris": []
+      },
+      "fenetresList": [],
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage simple",
+        "filtreGenerateur": "Tous",
+        "generateur": "Electrique - Radiateur électrique à accumulation",
+        "autreGenerateur": "",
+        "anneeInstallation": "1983-1988",
+        "anneeEstimee": false,
+        "emetteurs": "",
+        "rendements": "",
+        "commentaires": "",
+        "recommandations": "",
+        "justificatifs": "",
+        "imageUris": []
+      },
+      "ecs": {
+        "description": "",
+        "systeme": "",
+        "type": "",
+        "filtreGenerateur": "Tous",
+        "generateur": "Electrique - Chauffe-eau thermodynamique sur air ambiant (sur local non chauffé) installé entre 2010 et 2014",
+        "autreGenerateur": "",
+        "energie": "",
+        "generateurPlaceHorsVolumeChauffe": false,
+        "chaudiereMurale": false,
+        "niveauxDesservis": null,
+        "coupleAvecSystemeSolaire": false,
+        "anneeInstallation": "2006-2012",
+        "contenanceBallon": "129",
+        "imageUris": []
+      }
+    }
+  }
+}

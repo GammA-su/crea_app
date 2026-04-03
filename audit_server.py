@@ -109,15 +109,28 @@ def generate_xml(json_path: Path) -> Path | None:
 
 
 class Handler(BaseHTTPRequestHandler):
+    def _set_cors_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Max-Age", "86400")
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self._set_cors_headers()
+        self.end_headers()
+
     def do_GET(self):
         if self.path == "/health":
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
+            self._set_cors_headers()
             self.end_headers()
             self.wfile.write(b'{"ok":true}')
             return
 
         self.send_response(404)
+        self._set_cors_headers()
         self.end_headers()
         self.wfile.write(b"Not Found")
 
@@ -147,6 +160,7 @@ class Handler(BaseHTTPRequestHandler):
 
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
+            self._set_cors_headers()
             self.end_headers()
             self.wfile.write(
                 json.dumps(
@@ -160,6 +174,7 @@ class Handler(BaseHTTPRequestHandler):
 
         except Exception as e:
             self.send_response(400)
+            self._set_cors_headers()
             self.end_headers()
             self.wfile.write(f"Bad request: {e}".encode())
 

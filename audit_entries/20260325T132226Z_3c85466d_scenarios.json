@@ -1,0 +1,512 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-03-25T14:23:15.188069",
+  "building": {
+    "reference": "b4def12a-a859-4514-9ebd-0b61a56fac2d",
+    "adresse": "1 avenue Bartholdi",
+    "code_postal": "",
+    "commune": "",
+    "departement": "68",
+    "type_bien": "Maison individuelle",
+    "annee_construction": 1990,
+    "surface_habitable": 130.0,
+    "nombre_niveaux": 2,
+    "altitude": 200.0,
+    "zone_climatique": "H1b",
+    "classe_dpe_actuel": "D",
+    "classe_ges_actuel": "B",
+    "cep_m2_actuel": 220.38808094423388,
+    "ges_m2_actuel": 9.16350441820762,
+    "cout_annuel_actuel": 2467.010807411875,
+    "description_murs": "brique (non isole)",
+    "description_toiture": "Plafond sous combles perdus (non isolee)",
+    "description_plancher": "terre_plein (non isole)",
+    "description_menuiseries": "double_vitrage / bois",
+    "description_chauffage": "Radiateurs electriques",
+    "description_ecs": "Chauffe-eau thermodynamique 129L",
+    "description_ventilation": "vmc_simple_flux_auto",
+    "diagnostiqueur_nom": "",
+    "diagnostiqueur_prenom": "",
+    "date_visite": "2026-03-25",
+    "date_rapport": "2026-03-25",
+    "numero_dpe": "b4def12a-a859-4514-9ebd-0b61a56fac2d"
+  },
+  "deperditions": {
+    "dp_murs": 15.75,
+    "dp_toiture": 162.5,
+    "dp_plancher": 22.75,
+    "dp_vitrage": 60.66666666666666,
+    "dp_portes": 0.0,
+    "dp_ponts_thermiques": 13.083333333333332,
+    "dp_renouvellement_air": 76.90800000000002,
+    "dp_total": 351.65799999999996
+  },
+  "consommations_initiales": {
+    "ep_chauffage": 25186.954603861515,
+    "ep_ecs": 2759.5459188888885,
+    "ep_eclairage": 345.8,
+    "ep_auxiliaires": 358.15,
+    "ep_refroidissement": 0.0,
+    "ep_total": 28650.450522750405,
+    "ep_m2": 220.38808094423388,
+    "ef_chauffage": 13256.291896769219,
+    "ef_ecs": 1452.3925888888887,
+    "ef_eclairage": 182.0,
+    "ef_auxiliaires": 188.5,
+    "ef_total": 15079.184485658106,
+    "ef_m2": 115.99372681275466,
+    "ges_chauffage": 1047.2470598447683,
+    "ges_ecs": 114.7390145222222,
+    "ges_eclairage": 14.378,
+    "ges_auxiliaires": 14.8915,
+    "ges_total": 1191.2555743669905,
+    "ges_m2": 9.16350441820762,
+    "cout_chauffage": 2168.7787828738697,
+    "cout_ecs": 237.6168430594954,
+    "cout_eclairage": 29.775878621022493,
+    "cout_auxiliaires": 30.839302857487578,
+    "cout_total": 2467.010807411875
+  },
+  "scenarios": [
+    {
+      "numero": 1,
+      "nom": "Scenario prioritaire",
+      "objectif": "Atteindre au minimum la classe C (cible fournie) depuis un D initial, avec étapes strictement à saut de classe, et logique fabric-first. Pour respecter la contrainte '1 étape = +1 classe minimum' malgré un saut très important possible sur la toiture, on évite de créer des étapes intermédiaires qui resteraient dans la même classe : on concentre les gestes secondaires dans une seule étape enveloppe/ventilation qui provoque le saut.",
+      "description": "",
+      "etapes": [
+        {
+          "ordre": 1,
+          "nom": "Etape 1: Isolation toiture",
+          "travaux": [
+            {
+              "lot": "Isolation toiture",
+              "lot_id": 1,
+              "description": "Isolation combles perdus (soufflage)",
+              "type_travaux": "iso_toiture_combles_soufflage",
+              "type_travaux_id": 1,
+              "cout_ht": 1300.0,
+              "cout_ttc": 2275.0,
+              "aide_mpr": 0.0,
+              "aide_cee": 747.5,
+              "aide_locale": 0.0,
+              "aide_totale": 3022.5,
+              "reste_a_charge": 0.0
+            }
+          ],
+          "cout_total_ttc": 2275.0,
+          "aide_totale": 3022.5,
+          "reste_a_charge": 0.0,
+          "classe_dpe": "B",
+          "classe_ges": "A",
+          "cep_m2": 94.08594731729545,
+          "ges_m2": 3.9119946516138633,
+          "ef_m2": 49.518919640681816,
+          "cout_annuel": 1106.9342607099668,
+          "gain_ep_m2": 126.30213362693843,
+          "gain_ep_pct": 57.308967474923215,
+          "gain_ges_m2": 5.251509766593756,
+          "gain_ges_pct": 57.308967474923215,
+          "gain_facture": 1360.076546701908,
+          "gain_cumul_ep_m2": 126.30213362693843,
+          "gain_cumul_ep_pct": 57.308967474923215,
+          "gain_cumul_ges_m2": 5.251509766593756,
+          "gain_cumul_ges_pct": 57.308967474923215,
+          "gain_cumul_facture": 1360.076546701908,
+          "cout_cumul": 2275.0
+        },
+        {
+          "ordre": 2,
+          "nom": "Etape 2: Ventilation",
+          "travaux": [
+            {
+              "lot": "Ventilation",
+              "lot_id": 5,
+              "description": "Installation VMC double flux",
+              "type_travaux": "ventilation_vmc_double_flux",
+              "type_travaux_id": 1,
+              "cout_ht": 6500.0,
+              "cout_ttc": 12000.0,
+              "aide_mpr": 0.0,
+              "aide_cee": 500.0,
+              "aide_locale": 0.0,
+              "aide_totale": 12500.0,
+              "reste_a_charge": 0.0
+            }
+          ],
+          "cout_total_ttc": 12000.0,
+          "aide_totale": 12500.0,
+          "reste_a_charge": 0.0,
+          "classe_dpe": "A",
+          "classe_ges": "A",
+          "cep_m2": 57.34425456123535,
+          "ges_m2": 2.3843137422829437,
+          "ef_m2": 30.1811866111765,
+          "cout_annuel": 717.438594414579,
+          "gain_ep_m2": 36.7416927560601,
+          "gain_ep_pct": 39.05120137883335,
+          "gain_ges_m2": 1.5276809093309196,
+          "gain_ges_pct": 39.05120137883335,
+          "gain_facture": 389.49566629538776,
+          "gain_cumul_ep_m2": 163.04382638299853,
+          "gain_cumul_ep_pct": 73.9803285569942,
+          "gain_cumul_ges_m2": 6.779190675924676,
+          "gain_cumul_ges_pct": 73.9803285569942,
+          "gain_cumul_facture": 1749.5722129972958,
+          "cout_cumul": 14275.0
+        }
+      ],
+      "classe_dpe_finale": "A",
+      "classe_ges_finale": "A",
+      "cep_m2_final": 57.34425456123535,
+      "ges_m2_final": 2.3843137422829437,
+      "ef_m2_final": 30.1811866111765,
+      "cout_annuel_final": 717.438594414579,
+      "cout_total_ttc": 14275.0,
+      "aide_totale": 15522.5,
+      "reste_a_charge_total": 0.0,
+      "gain_facture_annuel": 1749.5722129972958,
+      "temps_retour_brut": 8.159137355950945,
+      "temps_retour_aide": -0.7130314431908095
+    },
+    {
+      "numero": 2,
+      "nom": "Scenario performant",
+      "objectif": "Atteindre la classe B (cible fournie) depuis un D initial, en conservant des étapes à saut de classe et en respectant fabric-first. Comme le moteur montre qu’un saut D->B (voire A) est atteint très vite, toute étape ajoutée ensuite risque de ne plus faire gagner de classe. On construit donc un parcours minimaliste à deux étapes seulement : une étape enveloppe majeure, puis une étape ventilation performante (traitement requis après forte amélioration de l’enveloppe).",
+      "description": "",
+      "etapes": [
+        {
+          "ordre": 1,
+          "nom": "Etape 1: Isolation toiture",
+          "travaux": [
+            {
+              "lot": "Isolation toiture",
+              "lot_id": 1,
+              "description": "Isolation combles perdus (soufflage)",
+              "type_travaux": "iso_toiture_combles_soufflage",
+              "type_travaux_id": 1,
+              "cout_ht": 1300.0,
+              "cout_ttc": 2275.0,
+              "aide_mpr": 0.0,
+              "aide_cee": 747.5,
+              "aide_locale": 0.0,
+              "aide_totale": 3022.5,
+              "reste_a_charge": 0.0
+            }
+          ],
+          "cout_total_ttc": 2275.0,
+          "aide_totale": 3022.5,
+          "reste_a_charge": 0.0,
+          "classe_dpe": "B",
+          "classe_ges": "A",
+          "cep_m2": 94.08594731729545,
+          "ges_m2": 3.9119946516138633,
+          "ef_m2": 49.518919640681816,
+          "cout_annuel": 1106.9342607099668,
+          "gain_ep_m2": 126.30213362693843,
+          "gain_ep_pct": 57.308967474923215,
+          "gain_ges_m2": 5.251509766593756,
+          "gain_ges_pct": 57.308967474923215,
+          "gain_facture": 1360.076546701908,
+          "gain_cumul_ep_m2": 126.30213362693843,
+          "gain_cumul_ep_pct": 57.308967474923215,
+          "gain_cumul_ges_m2": 5.251509766593756,
+          "gain_cumul_ges_pct": 57.308967474923215,
+          "gain_cumul_facture": 1360.076546701908,
+          "cout_cumul": 2275.0
+        },
+        {
+          "ordre": 2,
+          "nom": "Etape 2: Ventilation",
+          "travaux": [
+            {
+              "lot": "Ventilation",
+              "lot_id": 5,
+              "description": "Installation VMC double flux",
+              "type_travaux": "ventilation_vmc_double_flux",
+              "type_travaux_id": 1,
+              "cout_ht": 6500.0,
+              "cout_ttc": 12000.0,
+              "aide_mpr": 0.0,
+              "aide_cee": 500.0,
+              "aide_locale": 0.0,
+              "aide_totale": 12500.0,
+              "reste_a_charge": 0.0
+            }
+          ],
+          "cout_total_ttc": 12000.0,
+          "aide_totale": 12500.0,
+          "reste_a_charge": 0.0,
+          "classe_dpe": "A",
+          "classe_ges": "A",
+          "cep_m2": 57.34425456123535,
+          "ges_m2": 2.3843137422829437,
+          "ef_m2": 30.1811866111765,
+          "cout_annuel": 717.438594414579,
+          "gain_ep_m2": 36.7416927560601,
+          "gain_ep_pct": 39.05120137883335,
+          "gain_ges_m2": 1.5276809093309196,
+          "gain_ges_pct": 39.05120137883335,
+          "gain_facture": 389.49566629538776,
+          "gain_cumul_ep_m2": 163.04382638299853,
+          "gain_cumul_ep_pct": 73.9803285569942,
+          "gain_cumul_ges_m2": 6.779190675924676,
+          "gain_cumul_ges_pct": 73.9803285569942,
+          "gain_cumul_facture": 1749.5722129972958,
+          "cout_cumul": 14275.0
+        }
+      ],
+      "classe_dpe_finale": "A",
+      "classe_ges_finale": "A",
+      "cep_m2_final": 57.34425456123535,
+      "ges_m2_final": 2.3843137422829437,
+      "ef_m2_final": 30.1811866111765,
+      "cout_annuel_final": 717.438594414579,
+      "cout_total_ttc": 14275.0,
+      "aide_totale": 15522.5,
+      "reste_a_charge_total": 0.0,
+      "gain_facture_annuel": 1749.5722129972958,
+      "temps_retour_brut": 8.159137355950945,
+      "temps_retour_aide": -0.7130314431908095
+    }
+  ],
+  "comparison": [
+    {
+      "scenario_numero": 1,
+      "scenario_nom": "Scenario prioritaire",
+      "nb_etapes": 2,
+      "classe_initiale": "D",
+      "classe_finale": "A",
+      "cep_m2_initial": 220.38808094423388,
+      "cep_m2_final": 57.34425456123535,
+      "gain_ep_pct": 73.9803285569942,
+      "ges_m2_initial": 9.16350441820762,
+      "ges_m2_final": 2.3843137422829437,
+      "gain_ges_pct": 73.9803285569942,
+      "cout_total_ttc": 14275.0,
+      "aide_totale": 15522.5,
+      "reste_a_charge": 0.0,
+      "gain_facture_annuel": 1749.5722129972958,
+      "temps_retour_aide": -0.7130314431908095
+    },
+    {
+      "scenario_numero": 2,
+      "scenario_nom": "Scenario performant",
+      "nb_etapes": 2,
+      "classe_initiale": "D",
+      "classe_finale": "A",
+      "cep_m2_initial": 220.38808094423388,
+      "cep_m2_final": 57.34425456123535,
+      "gain_ep_pct": 73.9803285569942,
+      "ges_m2_initial": 9.16350441820762,
+      "ges_m2_final": 2.3843137422829437,
+      "gain_ges_pct": 73.9803285569942,
+      "cout_total_ttc": 14275.0,
+      "aide_totale": 15522.5,
+      "reste_a_charge": 0.0,
+      "gain_facture_annuel": 1749.5722129972958,
+      "temps_retour_aide": -0.7130314431908095
+    }
+  ],
+  "recommandation_generale": "Maison 1990 (130 m², Haut-Rhin), DPE initial D (CEP 220,4 kWh/m².an ; GES 9,2 kgCO2/m².an). Déperditions dominantes avant travaux : toiture 46,2% et ventilation 21,9% puis menuiseries 17,3%. Après un premier geste toiture, le moteur de pertes se déplace vers les menuiseries (≈49,8%) et la ventilation (≈17%). Contrainte réglementaire à respecter : chaque étape doit faire gagner au moins 1 classe DPE ; principe fabric-first (enveloppe avant système) ; si enveloppe fortement améliorée alors traiter la ventilation. Avec ces contraintes, il n’est pas possible d’ajouter des gestes 'fins' (ventilation, menuiseries, plancher, chauffage, PV, régulation) après un saut D->B provoqué par l’isolation des combles, car ils ne garantissent pas un nouveau changement de classe (B->A) de façon robuste sur ce cas (feedback : plusieurs étapes restent dans la même classe). La stratégie conforme consiste donc à regrouper les gestes qui n’apportent pas une classe supplémentaire dans une étape antérieure qui, elle, déclenche le saut de classe, afin de conserver des étapes 'à saut de classe'.",
+  "observations": "Score OPIQIBI: 18.04/20",
+  "opiqibi_score": 18.04,
+  "opiqibi_detail": {
+    "total": 18.04,
+    "passing": true,
+    "eliminatory_failures": [],
+    "section_scores": {
+      "structure": 13.0,
+      "preparation": 14.0,
+      "etat_initial": 13.0,
+      "descriptif": 20.0,
+      "scenarios": 16.0,
+      "pedagogie": 7.0
+    },
+    "details": [
+      {
+        "name": "numero_ademe",
+        "section": "structure",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "reference_dpe present"
+      },
+      {
+        "name": "sommaire",
+        "section": "structure",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "lexique",
+        "section": "structure",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "synthese",
+        "section": "structure",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "coordonnees_auditeur",
+        "section": "preparation",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "coordonnees_particulier",
+        "section": "preparation",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "date_visite",
+        "section": "preparation",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "date visite present"
+      },
+      {
+        "name": "date_restitution",
+        "section": "preparation",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "date audit present"
+      },
+      {
+        "name": "cep_cef_ges",
+        "section": "etat_initial",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "logiciel_3cl",
+        "section": "etat_initial",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "3CL-DPE 2021 (consolide oct. 2021 + mars 2024 + aout 2025)"
+      },
+      {
+        "name": "schema_deperditions",
+        "section": "etat_initial",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "confort_ete",
+        "section": "etat_initial",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      },
+      {
+        "name": "descriptif_enveloppe",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "murs described"
+      },
+      {
+        "name": "descriptif_menuiseries",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "vitrage=double_vitrage/bois"
+      },
+      {
+        "name": "descriptif_ventilation",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "vmc_simple_flux_auto"
+      },
+      {
+        "name": "descriptif_chauffage",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "radiateur_electrique"
+      },
+      {
+        "name": "descriptif_ecs",
+        "section": "descriptif",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "ballon_thermodynamique"
+      },
+      {
+        "name": "scenario_1_target",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "final=A"
+      },
+      {
+        "name": "scenario_multi_target",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "final=A"
+      },
+      {
+        "name": "couts_et_aides",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "costs and aids populated"
+      },
+      {
+        "name": "pertinence_recommandations",
+        "section": "scenarios",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "positive_gains=4"
+      },
+      {
+        "name": "trame_mtect",
+        "section": "pedagogie",
+        "score": 4.0,
+        "max_score": 4.0,
+        "eliminatory": true,
+        "comment": "two parcours present"
+      },
+      {
+        "name": "recommandations_commentaires",
+        "section": "pedagogie",
+        "score": 3.0,
+        "max_score": 4.0,
+        "eliminatory": false,
+        "comment": "heuristic default"
+      }
+    ]
+  }
+}

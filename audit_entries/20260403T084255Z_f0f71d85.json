@@ -1,0 +1,86 @@
+{
+  "received_at": "2026-04-03T08:42:55.367788Z",
+  "data": {
+    "id": "562a11ba-127c-44df-8932-7435125233de",
+    "createdAt": 1775205769708,
+    "fullName": "yannis",
+    "phone": "0651595034",
+    "address": "2 rue de la mer",
+    "email": "deltareally@gmail.com",
+    "invoiceAmount": 50.0,
+    "ecsYear": "2006-2012",
+    "ecsVolume": "109",
+    "householdFiscalResources": "503",
+    "householdPeopleCount": "3",
+    "constructionYear": "1990",
+    "propertyStatus": "occupant",
+    "habitableSurface": 150.0,
+    "heatedSurface": 130.0,
+    "levelsCount": 5.0,
+    "buildingComponents": {
+      "mur": {
+        "surface": 50.0,
+        "donneSur": "Un comble fortement ventilé",
+        "orientationPrincipale": {
+          "nord": true
+        },
+        "typeMur": "Mur en briques pleines doubles avec lame d'air",
+        "epaisseur": "75 cm"
+      },
+      "murs": [
+        {
+          "surface": 50.0,
+          "donneSur": "Un comble fortement ventilé",
+          "orientationPrincipale": {
+            "nord": true
+          },
+          "typeMur": "Mur en briques pleines doubles avec lame d'air",
+          "epaisseur": "75 cm"
+        }
+      ],
+      "plafond": {
+        "donneSur": "un local non chauffé non accessible",
+        "typePlafond": "Plafond sur solives bois"
+      },
+      "plafonds": [
+        {
+          "donneSur": "un local non chauffé non accessible",
+          "typePlafond": "Plafond sur solives bois"
+        }
+      ],
+      "plancher": {
+        "donneSur": "un garage privé collectif",
+        "typePlancher": "Plancher bois sur solives bois",
+        "perimetrePlancherExt": 50.0
+      },
+      "planchers": [
+        {
+          "donneSur": "un garage privé collectif",
+          "typePlancher": "Plancher bois sur solives bois",
+          "perimetrePlancherExt": 50.0
+        }
+      ],
+      "porte": {
+        "implantation": "au nu intérieur",
+        "nature": "Bois - Porte avec double vitrage",
+        "paroiSelectionnee": "Plancher 1: Plancher bois sur solives bois donnant sur un garage privé collectif"
+      },
+      "portes": [
+        {
+          "implantation": "au nu intérieur",
+          "nature": "Bois - Porte avec double vitrage",
+          "paroiSelectionnee": "Plancher 1: Plancher bois sur solives bois donnant sur un garage privé collectif"
+        }
+      ],
+      "chauffage": {
+        "natureInstallation": "Installation de chauffage simple",
+        "generateur": "Electrique - PAC air/air installée avant 2008"
+      },
+      "ecs": {
+        "generateur": "Electrique - Chauffe-eau thermodynamique sur air extérieur installé entre 2010 et 2014",
+        "anneeInstallation": "2006-2012",
+        "contenanceBallon": "109"
+      }
+    }
+  }
+}

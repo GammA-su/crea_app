@@ -1,4 +1,4 @@
-const SERVER_IP = "88.165.24.84";
+const SERVER_IP = "88.182.176.125";
 const AUTH_TOKEN_STORAGE_KEY = "crea_web_auth_token_v1";
 const SERVER_HOST_STORAGE_KEY = "crea_web_server_host_v1";
 const AUDIT_PROCESSING_MESSAGE = "Creation de l'audit en cours...";

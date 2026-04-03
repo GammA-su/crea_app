@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-03-25T12:35:39.454502+00:00",
+  "generated_at": "2026-03-25T13:22:26.649268+00:00",
   "scope": "administratif + dpe_input (audit/sortie excluded)",
   "fields_total": 171,
-  "mapped_count": 55,
-  "not_mapped_count": 116,
+  "mapped_count": 59,
+  "not_mapped_count": 112,
   "fields": [
     {
       "field": "id",
@@ -730,15 +730,19 @@
     },
     {
       "field": "buildingComponents.plancher.spbIsolee",
-      "status": "not_mapped_yet",
-      "targets": [],
-      "reason": "mapping_pending"
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Check_donnant_sur_isole"
+      ],
+      "reason": ""
     },
     {
       "field": "buildingComponents.plancher.perimetrePlancherExt",
-      "status": "not_mapped_yet",
-      "targets": [],
-      "reason": "mapping_pending"
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/Text_perimetre_sur_Sext"
+      ],
+      "reason": ""
     },
     {
       "field": "buildingComponents.plancher.isolationAjoutee.status",
@@ -796,15 +800,19 @@
     },
     {
       "field": "buildingComponents.plancher.uConnu",
-      "status": "not_mapped_yet",
-      "targets": [],
-      "reason": "mapping_pending"
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/U_calcule"
+      ],
+      "reason": ""
     },
     {
       "field": "buildingComponents.plancher.uValue",
-      "status": "not_mapped_yet",
-      "targets": [],
-      "reason": "mapping_pending"
+      "status": "mapped",
+      "targets": [
+        "Table_Z_DPE_2020_Composants.xml#LiColonne_XML_Actuel/U_calcule"
+      ],
+      "reason": ""
     },
     {
       "field": "buildingComponents.plancher.imageUris[]",
